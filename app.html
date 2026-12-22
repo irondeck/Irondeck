@@ -1,0 +1,385 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IronDeck</title>
+<meta name="claude:search" content="A gym management app for owners: members, fees, check-ins, classes, trial enquiries and AI workout plans. Cobalt and orange with big condensed type.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecf0;--fg:#12141b;--card:#fff;--hot:#ff5a1f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101220;--fg:#eef0f6;--card:#1b1e30;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101220;--fg:#eef0f6;--card:#1b1e30;color-scheme:dark}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.5 "Instrument Sans",sans-serif}
+header{background:#2b39f5;color:#fff;padding:32px 5vw 16px}
+h1,h2,.n{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95}h1{font-size:clamp(3.5rem,14vw,9rem);overflow-wrap:anywhere}h2{font-size:2.4rem;margin:28px 0 12px}
+nav{display:flex;gap:8px;overflow-x:auto;margin-top:20px}main{padding:8px 5vw 60px;max-width:1000px;margin:auto}
+button,input,select,textarea{font:inherit;border-radius:10px;border:1px solid #8886;padding:10px 14px;background:var(--card);color:var(--fg)}
+button{cursor:pointer;font-weight:600;white-space:nowrap}.go{background:var(--hot);color:#12141b;border:0}
+nav button{background:transparent;color:#fff;border-color:#fff6}nav button[aria-current=true]{background:#fff;color:#2b39f5}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.c{background:var(--card);padding:16px;border-radius:12px;margin-bottom:8px}.n{font-size:2.8rem;display:block}
+.a{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}a{color:inherit}pre{white-space:pre-wrap;font:inherit;margin-top:10px}textarea{width:100%;min-height:140px}
+:root.mem{--bg:#fff3e6;--hot:#c6f432}.mem header{background:#12141b}.mem nav button[aria-current=true]{background:#c6f432;color:#12141b}.mem .c{border-radius:22px}
+@media(prefers-color-scheme:dark){:root.mem:not([data-theme=light]){--bg:#17140f;--card:#29231a}}
+.due{border:3px solid var(--hot)}
+
+:root,:root.mem{--bg:#e4e3dc;--fg:#000;--card:#f3f2ec;--hot:#ff4d00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]),:root.mem:not([data-theme=light]){--bg:#000;--fg:#eeede6;--card:#161616}}
+:root[data-theme=dark],:root.mem[data-theme=dark]{--bg:#000;--fg:#eeede6;--card:#161616}
+header,.mem header{background:var(--bg);color:var(--fg);padding:16px 5vw;border-bottom:2px solid}
+#title{font-size:2rem}nav{margin-top:12px}main{max-width:1200px}
+nav button,.mem nav button{color:var(--fg);border-color:currentColor;border-radius:99px}
+nav button[aria-current=true],.mem nav button[aria-current=true]{background:var(--fg);color:var(--bg)}
+h2{font-size:clamp(2.6rem,9vw,5.5rem);margin:56px 0 18px}
+button{border-radius:99px;transition:transform .2s}button:hover{transform:translateY(-2px)}
+.c,.mem .c{border-radius:4px}
+.hero{position:relative;overflow:hidden;padding:48px 0 24px;min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px}
+.hero p{max-width:28ch;font-size:1.25rem;position:relative}
+.hero h3{font:900 clamp(5rem,24vw,17rem)/.82 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;position:relative}
+.plate{position:absolute;top:0;right:-12vw;width:min(70vw,520px);aspect-ratio:1;border-radius:50%;background:var(--hot);color:#000;display:grid;place-items:center;animation:spin 24s linear infinite}
+.plate:before{content:"";width:22%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:0 0 0 18px #000}
+.plate span{position:absolute;top:8%;font:900 3rem "Big Shoulders Display",Impact,sans-serif}
+.tape{margin:0 -5vw;overflow:hidden;background:#2b39f5;color:#fff;white-space:nowrap;padding:14px 0;font:800 2rem "Big Shoulders Display",Impact,sans-serif}
+.tape div{display:inline-block;animation:run 18s linear infinite}
+.plans .c{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:none;border-top:2px solid;border-radius:0;margin:0;padding:24px 8px}
+.plans .c:hover{background:var(--fg);color:var(--bg)}.plans .n{font-size:clamp(3rem,11vw,7rem);grid-column:1/-1}.plans .a{justify-content:end}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root.th header{background:var(--bg);color:var(--fg);border-color:var(--hot)}
+:root.th .go,:root.th nav button[aria-current=true]{background:var(--hot);color:var(--on);border-color:var(--hot)}
+:root.th .tape{background:var(--hot);color:var(--on)}:root.th h1,:root.th h2,:root.th .hero h3,:root.th .n{color:var(--hl)}
+:root.th .plans .c:hover .n{color:inherit}:root.th .plate{color:var(--on)}:root.th .plate:before{box-shadow:0 0 0 18px var(--on)}
+input[type=color]{display:block;width:100%;height:56px;padding:4px;cursor:pointer}
+.g>button{justify-self:start;align-self:end}
+#switch{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 2px 10px #0005}main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+html{scroll-behavior:smooth}
+#gate:not([hidden]){display:block;background:#000;color:#eeede6;overflow:hidden}
+.gnav{position:fixed;z-index:9;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 20px;background:#eeede6;color:#000;border-radius:99px}
+.gnav b{font:900 1.7rem "Big Shoulders Display",Impact,sans-serif}
+.gnav a,.gcta{background:#ff4d00;color:#000;text-decoration:none;font-weight:600;border-radius:99px;padding:8px 18px}
+.gfirst{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:96px 5vw 48px}
+#gate h1{position:relative;font-size:clamp(5.5rem,25vw,22rem);line-height:.88;text-transform:uppercase}
+#gate h1 span{display:block;overflow:hidden}#gate h1 i{display:block;font-style:normal;animation:gup .9s cubic-bezier(.2,.8,.2,1) both}#gate h1 span+span i{animation-delay:.15s}
+.gfirst p{position:relative;max-width:30ch;font-size:1.3rem;margin:24px 0}.gfirst .gcta{position:relative;padding:16px 28px}
+.gdisc{position:absolute;top:12vh;right:-14vw;width:min(75vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#000 0 9%,#eeede6 9.5% 13%,#ff4d00 13.5% 46%,#000 47% 50%,#ff4d00 51%)}
+.gdisc:after{content:"20 KG";position:absolute;top:18%;width:100%;text-align:center;color:#000;font:900 3rem "Big Shoulders Display",Impact,sans-serif}
+.gband{background:#2b39f5;color:#fff;white-space:nowrap;overflow:hidden;padding:20px 0;text-transform:uppercase;font:900 clamp(3rem,9vw,7rem)/1 "Big Shoulders Display",Impact,sans-serif}
+.gband div{display:inline-block;animation:run 20s linear infinite}
+#gateForm{display:grid;gap:22px;max-width:460px;margin:auto;padding:80px 24px 96px;scroll-margin-top:60px}
+#gateForm h2{margin:0}
+#gateForm input{display:block;width:100%;background:none;color:inherit;border:0;border-bottom:2px solid #eeede6;border-radius:0;padding:10px 0;font-size:1.3rem}
+#gateForm input:focus-visible{border-color:#ff4d00}
+#gateForm .go{background:#ff4d00;color:#000;padding:16px}
+@keyframes gup{from{transform:translateY(105%)}}
+#gate:not([hidden]){display:flex;flex-direction:column;justify-content:center;gap:32px;min-height:100svh;padding:32px 0}
+.gdisc{position:static;align-self:center;width:min(70vw,34svh,340px);flex:none;animation:spin 14s linear infinite}
+#gateForm{width:100%;padding:0 24px}
+#gate:not([hidden]){align-items:center;gap:clamp(24px,4svh,44px);padding:clamp(24px,5svh,56px) 0}
+.gdisc{width:min(62vw,30svh,300px)}
+.gband{align-self:stretch;padding:12px 0;font-size:clamp(2rem,7vw,3.5rem);line-height:1.1}
+#gateForm{max-width:380px;margin:0 auto;padding:0 24px;gap:20px;text-align:center}
+#gateForm label{display:block}
+#gateForm input{text-align:center;padding:8px 0;margin-top:4px}
+#gateForm .go{width:100%;margin-top:8px}
+#gateMsg:empty{margin-top:-20px}
+#gate:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:28px;min-height:100svh;padding:clamp(32px,7svh,72px) 0 0}
+#gateForm{grid-row:1;grid-column:1;width:100%;max-width:428px;margin:0;justify-self:start;text-align:left;gap:22px}
+#gateForm input{text-align:left}
+.gdisc{grid-row:2;grid-column:1;justify-self:end;align-self:center;width:min(78vw,44svh,460px);margin-right:calc(-1 * min(20vw,11svh,110px))}
+.gband{grid-row:3;grid-column:1/-1}
+#gateMsg:empty{margin-top:-22px}
+@media(min-width:760px){#gate:not([hidden]){grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding-top:40px}
+#gateForm{justify-self:center;align-self:center}
+.gdisc{grid-row:1;grid-column:2;width:min(46vw,70svh,620px);margin-right:-8vw}}
+#gate:not([hidden]){background:radial-gradient(90% 60% at 100% 65%,#3a1200,#000 70%)}
+.gdisc{background:radial-gradient(circle,#000 0 7%,#eeede6 7.5% 11%,#b83700 11.5% 17%,#ff4d00 17.5% 30%,#000 30.5% 31%,#ff4d00 31.5% 55%,#000 56% 58%,#ff6a26 59% 64%,#c23a00 66%,#ff4d00 68%);box-shadow:0 0 80px #ff4d0066;animation:roll 1.4s cubic-bezier(.16,1,.3,1) both,spin 14s 1.4s linear infinite}
+.gband{transform:rotate(-3deg) scale(1.08);margin-bottom:22px}
+#gateForm label,#gateForm .go{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+#gateForm label:nth-of-type(2){animation-delay:.12s}#gateForm .go{animation-delay:.24s;transition:background .25s,letter-spacing .25s}
+#gateForm input{border-bottom-color:#eeede655;background:linear-gradient(#ff4d00,#ff4d00) left bottom/0 2px no-repeat;transition:background-size .45s}
+#gateForm input:focus{background-size:100% 2px;outline:0}
+#gateForm .go:hover,#gateForm .go:focus-visible{background:#eeede6;letter-spacing:.06em}
+@keyframes roll{from{transform:translateX(100%) rotate(300deg)}}@keyframes rise{from{opacity:0;transform:translateY(32px)}}
+#gate:not([hidden]){position:relative;isolation:isolate}
+#gate:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(320px circle at var(--x,80%) var(--y,65%),#ff4d0038,#0000 70%);pointer-events:none}
+#gate:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,#0000 1px),linear-gradient(90deg,#fff 1px,#0000 1px);background-size:56px 56px;-webkit-mask:radial-gradient(circle at 80% 65%,#000,#0000 70%);mask:radial-gradient(circle at 80% 65%,#000,#0000 70%);pointer-events:none}
+.gdisc{translate:var(--tx,0) var(--ty,0);transition:translate .4s ease-out,scale .7s cubic-bezier(.7,0,.2,1)}
+.gband{position:relative}.gband:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2b39f5,#0000 18%,#0000 82%,#2b39f5)}
+#gate.enter .gdisc{position:relative;z-index:5;scale:9}
+#gate.enter #gateForm,#gate.enter .gband{opacity:0;transition:opacity .25s}
+#gateForm.bad{animation:shake .4s}@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#gateMsg:not(:empty){color:#ff8a5c}
+</style></head><body>
+<section id="gate" hidden><div class="gdisc" id="gdisc" aria-hidden="true"></div><div class="gband" aria-hidden="true"><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div></div>
+<form id="gateForm"><label>Gym name<input name="gym" required autocomplete="off"></label><label>Code<input name="code" type="password" required autocomplete="off"></label><button class="go">Login to gym</button><p id="gateMsg" role="alert"></p></form></section>
+<header><h1 id="title">IronDeck</h1><nav id="nav"></nav><button type="button" id="switch">Exit gym</button></header>
+<main><p id="status" role="status">Loading your gym…</p><div id="view"></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const SRC='<!DOCTYPE html>'+document.documentElement.outerHTML;
+// Your gyms. Add one line per gym. Never change an id after the gym starts using the app.
+const GYMS=[
+{id:'gym1',name:'Gym One',code:'ONE123'},
+{id:'gym2',name:'Gym Two',code:'TWO456'},
+{id:'gym3',name:'Gym Three',code:'THREE789'},
+{id:'max',name:'Max',code:'MAX123'}
+];
+try{GYMS.push(...JSON.parse(localStorage.getItem('irondeck-gyms')||'[]'))}catch{}
+// A code changed in Setup replaces the starting code above.
+const codeOf=g=>{try{return JSON.parse(localStorage.getItem('irondeck-data-'+g.id))['settings/gym'].code||g.code}catch{return g.code}};
+const match=c=>GYMS.find(g=>codeOf(g)==String(c).trim());
+let GYM=null;try{const k=JSON.parse(localStorage.getItem('irondeck-gym'));GYM=k&&match(k.code)||null}catch{}
+// Each gym's data is kept separately, in this browser.
+function localDB(key){const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),subs=[];
+const snap=p=>{const d=read();return p.includes('/')?{data:()=>d[p]}:{docs:Object.keys(d).filter(k=>k.startsWith(p+'/')).map(k=>({id:k.slice(p.length+1),data:()=>d[k]}))}};
+const emit=p=>subs.filter(x=>!p||x.p==p||x.p==p.split('/')[0]).forEach(x=>x.cb(snap(x.p)));
+const write=(p,f)=>{const d=read(),v=f(d[p]);if(v===undefined)delete d[p];else d[p]=v;localStorage.setItem(key,JSON.stringify(d));emit(p)};
+const sub=p=>cb=>{subs.push({p,cb});cb(snap(p))};
+const doc=p=>({id:p.split('/')[1],set:async v=>write(p,()=>v),update:async v=>write(p,o=>({...o,...v})),delete:async()=>write(p,()=>undefined),onSnapshot:sub(p)});
+addEventListener('storage',e=>{if(e.key==key)emit()});
+return{doc,collection:c=>({doc:()=>doc(c+'/'+crypto.randomUUID()),onSnapshot:sub(c)})}}
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(d=new Date())=>d.toLocaleDateString('en-CA'),R=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const D={members:[],leads:[],payments:[],settings:[],people:[]};let db,sample,dl,tab='Gym plans',gym=true,pick=1,sure='',uid,boss,mine,pass;
+const hash=async(u,p)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('irondeck|'+u.trim().toLowerCase()+'|'+p)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const login=(id,h,b)=>`<h2>${h}</h2><form class="c g" id="${id}">${field('user','Username')}${field('pw','Password','','password')}<button class="go">${b}</button></form>`;
+let P=[1,3,6,12];const DEF={1:1500,3:4000,6:7000,12:12000};
+const at=x=>new Date(x+'T12:00'),shift=(x,n)=>{const d=at(x);d.setDate(d.getDate()+n);return day(d)},gap=(a,b)=>Math.round((at(a)-at(b))/864e5);
+const addM=(x,n)=>{const d=at(x),k=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(k,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return shift(day(d),-1)};
+const live=()=>cfg().ends>=day(),base=n=>+(cfg()['p'+n]||DEF[n]||0),price=n=>Math.round(base(n)*(1-(live()?+cfg()['o'+n]||0:0)/100));
+
+const next=m=>m?.till>=day()?shift(m.till,1):day();
+async function confirmPay(id){const p=D.people.find(x=>x.id==id),q=p?.claim;if(!q?.n)return;const m=D.members.find(x=>x.uid==id),{id:mid,...o}=m||{visits:[],joined:day(),uid:id,name:p.name,phone:p.phone,goal:p.goal||''},from=next(m),r=ref('members',mid);
+await save(ref('payments').set({member:r.id,name:o.name,amt:q.a,date:day(),mode:'UPI',for:q.n+' month plan'}));
+await save(r.set({...o,fee:base(q.n),months:q.n,from,till:addM(from,q.n),paid:[...(o.paid||[]),{d:day(),a:q.a,n:q.n}].slice(-30)}));
+await save(ref('people',id).update({claim:null}),'Payment confirmed. Plan is active.')}
+function sync(){for(const m of D.members){if(!m.uid)continue;const v={name:m.name,fee:+m.fee||0,till:m.till||'',from:m.from||'',paid:m.paid||[]};const key=m.uid+JSON.stringify(v);if(key!=m.sent){m.sent=key;save(ref('cards',m.uid).set(v),'')}}}
+const cfg=()=>D.settings.find(s=>s.id=='gym')||{};
+const owes=m=>m.fee>0&&(!m.till||m.till<day());
+const away=m=>{const v=(m.visits||[]).at(-1);return v?Math.floor((new Date(day())-new Date(v))/864e5):null};
+const say=t=>$('status').textContent=t;
+async function save(p,ok){try{await p;say(ok||'Saved.')}catch(e){say('Not saved: '+(e.message||e.code))}}
+const ref=(c,id)=>id?db.doc(c+'/'+id):db.collection(c).doc();
+const wa=(p,t)=>{let n=String(p||'').replace(/\D/g,'');if(n.length==10)n='91'+n;return n?`<a href="https://wa.me/${n}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a>`:''};
+const card=(m)=>{const here=(m.visits||[]).includes(day()),a=away(m);
+return `<div class="c" data-id="${esc(m.id)}"><b>${esc(m.name)}</b><br>${m.fee?R(m.fee)+(owes(m)?', fee due':', paid till '+esc(m.till)):'Fee not set'}. ${a===null?'No visits yet':a?'Last visit '+a+' days ago':'Here today'}
+<div class="a">${here?'':'<button class="go" data-a="in">Check in</button>'}${m.fee?'<button data-a="pay">Record payment</button>':''}<button data-a="edit">Edit</button><button data-a="plan">Workout plan</button><button data-a="del">${sure==m.id?'Tap again to delete':'Delete'}</button>${wa(m.phone,`Hi ${m.name}, ${owes(m)?'your gym fee of '+R(m.fee)+' is due.'+(cfg().upi?' UPI: '+cfg().upi:''):'see you at the gym this week!'}`)}</div><pre></pre></div>`};
+const field=(n,l,v='',t='text')=>`<label>${l}<br><input name="${n}" type="${t}" value="${esc(v)}" style="width:100%"></label>`;
+const memberForm=(m={})=>`<form class="c g" id="mf" data-id="${esc(m.id||'')}">${field('name','Name',m.name)}${field('phone','Phone',m.phone,'tel')}${field('fee','Fee per plan (₹)',m.fee,'number')}<label>Plan<br><select name="months">${P.map(x=>`<option value="${x}" ${m.months==x?'selected':''}>${x} month${x>1?'s':''}</option>`).join('')}</select></label>${field('till','Paid till',m.till,'date')}${field('goal','Goal (e.g. muscle gain)',m.goal)}${m.id?'':field('adm','Admission fee (₹), if any','','number')+field('got','Amount received now (₹)','','number')+'<label>Paid by<br><select name="mode"><option>Cash</option><option>UPI</option><option>Bank</option><option>Card</option></select></label>'}<button class="go">${m.id?'Save changes':'Add member'}</button></form>`;
+const del=(c,id)=>`<button data-a="x" data-c="${c}" data-g="${esc(id)}">${sure==c+id?'Tap again to delete':'Delete'}</button>`;
+const payLink=(vpa,a)=>{const h=String(vpa||'').split('@')[1]||'',base=/^ok/i.test(h)?'tez://upi/pay':/^(ybl|ibl|axl)$/i.test(h)?'phonepe://pay':/^(paytm|pt)/i.test(h)?'paytmmp://pay':'upi://pay';return base+'?pa='+encodeURIComponent(cfg().upi)+'&pn='+encodeURIComponent(cfg().name||'Gym')+'&am='+a+'&cu=INR'};
+let showQR=false;
+const qrPoster=()=>{const q=qrcode(0,'M');q.addData(location.href.split('#')[0]);q.make();const c=document.createElement('canvas');c.width=640;c.height=800;const g=c.getContext('2d'),n=q.getModuleCount(),b=Math.floor(560/n),o=(640-n*b)/2;g.fillStyle='#fff';g.fillRect(0,0,640,800);g.fillStyle='#000';g.textAlign='center';g.font='900 60px "Big Shoulders Display",Impact,sans-serif';g.fillText(cfg().name||GYM?.name||'IronDeck',320,90,580);for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(o+x*b,130+y*b,b,b);g.font='32px sans-serif';g.fillText('Scan to open our gym',320,760);return c};
+const need='<p>Register on the Register and pay tab first.</p>';
+const U={
+'Admin'(){return login('lg','Admin','Log in')},
+'Gym plans'(){const tape='Strength / Conditioning / Consistency / '.repeat(3);return `<section class="hero"><div class="plate" aria-hidden="true"><span>20 KG</span></div><h3>Lift<br>heavier</h3><p>Pick a plan, check in daily and keep your progress moving at ${esc(cfg().name||GYM?.name||'IronDeck')}.</p><button class="go" data-a="see">See the plans</button></section><div class="tape" aria-hidden="true"><div>${tape}</div><div>${tape}</div></div><h2 id="plans">Gym plans</h2>${cfg().notice?`<div class="c due">${esc(cfg().notice)}</div>`:''}${live()&&cfg().offer?`<div class="c due"><b>${esc(cfg().offer)}</b>, ends ${esc(cfg().ends)}</div>`:''}<div class="plans">${P.map(n=>`<div class="c">${cfg()['l'+n]?`<b>${esc(cfg()['l'+n])}</b><br>`:''}${n} month${n>1?'s':''}<p>${esc(cfg()['i'+n])}</p><span class="n">${R(price(n))}</span>${price(n)<base(n)?`<s>${R(base(n))}</s><br>`:''}${R(Math.round(price(n)/n))} a month<div class="a"><button class="go" data-a="pick" data-n="${n}">Choose</button></div></div>`).join('')}</div>${['hours','closing','address','contact'].some(k=>cfg()[k])?`<h2>About the gym</h2><div class="c"><pre>${[['Opening hours','hours'],['Closing hours','closing'],['Address','address'],['Phone','contact']].filter(x=>cfg()[x[1]]).map(x=>x[0]+': '+esc(cfg()[x[1]])).join('\n')}</pre></div>`:''}`},
+'Register and pay'(){const s=cfg(),n=pick,q=mine?.claim,a=price(n);return `<h2>Register</h2><form class="c g" id="jf">${field('name','Name',mine?.name)}${field('phone','Phone',mine?.phone,'tel')}${field('goal','Goal',mine?.goal)}<label>Plan<br><select name="plan" style="width:100%">${P.map(v=>`<option value="${v}" ${v==n?'selected':''}>${v} month${v>1?'s':''}, ${R(price(v))}</option>`).join('')}</select></label>${field('vpa','Your UPI ID (like name@okaxis)',mine?.vpa)}<button class="go" style="justify-self:start;align-self:end">${q?.n?'Save details':'Pay now'}</button></form><h2>Payment</h2>${!mine?.name?'<p>Register above, then pay.</p>':q?.n?`<div class="c">Waiting for the gym to confirm ${R(q.a)} for ${+q.n} month(s).</div>`:`<form class="c" id="pf"><div class="a">${P.map(x=>`<button type="button" data-a="pick" data-n="${x}" class="${x==n?'go':''}">${x} mo</button>`).join('')}</div><p class="n">${R(a)}</p>${s.upi?`<p>Pay to UPI ID <b>${esc(s.upi)}</b>. <a href="${esc(payLink(mine.vpa,a))}" target="_blank">Open UPI app</a>. After paying, enter the reference number below.</p>`:'<p>The gym has not added its UPI ID yet.</p>'}${field('ref','UPI reference number')}<button class="go">I have paid</button></form>`}${(pass?.paid||[]).map(p=>`<div class="c">${esc(p.d)}: paid ${R(p.a)} ${+p.n?'for '+ +p.n+' month(s)':'(balance)'}</div>`).join('')}`},
+'Notifications'(){if(!mine?.name)return need;const left=pass?.till?gap(pass.till,day()):null;return `<h2>Notifications</h2><div class="c ${left!==null&&left<=7?'due':''}"><b>${left===null?'No active plan yet.':left<0?'Your gym fee is overdue.':left==0?'Your gym fee is due today.':left==1?'Tomorrow you have to pay your gym fees.':left<=7?'Your fee is due in '+left+' days.':'Paid till '+esc(pass.till)+'. '+left+' days left.'}</b></div>`}};
+const V={
+Today(){const M=D.members,month=day().slice(0,7);return `<h2>Today</h2><div class="g">${[['Members',M.length],['Checked in',M.filter(m=>(m.visits||[]).includes(day())).length],['Fees due',R(M.reduce((s,m)=>s+(owes(m)?+m.fee:0)+(+m.bal||0),0))],['Collected this month',R(D.payments.filter(p=>p.date.startsWith(month)).reduce((s,p)=>s+ +p.amt,0))],['New enquiries',D.leads.filter(l=>!l.done).length]].map(x=>`<div class="c">${x[0]}<span class="n">${x[1]}</span></div>`).join('')}</div><h2>Needs a call</h2>${M.filter(m=>owes(m)||away(m)>7).map(card).join('')||'<p>No one is overdue or missing for over a week.</p>'}`},
+'Plans and fees'(){const c=cfg();return `<h2>Plans, fees and offers</h2><form class="c g" id="ff">${P.map(n=>field('l'+n,n+' month plan name',c['l'+n])+field('i'+n,n+' month plan includes',c['i'+n])+field('p'+n,n+' month fee (₹)',base(n),'number')+field('o'+n,n+' month offer (% off)',c['o'+n]||0,'number')).join('')}${field('offer','Offer name',c.offer)}${field('ends','Offer ends',c.ends,'date')}<button class="go">Save fees</button></form><h2>Add or remove plans</h2><form class="c g" id="np">${field('m','Months','','number')}${field('fee','Fee (₹)','','number')}<button class="go">Add plan</button></form><div class="a">${P.map(n=>`<button data-a="rp" data-n="${n}">${sure=='p'+n?'Tap again to remove':'Remove '+n+' month'}</button>`).join('')}</div><p>Starting fees are a mid-range estimate. Set your own. GST on gym services is 5%, so decide if your fees include it.</p>`},
+Payments(){return `<h2>Payment history</h2><p>Deleting a record does not change the member’s paid-till date. Edit the member to change that.</p>${[...D.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="c"><b>${esc(p.name)}</b> ${R(p.amt)} on ${esc(p.date)}<div class="a">${del('payments',p.id)}</div></div>`).join('')||'<p>No payments recorded yet.</p>'}`},
+Members(){return `<h2>App sign-ups</h2>${D.people.map(p=>`<div class="c"><b>${esc(p.name)}</b> ${esc(p.phone)} ${p.claim?.n?`<br>Says they paid ${R(p.claim.a)} for ${+p.claim.n} month(s), UPI ref ${esc(p.claim.ref)}. Check your UPI app first.<br><button class="go" data-a="ok" data-p="${esc(p.id)}">Confirm payment</button> <button data-a="no" data-p="${esc(p.id)}">Reject claim</button>`:''} <button data-a="rs" data-p="${esc(p.id)}">${sure==p.id?'Tap again to remove':'Remove sign-up'}</button><br><select data-link="${esc(p.id)}"><option value="">Link to a member…</option>${D.members.map(m=>`<option value="${esc(m.id)}" ${m.uid==p.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`).join('')||'<p>No one has signed up from their phone yet.</p>'}<h2>Add a member</h2>${memberForm()}<h2>Members</h2><button data-a="csv">Download list</button><div style="margin-top:8px">${D.members.map(card).join('')||'<p>Add your first member above.</p>'}</div>`},
+Enquiries(){return `<h2>Trial enquiries</h2><form class="c g" id="lf">${field('name','Name')}${field('phone','Phone','','tel')}<button class="go">Add enquiry</button></form>${D.leads.map(l=>`<div class="c" data-id="${esc(l.id)}"><b>${esc(l.name)}</b> ${esc(l.phone)} ${l.done?'(joined)':''}<div class="a">${l.done?'':'<button data-a="join">Make member</button>'}${del('leads',l.id)}${wa(l.phone,`Hi ${l.name}, would you like to book a free trial session?`)}</div></div>`).join('')}`},
+Setup(){const s=cfg();return `<h2>Code</h2><form class="c g" id="gc">${field('code','New code (at least 6 characters)')}<button class="go">Change code</button></form><h2>Theme</h2><form class="c" id="tf"><div class="g"><label>First color (background)<input type="color" name="c1" value="${hex(s.c1)?s.c1:'#000000'}"></label><label>Second color (highlights)<input type="color" name="c2" value="${hex(s.c2)?s.c2:'#22c55e'}"></label></div><div class="a"><button class="go">Apply theme</button><button type="button" data-a="rt">Use original colors</button></div></form><h2>Your gym</h2><form class="c" id="sf">${field('name','Gym name',s.name)}${field('upi','UPI ID for fee messages',s.upi)}${field('hours','Opening hours',s.hours)}${field('closing','Closing hours',s.closing)}${field('address','Address',s.address)}${field('contact','Gym phone',s.contact,'tel')}<label>Notice to members<textarea name="notice">${esc(s.notice)}</textarea></label><button class="go">Save setup</button></form><h2>Gym QR code</h2><div class="c">${showQR&&window.qrcode?`<img src="${qrPoster().toDataURL()}" alt="QR code for your gym" style="display:block;width:100%;max-width:320px"><div class="a"><button data-a="qrdl">Download QR</button></div>`:'<button class="go" data-a="qr">Generate QR</button>'}</div><div class="a"><button data-a="out">Log out</button></div><h2>Grow the gym</h2><div class="c">Offer a free first week to friends of members. Run a monthly challenge. Sell 3 and 12 month plans at a discount. Add a beginners’ batch at a quiet hour. Call anyone missing for a week.</div>`}};
+const hex=c=>/^#[0-9a-f]{6}$/i.test(c||'');
+const lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return(x+.05)/(y+.05)};
+const ink=c=>ratio(c,'#000000')>ratio(c,'#ffffff')?'#000000':'#ffffff';
+function theme(){const{c1,c2}=cfg(),r=document.documentElement,on=hex(c1)&&hex(c2);r.classList.toggle('th',on);
+const v=on?{'--bg':c1,'--hot':c2,'--fg':ink(c1),'--card':`color-mix(in srgb,${c1} 90%,${c2})`,'--on':ink(c2),'--hl':ratio(c1,c2)<3?ink(c1):c2}:{};
+for(const k of['--bg','--hot','--fg','--card','--on','--hl'])v[k]?r.style.setProperty(k,v[k]):r.style.removeProperty(k);
+r.style.colorScheme=on?(ink(c1)=='#ffffff'?'dark':'light'):''}
+function draw(force){theme();$('title').textContent=document.title=cfg().name||GYM?.name||'IronDeck';document.documentElement.classList.toggle('mem',gym);P=cfg().plans||[1,3,6,12];if(!P.includes(pick))pick=P[0];const S=gym?U:V;if(!S[tab])tab=Object.keys(S)[0];if(!gym)$('title').textContent+=' manager';$('nav').innerHTML=Object.keys(S).sort((a,b)=>(a=='Admin')-(b=='Admin')).map(k=>`<button data-t="${k}" aria-current="${k==tab}">${k}</button>`).join('');
+if((!db&&tab!='Admin'&&tab!='Gym plans')||(!force&&$('view').contains(document.activeElement)&&document.activeElement.matches('input,select,textarea')))return;$('view').innerHTML=S[tab]()}
+$('nav').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw(true)}};
+$('view').onsubmit=async e=>{e.preventDefault();const f=e.target,x=Object.fromEntries(new FormData(f));
+if(f.id=='lg'||f.id=='cl'){const u=x.user.trim();if(!boss)return say('This account does not have manager access.');if(!u||x.pw.length<6)return say('Enter a username and a password of at least 6 characters.');const h=await hash(u,x.pw);if(f.id=='lg'&&h!=(cfg().adm||'c7e1a2606d3f6129a53c8bde2702b15f59589416b6e63d0f0a0282e13d84c0e2'))return say('Wrong username or password.');document.activeElement.blur();if(f.id=='cl')await save(ref('settings','gym').set({...cfg(),adm:h}),'Admin login saved.');else say('');f.reset();gym=false;tab='Today';return draw(true)}
+if(f.id=='gc'){const c=x.code.trim();if(c.length<6)return say('Use at least 6 characters.');if(GYMS.some(g=>g.id!=GYM.id&&codeOf(g)==c))return say('Choose a different code.');document.activeElement.blur();try{await ref('settings','gym').set({...cfg(),code:c});localStorage.setItem('irondeck-gym',JSON.stringify({code:c}));say('Your code is now '+c)}catch{say('Not saved. Try again.')}return draw(true)}
+if(f.id=='np'){const n=Math.round(+x.m),fee=+x.fee;if(!(n>=1&&n<=36&&fee>0))return say('Enter 1 to 36 months and a fee.');document.activeElement.blur();await save(ref('settings','gym').set({...cfg(),plans:[...new Set([...P,n])].sort((a,b)=>a-b),['p'+n]:fee,['o'+n]:0}),'Plan added.');return draw(true)}
+if(f.id=='pf'){const v=x.ref.trim();if(!v)return say('Enter the UPI reference number.');document.activeElement.blur();await save(ref('people',uid).update({claim:{n:pick,a:price(pick),ref:v}}),'Sent. The gym will confirm it.');return draw(true)}
+if(f.id=='ff'){document.activeElement.blur();for(const k in x)if(/^(p|o)\d/.test(k))x[k]=Math.max(0,+x[k]||0);await save(ref('settings','gym').set({...cfg(),...x}),'Fees saved.');return draw(true)}
+if(f.id=='jf'){if(!x.name.trim())return say('Enter your name first.');const{plan,...me}=x;me.vpa=me.vpa.trim();const paying=!mine?.claim?.n;if(paying&&!/^[\w.-]+@[a-z0-9]+$/i.test(me.vpa))return say('Enter your UPI ID, like name@okaxis.');pick=+plan;if(paying&&cfg().upi){const l=document.createElement('a');l.href=payLink(me.vpa,price(pick));l.target='_blank';document.body.append(l);l.click();l.remove()}document.activeElement.blur();await save(ref('people',uid).set({...mine,...me}),paying&&!cfg().upi?'Saved. The gym has not added its UPI ID yet.':'Saved.');return draw(true)}
+if(f.id!='sf'&&f.id!='tf'&&!x.name.trim())return say('Enter a name first.');
+document.activeElement.blur();
+if(f.id=='mf'){const old=D.members.find(m=>m.id==f.dataset.id),{id,...o}=old||{};await save(ref('members',id).set({visits:[],...o,...x,fee:+x.fee||0,months:+x.months}))}
+if(f.id=='lf')await save(ref('leads').set(x));
+if(f.id=='tf'){document.activeElement.blur();await save(ref('settings','gym').set({...cfg(),...x}),'Theme applied.');return draw(true)}
+if(f.id=='sf')await save(ref('settings','gym').set({...cfg(),...x}));draw(true)};
+$('view').onclick=async e=>{const a=e.target.dataset.a;if(!a)return;
+if(a=='x'){const{c,g}=e.target.dataset;if(sure!=c+g){sure=c+g;return draw(true)}sure='';await save(ref(c,g).delete(),'Deleted.');return draw(true)}
+if(a=='no'){await save(ref('people',e.target.dataset.p).update({claim:null}),'Claim rejected.');return draw(true)}
+if(a=='rt'){await save(ref('settings','gym').set({...cfg(),c1:'',c2:''}),'Original colors restored.');return draw(true)}
+if(a=='see')return $('plans').scrollIntoView({behavior:'smooth'});
+if(a=='qr'){if(!window.qrcode)return say('The QR tool did not load. Refresh and try again.');showQR=true;return draw(true)}
+if(a=='qrdl'){if(!dl)return say('Downloads are not available in this view.');const data=await new Promise(r=>qrPoster().toBlob(r));try{await dl.save({filename:'gym-qr.png',data})}catch{say('Download cancelled.')}return}
+if(a=='out'){gym=true;tab='Gym plans';return draw(true)}
+if(a=='rp'||a=='rs'){const t=e.target.dataset,key=a=='rp'?'p'+t.n:t.p;if(sure!=key){sure=key;return draw(true)}sure='';
+if(a=='rp'){if(P.length<2)return say('Keep at least one plan.');await save(ref('settings','gym').set({...cfg(),plans:P.filter(n=>n!=t.n)}),'Plan removed.')}
+if(a=='rs')await save(ref('people',t.p).delete(),'Sign-up removed.');
+return draw(true)}
+if(a=='pick'){pick=+e.target.dataset.n;tab='Register and pay';return draw(true)}
+if(a=='ok'){e.target.disabled=true;await confirmPay(e.target.dataset.p);return draw(true)}
+const box=e.target.closest('[data-id]'),id=box?.dataset.id,m=D.members.find(x=>x.id==id);
+if(a=='in')await save(ref('members',id).update({visits:[...(m.visits||[]),day()].slice(-60)}),m.name+' checked in.');
+if(a=='pay'){const from=next(m);await save(ref('payments').set({member:id,name:m.name,amt:m.fee,date:day(),for:(m.months||1)+' month plan'}));await save(ref('members',id).update({from,till:addM(from,m.months||1)}),'Payment recorded.')}
+if(a=='edit'){box.innerHTML=memberForm(m)}
+if(a=='del'){if(sure==id){await save(ref('members',id).delete(),'Deleted.')}else{sure=id;draw(true)}}
+if(a=='join'){const l=D.leads.find(x=>x.id==id);await save(ref('members').set({name:l.name,phone:l.phone,fee:0,months:1,visits:[],joined:day()}));await save(ref('leads',id).update({done:true}),l.name+' is now a member.')}
+if(a=='plan'){const out=box.querySelector('pre');if(!sample){out.textContent='AI is not available in this view.';return}out.textContent='Writing a plan…';
+try{await sample(`Write a short one-week beginner-safe gym plan for an adult. Goal: ${m.goal||'general fitness'}. Plain text, under 150 words. Tell them to check with a trainer about injuries or health conditions.`,{onText:({text})=>out.textContent=text})}catch(err){out.textContent='Could not write a plan: '+err.message}}
+if(a=='csv'){if(!dl)return say('Downloads are not available in this view.');const q=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';try{await dl.save({filename:'members.csv',data:[['Name','Phone','Fee','Paid till'],...D.members.map(m=>[m.name,m.phone,m.fee,m.till])].map(r=>r.map(q).join(',')).join('\n')})}catch{say('Download cancelled.')}}};
+$('view').onchange=async e=>{const p=e.target.dataset.link;if(!p)return;e.target.blur();for(const m of D.members)if(m.uid==p&&m.id!=e.target.value)await save(ref('members',m.id).update({uid:''}));if(e.target.value)await save(ref('members',e.target.value).update({uid:p}),'Linked.')};
+$('gateForm').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target)),g=match(x.code),norm=t=>String(t||'').trim().toLowerCase();let nm=g?.name;try{nm=JSON.parse(localStorage.getItem('irondeck-data-'+g.id))['settings/gym'].name||nm}catch{}if(!g||norm(x.gym)!=norm(nm))return $('gateMsg').textContent='The gym name and code don’t match. Check them and try again.';try{localStorage.setItem('irondeck-gym',JSON.stringify({code:x.code.trim()}));$('gate').classList.add('enter');setTimeout(()=>location.reload(),750)}catch{$('gateMsg').textContent='This browser is blocking storage. Turn off private mode and try again.'}};
+/* wheel speeds up while typing */
+$('gateForm').oninput=()=>{const w=$('gdisc').getAnimations().at(-1);if(!w)return;w.playbackRate=6;clearTimeout(w.t);w.t=setTimeout(()=>w.playbackRate=1,400)};
+/* light and wheel follow the finger or mouse; shake on a wrong entry */
+$('gate').onpointermove=e=>{const g=$('gate'),r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;g.style.setProperty('--x',x+'px');g.style.setProperty('--y',y+'px');g.style.setProperty('--tx',(x/r.width-.5)*-24+'px');g.style.setProperty('--ty',(y/r.height-.5)*-24+'px')};
+$('gateForm').addEventListener('submit',()=>{const f=$('gateForm');f.classList.remove('bad');if($('gateMsg').textContent){void f.offsetWidth;f.classList.add('bad')}});
+$('switch').onclick=()=>{localStorage.removeItem('irondeck-gym');location.reload()};
+// Accounts: fee register, cash book and month summary
+D.books=[];
+let mon=day().slice(0,7);
+const MODES=['Cash','UPI','Bank','Card'],HEADS={in:['Admission fee','Personal training','Supplements and sales','Other income'],out:['Rent','Salaries','Electricity and water','Equipment','Repairs and cleaning','Marketing','Tax','Other expense']};
+const entries=()=>[...D.payments.map(p=>({c:'payments',id:p.id,date:p.date,who:p.name,head:p.for||'Membership fee',mode:p.mode||'',in:+p.amt||0,out:0})),...D.books.map(b=>({c:'books',id:b.id,date:b.date,who:b.note||'',head:b.head,mode:b.mode,in:b.type=='in'?+b.amt:0,out:b.type=='out'?+b.amt:0}))].sort((a,b)=>a.date.localeCompare(b.date));
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const table=(h,rows,none)=>rows.length?`<div class="c" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;white-space:nowrap;text-align:left"><tr>${h.map(x=>`<th style="padding:6px 10px">${x}</th>`).join('')}</tr>${rows.map(r=>`<tr style="border-top:1px solid #8886">${r.map(x=>`<td style="padding:6px 10px">${x}</td>`).join('')}</tr>`).join('')}</table></div>`:`<p>${none}</p>`;
+V.Accounts=()=>{const all=entries(),m=all.filter(e=>e.date.startsWith(mon)),open=all.filter(e=>e.date<mon),start=sum(open,'in')-sum(open,'out'),inn=sum(m,'in'),out=sum(m,'out'),due=D.members.filter(owes);let bal=start;
+const heads={};for(const e of m){const k=(e.in?'Money in: ':'Money out: ')+(e.c=='payments'?'Membership fees':e.head);heads[k]=(heads[k]||0)+e.in+e.out}
+return `<h2>Accounts</h2><label>Month <input type="month" id="mon" value="${mon}"></label>
+<div class="g" style="margin-top:12px">${[['Money in',inn],['Money out',out],[inn<out?'Cash shortfall':'Cash surplus',Math.abs(inn-out)],['Fees pending today',D.members.reduce((s,x)=>s+(owes(x)?+x.fee:0)+(+x.bal||0),0)],...MODES.map(k=>[k+' received',sum(m.filter(e=>e.mode==k),'in')])].map(x=>`<div class="c">${x[0]}<span class="n">${R(x[1])}</span></div>`).join('')}</div>
+<h2>Who has paid</h2><p>Status as of today. Unpaid members are listed first.</p>${table(['Member','Joined','Status','Fee','Balance','Paid till','Last payment'],[...D.members].sort((a,b)=>(owes(b)||+b.bal>0)-(owes(a)||+a.bal>0)).map(x=>{const l=D.payments.filter(p=>p.member==x.id).map(p=>p.date).sort().at(-1);return[esc(x.name),esc(x.joined||'-'),+x.bal>0&&!owes(x)?'<b style="background:#8a5a00;color:#fff;padding:2px 8px;border-radius:4px">Part paid</b>':!x.fee?'Fee not set':owes(x)?'<b style="background:#c62828;color:#fff;padding:2px 8px;border-radius:4px">Not paid</b>':'<b style="background:#1b6e3c;color:#fff;padding:2px 8px;border-radius:4px">Paid</b>',R(x.fee),R((owes(x)?+x.fee:0)+(+x.bal||0)),esc(x.till||'-'),esc(l||'-')]}).concat(D.people.filter(q=>!D.members.some(m=>m.uid==q.id)).map(q=>[esc(q.name),'-',q.claim?.n?'Says paid, confirm in Members':'New sign-up, not paid','-',q.claim?.n?R(q.claim.a):'-','-','-'])),'No members yet.')}
+<h2>Add an entry</h2><p>Member fees come in here by themselves. Add everything else.</p><form class="c g" id="bk"><label>Type<br><select name="what" style="width:100%">${Object.entries(HEADS).map(([t,l])=>`<optgroup label="Money ${t}">${l.map(h=>`<option value="${t}|${h}">${h}</option>`).join('')}</optgroup>`).join('')}</select></label>${field('amt','Amount (₹)','','number')}${field('date','Date',day(),'date')}<label>Paid by<br><select name="mode" style="width:100%">${MODES.map(k=>`<option>${k}</option>`).join('')}</select></label>${field('note','Details (who or what for)')}<button class="go">Save entry</button></form>
+<h2>Cash book</h2><p>Opening balance: <b>${R(start)}</b>. Closing balance: <b>${R(start+inn-out)}</b>. This covers all modes together.</p>${table(['Date','What for','Who / details','Mode','In','Out','Balance',''],m.map(e=>{bal+=e.in-e.out;return[esc(e.date),esc(e.head),esc(e.who),`<select data-mode="${esc(e.id)}" data-c="${e.c}">${['',...MODES].map(k=>`<option value="${k}" ${k==e.mode?'selected':''}>${k||'Choose'}</option>`).join('')}</select>`,e.in?R(e.in):'',e.out?R(e.out):'',R(bal),e.c=='books'?del('books',e.id):'']}),'No entries this month.')}
+<h2>Where the money went</h2>${table(['Head','Total'],Object.entries(heads).sort().map(([k,v])=>[esc(k),R(v)]),'Nothing to total yet.')}<button class="go" data-a="acsv">Download for accountant</button>`};
+const oldSubmit=$('view').onsubmit;
+$('view').onsubmit=async e=>{if(e.target.id!='bk')return oldSubmit(e);e.preventDefault();const{what,...x}=Object.fromEntries(new FormData(e.target)),[type,head]=what.split('|');if(!(+x.amt>0)||!x.date)return say('Enter an amount and a date.');document.activeElement.blur();mon=x.date.slice(0,7);await save(ref('books').set({...x,type,head,amt:+x.amt}),'Entry saved.');draw(true)};
+$('view').addEventListener('change',async e=>{const t=e.target;if(t.id=='mon'){mon=t.value||day().slice(0,7);draw(true)}else if(t.dataset.mode){await save(ref(t.dataset.c,t.dataset.mode).update({mode:t.value}));draw(true)}});
+$('view').addEventListener('click',async e=>{if(e.target.dataset.a!='acsv')return;const q=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';await dl.save({filename:'accounts-'+mon+'.csv',data:'\ufeff'+[['Date','What for','Details','Mode','In','Out'],...entries().filter(x=>x.date.startsWith(mon)).map(x=>[x.date,x.head,x.who,x.mode,x.in||'',x.out||''])].map(r=>r.map(q).join(',')).join('\n')})});
+
+// Admissions, part payments and balances
+async function takeFee(id,m,got,mode,adm,start){const r=ref('members',id),mid=r.id,n=+m.months||1,out={...m};
+if(start){const from=next(m);out.from=from;out.till=m.typed||addM(from,n)}
+delete out.typed;delete out.id;
+if(got>0){const a=Math.min(got,adm),add=(amt,head)=>save(ref('payments').set({member:mid,name:m.name,amt,date:day(),mode,for:head}),'');
+if(a)await add(a,'Admission fee');if(got>a)await add(got-a,start?n+' month plan':'Balance payment');
+out.paid=[...(m.paid||[]),{d:day(),a:got,n:start?n:0}].slice(-30)}
+await save(r.set(out))}
+const prevSubmit=$('view').onsubmit;
+$('view').onsubmit=async e=>{const f=e.target,isNew=f.id=='mf'&&!f.dataset.id;if(!isNew&&f.id!='col')return prevSubmit(e);e.preventDefault();
+const x=Object.fromEntries(new FormData(f)),got=+x.got||0;if(got<0)return say('Amount cannot be negative.');
+if(isNew){const{adm,got:_,mode,till,...p}=x,fee=+p.fee||0,extra=Math.max(0,+adm||0),total=fee+extra;if(!p.name.trim())return say('Enter a name first.');if(got>total)return say('Received is more than the total of '+R(total)+'.');
+document.activeElement?.blur();await takeFee(undefined,{visits:[],...p,fee,months:+p.months,till,typed:till,joined:day(),bal:got?total-got:extra},got,mode,extra,got>0&&fee>0);say('Member added to Members and Accounts.')}
+else{const m=D.members.find(a=>a.id==x.who);if(!m)return say('Choose a member.');const start=owes(m),total=(start?+m.fee:0)+(+m.bal||0);if(!(got>0&&got<=total))return say('Enter an amount from ₹1 to '+R(total)+'.');
+document.activeElement?.blur();await takeFee(m.id,{...m,bal:total-got},got,x.mode,0,start);say('Payment recorded.')}
+draw(true)};
+const baseAccounts=V.Accounts;
+V.Accounts=()=>{const open=D.members.filter(m=>owes(m)||+m.bal>0),form=`<h2>Collect a fee</h2><p>Full or part payment. Anything unpaid stays as a balance.</p>${open.length?`<form class="c g" id="col"><label>Member<br><select name="who" style="width:100%">${open.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}, ${R((owes(m)?+m.fee:0)+(+m.bal||0))} pending</option>`).join('')}</select></label>${field('got','Amount received (₹)','','number')}<label>Paid by<br><select name="mode" style="width:100%">${MODES.map(k=>`<option>${k}</option>`).join('')}</select></label><button class="go">Record payment</button></form>`:'<p>Nothing is pending.</p>'}`;
+return baseAccounts().replace('<h2>Who has paid</h2>',form+'<h2>Who has paid</h2>')};
+// CA view: double-entry books, April to March
+HEADS.in.push('Owner capital added','Loan received');HEADS.out.push('Owner withdrawal','Loan repayment','GST paid');HEADS.move=['Cash deposited in bank','Cash withdrawn from bank'];
+const fyOf=d=>+d.slice(0,4)-(+d.slice(5,7)<4?1:0),opening=()=>D.settings.find(s=>s.id=='books')||{};
+let fy=fyOf(day());
+const acct=h=>({'Owner capital added':['Capital','L'],'Owner withdrawal':['Capital','L'],'Loan received':['Loan','L'],'Loan repayment':['Loan','L'],'GST paid':['GST payable','L'],'Equipment':['Equipment','A']}[h]);
+function books(){const o=opening(),J=[],type={Cash:'A','Bank and UPI':'A','Mode not chosen':'A',Equipment:'A',Debtors:'A',Loan:'L',Capital:'L','GST payable':'L'};
+const post=(date,dr,cr,amt,note)=>{if(amt)J.push({date,dr,cr,amt:Math.round(amt*100)/100,note})},end=fy+1+'-03-31';
+const rows=entries().filter(e=>e.date<=end),first=rows[0]?fyOf(rows[0].date):fy,start=Math.min(first,fy)+'-04-01';
+post(start,'Cash','Capital',+o.cash,'Opening');post(start,'Bank and UPI','Capital',+o.bank,'Opening');post(start,'Equipment','Capital',+o.equip,'Opening');post(start,'Capital','Loan',+o.loan,'Opening');
+for(const e of rows){const money=e.mode=='Cash'?'Cash':e.mode?'Bank and UPI':'Mode not chosen',note=(e.head+' '+e.who).trim();
+if(/^Cash (dep|with)/.test(e.head)){const b=D.books.find(x=>x.id==e.id),dep=/dep/.test(e.head);post(e.date,dep?'Bank and UPI':'Cash',dep?'Cash':'Bank and UPI',+b.amt,note);continue}
+const h=e.c=='payments'&&e.head!='Admission fee'?'Membership fees':e.head,[a,t]=acct(h)||[h,e.in?'I':'E'];type[a]=t;
+if(e.in){post(e.date,money,a,e.in,note);if(o.gst=='yes'&&t=='I')post(e.date,a,'GST payable',e.in*5/105,'GST in receipt')}else post(e.date,a,money,e.out,note)}
+const bal=D.members.reduce((s,m)=>s+(+m.bal||0),0);type['Membership fees']='I';if(fy==fyOf(day()))post(day(),'Debtors','Membership fees',bal,'Unpaid part payments');
+type.Depreciation='E';const rate=(o.rate===undefined||o.rate===''?15:+o.rate)/100;
+for(let y=Math.min(first,fy);y<=fy;y++){const to=y+1+'-03-31',v=J.filter(j=>j.date<=to).reduce((s,j)=>s+(j.dr=='Equipment'?j.amt:0)-(j.cr=='Equipment'?j.amt:0),0);post(to,'Depreciation','Equipment',Math.max(0,v*rate),'Depreciation')}
+const T={},P={},from=fy+'-04-01';for(const j of J)for(const[a,v]of[[j.dr,j.amt],[j.cr,-j.amt]]){T[a]=(T[a]||0)+v;if(j.date>=from)P[a]=(P[a]||0)+v}
+const names=Object.keys(T).sort(),inc=names.filter(a=>type[a]=='I'&&P[a]).map(a=>[a,-P[a]]),exp=names.filter(a=>type[a]=='E'&&P[a]).map(a=>[a,P[a]]),tot=l=>l.reduce((s,x)=>s+x[1],0),profit=tot(inc)-tot(exp);
+const assets=names.filter(a=>type[a]=='A'&&Math.abs(T[a])>.001).map(a=>[a,T[a]]),past=-names.filter(a=>'IE'.includes(type[a])).reduce((s,a)=>s+T[a]-(P[a]||0),0);
+const liab=[...names.filter(a=>type[a]=='L'&&Math.abs(T[a])>.001).map(a=>[a,-T[a]]),['Profit of earlier years',past],['Profit this year',profit]];
+return{J,inc,exp,profit,assets,liab,tot,trial:names.filter(a=>Math.abs(T[a])>.001).map(a=>[a,T[a]>0?T[a]:'',T[a]<0?-T[a]:''])}}
+const M2=n=>n===''?'':R(Math.round(n*100)/100),two=l=>l.map(([a,v])=>[esc(a),M2(v)]);
+function caView(){const b=books(),o=opening(),y=fyOf(day());
+return `<h2>CA view</h2><label>Financial year <select id="fy">${[y,y-1,y-2].map(v=>`<option value="${v}" ${v==fy?'selected':''}>April ${v} to March ${v+1}</option>`).join('')}</select></label>
+<h3>Profit and loss</h3>${table(['Head','Amount'],[...two(b.inc),['<b>Total income</b>',M2(b.tot(b.inc))],...two(b.exp),['<b>Total expenses</b>',M2(b.tot(b.exp))],['<b>Net profit or loss</b>',M2(b.profit)]],'')}
+<h3>Balance sheet at year end or today</h3>${table(['Assets','Amount'],[...two(b.assets),['<b>Total</b>',M2(b.tot(b.assets))]],'')}${table(['Capital and liabilities','Amount'],[...two(b.liab),['<b>Total</b>',M2(b.tot(b.liab))]],'')}
+<h3>Trial balance</h3>${table(['Account','Debit','Credit'],b.trial.map(r=>[esc(r[0]),M2(r[1]),M2(r[2])]),'No entries yet.')}
+<button class="go" data-a="capack">Download CA file</button>
+<h3>Opening balances and tax settings</h3><form class="c g" id="ob">${field('cash','Cash in hand at start (₹)',o.cash,'number')}${field('bank','Bank balance at start (₹)',o.bank,'number')}${field('equip','Equipment value at start (₹)',o.equip,'number')}${field('loan','Loan owed at start (₹)',o.loan,'number')}${field('rate','Depreciation % a year',o.rate??15,'number')}<label>GST registered?<br><select name="gst"><option value="no">No</option><option value="yes" ${o.gst=='yes'?'selected':''}>Yes, fees include 5%</option></select></label><button class="go">Save</button></form>`}
+const monthView=V.Accounts;V.Accounts=()=>monthView()+caView();
+const sub3=$('view').onsubmit;$('view').onsubmit=async e=>{if(e.target.id!='ob')return sub3(e);e.preventDefault();const x=Object.fromEntries(new FormData(e.target));document.activeElement?.blur();await save(ref('settings','books').set(x),'Saved.');draw(true)};
+$('view').addEventListener('change',e=>{if(e.target.id=='fy'){fy=+e.target.value;e.target.blur();draw(true)}});
+$('view').addEventListener('click',async e=>{if(e.target.dataset.a!='capack')return;const b=books(),q=v=>'"'+String(v??'').replace(/^[=+\-@](?!\d)/,"'$&").replace(/"/g,'""')+'"';
+const rows=[['Financial year',fy+'-'+(fy+1)],[],['PROFIT AND LOSS'],...b.inc,['Total income',b.tot(b.inc)],...b.exp,['Total expenses',b.tot(b.exp)],['Net profit',b.profit],[],['ASSETS'],...b.assets,[],['CAPITAL AND LIABILITIES'],...b.liab,[],['TRIAL BALANCE','Debit','Credit'],...b.trial,[],['JOURNAL'],['Voucher','Date','Debit','Credit','Amount','Narration'],...b.J.sort((a,c)=>a.date.localeCompare(c.date)).map((j,i)=>[i+1,j.date,j.dr,j.cr,j.amt,j.note])];
+await dl.save({filename:'ca-file-'+fy+'.csv',data:'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')})});
+
+(()=>{if(!GYM){document.documentElement.classList.add('mem');$('gate').hidden=false;document.querySelector('header').hidden=document.querySelector('main').hidden=true;return}
+/* Fee reminders: start 2 days before the fee date, repeat daily until paid */
+const gymName=()=>cfg().name||GYM?.name||'IronDeck',nice=d=>at(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+function feeState(m){const due=m.till?shift(m.till,1):day(),left=gap(due,day()),bal=+m.bal||0,claim=D.people.find(p=>p.id==m.uid)?.claim?.n;
+const paid=D.payments.filter(p=>p.member==m.id&&p.date==day()&&p.for!='Admission fee').reduce((t,p)=>t+ +p.amt,0);
+const remind=!claim&&((+m.fee>0&&left<=2)||bal>0),amt=(left<=2?+m.fee||0:0)+bal;
+const when=!m.till?'is due now':left==2?'is due in 2 days':left==1?'is due tomorrow':left==0?'is due today':left<0?'was due on '+nice(due):'';
+return{due,left,paid,claim,remind,amt,when}}
+function feeText(m){const f=feeState(m),hi=`Hi ${m.name}, `,end=` - ${gymName()}`;
+if(f.paid)return{kind:'paid',btn:'Send payment confirmation',text:hi+`we received your payment of ${R(f.paid)}. `+(m.till?`Your plan is active till ${nice(m.till)}. `:'')+(+m.bal>0?`Balance left: ${R(m.bal)}. `:'')+'Thank you!'+end};
+if(f.remind)return{kind:'due',btn:'Send fee reminder',text:hi+(f.left<=2&&+m.fee>0?`your gym fee of ${R(f.amt)} ${f.when}.`:`you have a pending balance of ${R(m.bal)}.`)+' Please pay to continue your membership. If you have already paid, please ignore this.'+end};
+return{kind:'ok',btn:'Send message',text:hi+(f.claim?'we got your payment details and are checking them.':m.till?`your plan is active till ${nice(m.till)}.`:'please contact us about your gym plan.')+end}}
+V['Send notification']=()=>{const rank={due:0,paid:1,ok:2},L=D.members.map(m=>({m,f:feeState(m),t:feeText(m)})).sort((a,b)=>rank[a.t.kind]-rank[b.t.kind]||a.f.left-b.f.left);
+const left=L.filter(x=>x.t.kind!='ok'&&x.m.wa!=day()+x.t.kind).length;
+return `<h2>Send notification</h2><p>${left} to send today. The button opens WhatsApp with the message ready; press send there.</p>`+(L.map(({m,f,t})=>{let n=String(m.phone||'').replace(/\D/g,'');if(n.length==10)n='91'+n;
+return `<div class="c ${t.kind=='due'?'due':''}"><b>${esc(m.name)}</b><p>${t.kind=='paid'?'Paid today':f.claim?'Payment waiting for your confirmation':t.kind=='due'?'Fee '+(+m.fee>0&&f.left<=2?f.when:'balance pending')+': '+R(f.amt):m.till?'Next fee date: '+nice(f.due):'No plan yet'}${m.wa==day()+t.kind?'. Sent today ✓':''}</p>${n?`<a href="https://wa.me/${n}?text=${encodeURIComponent(t.text)}" target="_blank" rel="noopener" data-wa="${esc(m.id)}" data-k="${t.kind}">${t.btn}</a>`:'<p>Add a phone number to message this member.</p>'}</div>`}).join('')||'<p>No members yet. Add a member first.</p>')};
+$('view').addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(!a)return;const{wa:id,k}=a.dataset;setTimeout(()=>save(ref('members',id).update({wa:day()+k}),'WhatsApp opened.'),300)});
+U['Notifications']=()=>{if(!mine?.name)return need;const m=D.members.find(x=>x.uid==uid);let due=false,msg='No active plan yet.';
+if(m){const f=feeState(m);due=f.remind;msg=f.claim?'Payment sent. Waiting for the gym to confirm.':f.remind?(f.left<=2&&+m.fee>0?`Your gym fee of ${R(f.amt)} ${f.when}.`:`You have a pending balance of ${R(m.bal)}.`):m.till?`${f.paid?'Payment received. ':''}Paid till ${nice(m.till)}. Next fee date: ${nice(f.due)}.`:msg}
+return `<h2>Notifications</h2><div class="c ${due?'due':''}"><b>${esc(msg)}</b></div>`};
+const plainDraw=draw;draw=force=>{plainDraw(force);const m=gym&&D.members.find(x=>x.uid==uid),b=$('nav').querySelector('[data-t="Notifications"]');if(b&&m&&feeState(m).remind)b.textContent='Notifications (1)'};
+/* Show gym name, admin username and gym code after login */
+const loginSubmit=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target,isLogin=f.id=='lg'||f.id=='cl',u=isLogin?String(new FormData(f).get('user')).trim():'';await loginSubmit(e);if(isLogin&&!gym){await save(ref('settings','gym').set({...cfg(),user:u}),' ');draw(true)}};
+const plainToday=V.Today;V.Today=()=>`<div class="c"><p>Gym name: <b>${esc(cfg().name||GYM.name)}</b></p><p>Code: <b>${esc(codeOf(GYM))}</b></p></div>`+plainToday();
+/* Keep the current code visible in Setup */
+const plainSetup=V.Setup;V.Setup=()=>`<div class="c" role="status">Your code is now <b>${esc(codeOf(GYM))}</b></div>`+plainSetup();
+/* Owner login: only the owner can create a gym name and code */
+const OWNER='81a5c13d3a3d1e024bf1a131e4f27e4564e9f3ab9e00ec64572931a5dd56f3a8';let owner=false;
+const made=()=>{try{return JSON.parse(localStorage.getItem('irondeck-gyms')||'[]')}catch{return[]}};
+const plainAdmin=U.Admin;U.Admin=()=>plainAdmin()+(!OWNER?'':!owner?login('ol','Owner login','Log in as owner'):`<h2>Create a gym</h2><form class="c g" id="ng" style="grid-template-columns:1fr">${field('gn','Gym name')}${field('gc','Code (at least 6 characters)')}<button class="go">Create gym</button></form>${made().map(g=>`<div class="c"><p>Gym name: <b>${esc(g.name)}</b></p><p>Code: <b>${esc(codeOf(g))}</b></p><button data-dlg="${esc(g.id)}">Download gym file</button></div>`).join('')}`);
+const ownerSubmit=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target;if(f.id!='ol'&&f.id!='ng')return ownerSubmit(e);e.preventDefault();const x=Object.fromEntries(new FormData(f));
+if(f.id=='ol'){if(await hash(x.user,x.pw)!=OWNER)return say('Wrong owner username or password.');owner=true;say('')}
+else{const name=x.gn.trim(),code=x.gc.trim();if(!owner)return;if(!name||code.length<6)return say('Enter a gym name and a code of at least 6 characters.');
+if(GYMS.some(g=>g.name.toLowerCase()==name.toLowerCase()||codeOf(g)==code))return say('That gym name or code is already used.');
+const g={id:'g-'+crypto.randomUUID(),name,code};try{localStorage.setItem('irondeck-gyms',JSON.stringify([...made(),g]))}catch{return say('Not saved. This browser is blocking storage.')}GYMS.push(g);say('Created '+name+' with code '+code)}
+document.activeElement?.blur();draw(true)};
+$('view').addEventListener('click',e=>{const id=e.target.dataset.dlg,g=owner&&made().find(x=>x.id==id);if(!g)return;
+const one=JSON.stringify([{id:g.id,name:g.name,code:codeOf(g)}]).replace(/</g,'\\u003c');
+const out=SRC.replace(/const GYMS=\[[\s\S]*?\n\];/,()=>'const GYMS='+one+';').replace(/const OWNER='[0-9a-f]{64}'/,()=>"const OWNER=''");
+dl.save({filename:'IronDeck_'+g.name.replace(/\W+/g,'_')+'.html',data:out})});
+db=localDB('irondeck-data-'+GYM.id);boss=true;
+const idKey='irondeck-user-'+GYM.id;uid=localStorage.getItem(idKey);if(!uid){uid=crypto.randomUUID();localStorage.setItem(idKey,uid)}
+dl={save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data]));l.download=filename;l.click()}};
+say('');for(const k in D)db.collection(k).onSnapshot(s=>{D[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(k=='members')sync();draw()});
+db.doc('people/'+uid).onSnapshot(s=>{mine=s.data();draw()});db.doc('cards/'+uid).onSnapshot(s=>{pass=s.data();draw()});
+draw(true);
+/* Retention radar, enquiry follow-up, workout planner */
+function risk(m){const v=m.visits||[],a=away(m),ago=d=>gap(day(),d),why=[];let n=0;const add=(p,t)=>{n+=p;why.push(t)};
+if(a===null){if(m.joined&&ago(m.joined)>7)add(40,'joined over a week ago, never checked in')}else if(a>14)add(60,'away '+a+' days');else if(a>7)add(40,'away '+a+' days');
+const now=v.filter(d=>ago(d)<14).length,before=v.filter(d=>ago(d)>=14&&ago(d)<28).length;if(before>=3&&now<before/2)add(30,'visits have more than halved');
+if(owes(m))add(30,'fee overdue');else if(m.till&&gap(m.till,day())<=7)add(15,'plan ends soon');return{m,n:Math.min(n,100),why}}
+V['Retention radar']=()=>{const L=D.members.map(risk).filter(x=>x.n>=30).sort((a,b)=>b.n-a.n),open=D.leads.filter(l=>!l.done),gn=cfg().name||GYM.name;
+return `<h2>Retention radar</h2><p>${L.length} members may quit. Their plan fees add up to <b>${R(L.reduce((s,x)=>s+(+x.m.fee||0),0))}</b>.</p>${L.map(({m,n,why})=>`<div class="c ${n>=60?'due':''}"><b>${esc(m.name)}</b><br>${n>=60?'High':'Medium'} risk: ${why.join(', ')}<div class="a">${wa(m.phone,away(m)>7?`Hi ${m.name}, we miss you at ${gn}! Which day this week can you come in? We will help you restart.`:owes(m)?`Hi ${m.name}, your plan at ${gn} needs renewal. Shall we continue it?`:`Hi ${m.name}, how is your training going at ${gn}? Anything we can help with?`)||'Add a phone number'}</div></div>`).join('')||'<p>No one needs attention. Check in members daily so this stays accurate.</p>'}
+<h2>Enquiries to follow up</h2>${open.map(l=>`<div class="c"><b>${esc(l.name)}</b><div class="a">${wa(l.phone,`Hi ${l.name}, thanks for asking about ${gn}. Would you like a free trial session today or tomorrow?`)||'Add a phone number'}</div></div>`).join('')||'<p>No open enquiries.</p>'}`};
+sample=async(q,{onText})=>{const g=(q.split('Goal: ')[1]||'').split('. Plain')[0].toLowerCase(),k=/muscle|bulk|gain|strength/.test(g)?0:/loss|lose|fat|slim|cut/.test(g)?1:2;
+onText({text:[`Mon: Chest and triceps, 3 sets of 8-12\nTue: Back and biceps, 3 x 8-12\nWed: Rest\nThu: Legs, 3 x 8-12\nFri: Shoulders and core, 3 x 10\nSat: 20 min easy cardio`,`Mon: Full body circuit, 3 rounds\nTue: 30 min brisk walk or cycle\nWed: Full body strength, 3 x 12\nThu: Rest\nFri: Full body circuit, 3 rounds\nSat: 30 min cardio`,`Mon: Full body strength, 3 x 10\nTue: 25 min cardio\nWed: Rest\nThu: Full body strength, 3 x 10\nFri: Core and stretching\nSat: Any activity you enjoy`][k]+'\n\nStart light. Check with a trainer about injuries or health conditions.'})};
+/* Backup and restore */
+const setupNoBackup=V.Setup;V.Setup=()=>setupNoBackup()+`<h2>Backup</h2><div class="c"><p>Your records live only in this browser. Download a backup every week.</p><div class="a"><button class="go" data-a="bk">Download backup</button></div><p><label>Restore from a backup file<br><input type="file" id="restore" accept=".json"></label></p></div>`;
+$('view').addEventListener('click',e=>{if(e.target.dataset.a=='bk')dl.save({filename:'irondeck-backup-'+day()+'.json',data:localStorage.getItem('irondeck-data-'+GYM.id)||'{}'})});
+$('view').addEventListener('change',async e=>{if(e.target.id!='restore'||!e.target.files[0])return;try{const t=await e.target.files[0].text(),d=JSON.parse(t);if(!d||Array.isArray(d)||!Object.keys(d).length||!Object.keys(d).every(k=>k.includes('/')))throw 0;if(!confirm('Replace all records in this gym with this backup?'))return;localStorage.setItem('irondeck-data-'+GYM.id,t);location.reload()}catch{say('That file is not an IronDeck backup.')}});
+/* Owner login lives at the bottom of Setup; admin login can be changed; search, receipts, timetable */
+U.Admin=plainAdmin;
+const setupBase=V.Setup;V.Setup=()=>setupBase()+`<h2>Admin login</h2><p>Set your own admin username and password.</p>${login('cl','','Save admin login').replace('<h2></h2>','')}<h2>Class timetable</h2><form class="c" id="tt"><label>Classes and timings<textarea name="classes">${esc(cfg().classes)}</textarea></label><button class="go">Save timetable</button></form>`+(OWNER?`<details style="margin-top:48px;font-size:11px" ${owner?'open':''}><summary style="cursor:pointer;opacity:.6">Owner</summary>${!owner?`<form id="ol" class="g" style="max-width:420px;margin-top:8px"><input name="user" placeholder="ID" aria-label="Owner ID" required><input name="pw" type="password" placeholder="Password" aria-label="Owner password" required><button>Log in</button></form>`:`<form class="c g" id="ng" style="margin-top:8px">${field('gn','New gym name')}${field('gc','Code (at least 6 characters)')}<button class="go">Create gym</button></form>${made().map(g=>`<div class="c"><p>${esc(g.name)}, code <b>${esc(codeOf(g))}</b></p><button data-dlg="${esc(g.id)}">Download gym file</button></div>`).join('')}`}</details>`:'');
+const findBox='<input id="find" type="search" placeholder="Search by name or phone" aria-label="Search" style="width:100%;margin-bottom:8px">';
+const membersBase=V.Members;V.Members=()=>membersBase().replace('<h2>Members</h2>','<h2>Members</h2>'+findBox);
+V.Payments=()=>`<h2>Payment history</h2><p>Deleting a record does not change the member’s paid-till date.</p>${findBox}${[...D.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const m=D.members.find(x=>x.id==p.member);return `<div class="c" data-id="${esc(p.id)}"><b>${esc(p.name)}</b> ${R(p.amt)} on ${esc(p.date)}<div class="a">${m?wa(m.phone,`Receipt from ${cfg().name||GYM.name}: received ${R(p.amt)} from ${p.name} on ${p.date} (${p.for||'fee'}). Thank you!`).replace('>WhatsApp<','>Send receipt<'):''}${del('payments',p.id)}</div></div>`}).join('')||'<p>No payments recorded yet.</p>'}`;
+$('view').addEventListener('input',e=>{if(e.target.id!='find')return;const t=e.target.value.toLowerCase();$('view').querySelectorAll('div.c[data-id]').forEach(c=>{const m=D.members.find(x=>x.id==c.dataset.id);c.hidden=!(c.textContent+' '+(m?.phone||'')).toLowerCase().includes(t)})});
+const plansBase=U['Gym plans'];U['Gym plans']=()=>plansBase()+(cfg().classes?`<h2>Class timetable</h2><div class="c"><pre>${esc(cfg().classes)}</pre></div>`:'');
+const ttBase=$('view').onsubmit;$('view').onsubmit=async e=>{if(e.target.id!='tt')return ttBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(e.target));document.activeElement?.blur();await save(ref('settings','gym').set({...cfg(),...x}),'Timetable saved.');draw(true)};
+draw(true);
+})();
+</script></body></html>

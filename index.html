@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IronDeck: gym fees, members and accounts in one place</title>
+<meta name="description" content="Gym management software for owners. See who owes fees, send WhatsApp reminders, spot members about to quit and keep accounts.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--p:#eeede6;--o:#ff4d00;--b:#2b39f5;--d:"Big Shoulders Display",Impact,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--p);font:17px/1.55 "Instrument Sans",sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.run,.word{font-family:var(--d);line-height:.88;text-transform:uppercase}
+section{padding:96px 5vw}h2{font-size:clamp(3.5rem,13vw,10rem);margin-bottom:40px}
+a{color:inherit}.btn{display:inline-block;background:var(--o);color:#000;text-decoration:none;font-weight:600;padding:16px 28px;border-radius:99px;transition:translate .2s}
+.ghost{background:none;color:inherit;border:2px solid}
+nav{position:fixed;z-index:9;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 20px;background:#eeede6;color:#000;border-radius:99px}
+nav b{font:900 1.7rem var(--d)}nav .btn{padding:8px 18px}
+#bar{position:fixed;z-index:10;top:0;left:0;height:4px;width:100%;background:var(--o);transform-origin:0 0;scale:0 1}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;padding-bottom:48px}
+h1{font-size:clamp(5.5rem,25vw,22rem);position:relative}
+h1 span{display:block;overflow:hidden}h1 i{display:block;font-style:normal;animation:up .9s cubic-bezier(.2,.8,.2,1) both}h1 span+span i{animation-delay:.15s}
+.plate{position:absolute;top:12vh;right:-14vw;width:min(75vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--k) 0 9%,var(--p) 9.5% 13%,var(--o) 13.5% 46%,#000 47% 50%,var(--o) 51%);rotate:0deg}
+.plate:after{content:"20 KG";position:absolute;top:18%;width:100%;text-align:center;color:#000;font:900 3rem var(--d)}
+.hero p{max-width:30ch;font-size:1.3rem;margin:24px 0;position:relative}
+.row{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.run{background:var(--b);white-space:nowrap;overflow:hidden;font-size:clamp(3rem,9vw,7rem);padding:20px 0}
+.run div{display:inline-block;animation:run 20s linear infinite}
+.say{font:900 clamp(2.8rem,8vw,7rem)/1 var(--d);max-width:16ch}.say span{opacity:.18;transition:opacity .3s}.say span.on{opacity:1}
+.stack article{position:sticky;top:90px;min-height:60vh;padding:32px;border-radius:24px;margin-bottom:12vh;display:flex;flex-direction:column;justify-content:space-between;gap:32px;background:var(--p);color:#000}
+.stack article:nth-child(2){top:106px;background:var(--o)}.stack article:nth-child(3){top:122px;background:var(--b);color:#fff}.stack article:nth-child(4){top:138px}
+.stack h3{font-size:clamp(3.5rem,11vw,9rem)}.stack p{font-size:1.3rem;max-width:34ch}
+.calc{background:var(--o);color:#000}.calc label{display:block;font-weight:600;margin-bottom:20px;max-width:600px}
+input[type=range]{display:block;width:100%;accent-color:#000;height:36px}
+.big{display:block;font-size:clamp(5rem,20vw,17rem);overflow-wrap:anywhere}
+.light{background:var(--p);color:#000}
+.price{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:3px solid;padding:32px 8px;text-decoration:none;transition:background .25s,color .25s}
+.price .big{font-size:clamp(4rem,14vw,11rem)}.price:hover,.price:focus-visible{background:#000;color:var(--o)}
+details{border-top:2px solid;padding:24px 0}summary{cursor:pointer;font:900 clamp(1.8rem,5vw,3rem)/1 var(--d)}details p{margin-top:12px;max-width:60ch}
+footer{padding:64px 5vw 24px}.word{display:block;font-size:23.5vw;color:var(--o);white-space:nowrap}
+@keyframes up{from{translate:0 105%}}@keyframes run{to{translate:-50% 0}}
+@media(hover:hover){.btn:hover{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.say span{opacity:1}}
+</style></head><body>
+<div id="bar"></div>
+<nav><b>IronDeck</b><a class="btn" href="app.html">Gym login</a></nav>
+<section class="hero"><div class="plate" id="plate" aria-hidden="true"></div>
+<h1><span><i>Get</i></span><span><i>paid</i></span></h1>
+<p>IronDeck shows gym owners who owes fees, who is about to quit and what to send them.</p>
+<div class="row"><a class="btn" data-wa="Hi, I want a free IronDeck demo for my gym.">Get a free demo</a><a class="btn ghost" href="#price">See prices</a></div></section>
+<div class="run" aria-hidden="true"><div id="r1"></div><div id="r2"></div></div>
+<section><p class="say" id="say">A member misses one week. Then two. Then the fee goes unpaid and nobody calls. IronDeck tells you to call.</p></section>
+<section class="stack"><h2>What it does</h2>
+<article><h3>Fee reminders</h3><p>See who is due today and open a ready WhatsApp message. You press send.</p></article>
+<article><h3>Retention radar</h3><p>Flags members who may quit, shows why and writes the message to bring them back.</p></article>
+<article><h3>Accounts</h3><p>Fees, rent and salaries in one cash book, with a file for your accountant.</p></article>
+<article><h3>Front desk</h3><p>Check-ins, trial enquiries, plan offers and one-week workout plans.</p></article></section>
+<section class="calc"><h2>What’s unpaid?</h2>
+<label>Members: <span id="mv"></span><input type="range" id="m" min="20" max="1000" step="10" value="150"></label>
+<label>Monthly fee: ₹<span id="fv"></span><input type="range" id="f" min="300" max="5000" step="100" value="1200"></label>
+<label>Members who pay late or not at all: <span id="lv"></span>%<input type="range" id="l" min="1" max="40" value="10"></label>
+<output class="big" id="out"></output><p>waiting to be collected each month.</p></section>
+<section class="light" id="price"><h2>Pick a plan</h2><div id="plans"></div></section>
+<section><h2>Ask us</h2>
+<details><summary>Where is my data kept?</summary><p>In the browser on the device you use. Download a backup every week so you can restore it.</p></details>
+<details><summary>Can I use two devices?</summary><p>Records do not sync between devices, so use one phone or computer for the front desk.</p></details>
+<details><summary>Are messages sent automatically?</summary><p>No. IronDeck prepares each WhatsApp message and you send it.</p></details></section>
+<footer><a class="btn" data-wa="Hi, I want to start using IronDeck at my gym.">Message us on WhatsApp</a><span class="word" aria-hidden="true">IronDeck</span></footer>
+<script>
+// EDIT THESE: your WhatsApp number (with 91) and your prices
+const PHONE='';
+const MONTH=499,YEAR=4999;
+const $=i=>document.getElementById(i),R=n=>'₹'+n.toLocaleString('en-IN');
+$('r1').innerHTML=$('r2').innerHTML='Fees · Check-ins · Accounts · Retention · '.repeat(2);
+function calc(){const m=+$('m').value,f=+$('f').value,l=+$('l').value;$('mv').textContent=m;$('fv').textContent=f.toLocaleString('en-IN');$('lv').textContent=l;$('out').textContent=R(Math.round(m*f*l/100))}
+['m','f','l'].forEach(i=>$(i).oninput=calc);calc();
+$('plans').innerHTML=[['Monthly',MONTH,'a month'],['Yearly',YEAR,'a year, save '+R(MONTH*12-YEAR)]].map(([n,p,u])=>`<a class="price" data-wa="Hi, I want the IronDeck ${n} plan (${R(p)})."><span class="big">${R(p)}</span><b>${n}<br>${u}</b></a>`).join('');
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const say=$('say');say.innerHTML=say.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const words=say.children,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function scroll(){const h=document.documentElement;$('bar').style.scale=(scrollY/(h.scrollHeight-innerHeight))+' 1';
+if(!still)$('plate').style.rotate=scrollY/4+'deg';
+const k=(innerHeight*.85-say.getBoundingClientRect().top)/(say.offsetHeight+innerHeight*.2)*words.length;[...words].forEach((w,i)=>w.classList.toggle('on',i<k))}
+addEventListener('scroll',scroll,{passive:true});scroll();
+</script></body></html>
