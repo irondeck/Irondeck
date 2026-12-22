@@ -136,6 +136,32 @@ const sub=p=>cb=>{subs.push({p,cb});cb(snap(p))};
 const doc=p=>({id:p.split('/')[1],set:async v=>write(p,()=>v),update:async v=>write(p,o=>({...o,...v})),delete:async()=>write(p,()=>undefined),onSnapshot:sub(p)});
 addEventListener('storage',e=>{if(e.key==key)emit()});
 return{doc,collection:c=>({doc:()=>doc(c+'/'+crypto.randomUUID()),onSnapshot:sub(c)})}}
+// Cloud storage (Firebase). Data is private to the signed-in account.
+async function cloudDB(gymId){
+const V='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+const [A,U,F]=await Promise.all(['app','auth','firestore'].map(n=>import(V+n+'.js')));
+const app=A.initializeApp({apiKey:"AIzaSyCDyGvvX9JgRZyDi8TcFHkdeg0I7BVwFUE",authDomain:"web-app-2d551.firebaseapp.com",projectId:"web-app-2d551",storageBucket:"web-app-2d551.firebasestorage.app",messagingSenderId:"582520372788",appId:"1:582520372788:web:73862733667fcd69fd9461"});
+const auth=U.getAuth(app),fs=F.initializeFirestore(app,{ignoreUndefinedProperties:true});
+await auth.authStateReady();
+if(!auth.currentUser)await new Promise(done=>{
+const d=document.createElement('dialog');
+d.innerHTML='<form><h2>Cloud sign in</h2><p><input name="e" type="email" placeholder="Email" required></p><p><input name="p" type="password" placeholder="Password" required></p><p></p><button>Sign in</button></form>';
+document.body.append(d);d.oncancel=e=>e.preventDefault();d.showModal();
+const f=d.querySelector('form');
+f.onsubmit=async e=>{e.preventDefault();try{await U.signInWithEmailAndPassword(auth,f.e.value,f.p.value);d.remove();done()}catch(x){f.querySelectorAll('p')[2].textContent='Sign in failed: '+x.code}}});
+const root='users/'+auth.currentUser.uid+'/gyms/'+gymId+'/',key='irondeck-data-'+gymId;
+const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),ref=p=>F.doc(fs,root+p);
+// First time only: copy this browser's existing data to an empty cloud.
+const mark=ref('meta/migrated');
+if(!(await F.getDocFromServer(mark)).exists()){
+for(const [p,v] of Object.entries(read()))await F.setDoc(ref(p),v);
+await F.setDoc(mark,{at:Date.now()})}
+// Local copy keeps backup and gym name/code working.
+const keep=(match,items)=>{const d=read();for(const k in d)if(match(k))delete d[k];Object.assign(d,items);localStorage.setItem(key,JSON.stringify(d))};
+const fail=e=>say('Cloud error: '+e.code);
+const doc=p=>({id:p.split('/')[1],set:v=>F.setDoc(ref(p),v),update:v=>F.setDoc(ref(p),v,{mergeFields:Object.keys(v)}),delete:()=>F.deleteDoc(ref(p)),
+onSnapshot:cb=>F.onSnapshot(ref(p),s=>{keep(k=>k==p,s.exists()?{[p]:s.data()}:{});cb(s)},fail)});
+return{doc,collection:c=>({doc:()=>doc(c+'/'+crypto.randomUUID()),onSnapshot:cb=>F.onSnapshot(F.collection(fs,root+c),s=>{keep(k=>k.startsWith(c+'/'),Object.fromEntries(s.docs.map(d=>[c+'/'+d.id,d.data()])));cb(s)},fail)})}}
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=(d=new Date())=>d.toLocaleDateString('en-CA'),R=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const D={members:[],leads:[],payments:[],settings:[],people:[]};let db,sample,dl,tab='Gym plans',gym=true,pick=1,sure='',uid,boss,mine,pass;
@@ -351,12 +377,12 @@ $('view').addEventListener('click',e=>{const id=e.target.dataset.dlg,g=owner&&ma
 const one=JSON.stringify([{id:g.id,name:g.name,code:codeOf(g)}]).replace(/</g,'\\u003c');
 const out=SRC.replace(/const GYMS=\[[\s\S]*?\n\];/,()=>'const GYMS='+one+';').replace(/const OWNER='[0-9a-f]{64}'/,()=>"const OWNER=''");
 dl.save({filename:'IronDeck_'+g.name.replace(/\W+/g,'_')+'.html',data:out})});
-db=localDB('irondeck-data-'+GYM.id);boss=true;
+(async()=>{try{db=await cloudDB(GYM.id);boss=true;
 const idKey='irondeck-user-'+GYM.id;uid=localStorage.getItem(idKey);if(!uid){uid=crypto.randomUUID();localStorage.setItem(idKey,uid)}
 dl={save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data]));l.download=filename;l.click()}};
 say('');for(const k in D)db.collection(k).onSnapshot(s=>{D[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(k=='members')sync();draw()});
 db.doc('people/'+uid).onSnapshot(s=>{mine=s.data();draw()});db.doc('cards/'+uid).onSnapshot(s=>{pass=s.data();draw()});
-draw(true);
+draw(true);}catch(e){say('Cloud not connected: '+(e.code||e.message))}})();
 /* Retention radar, enquiry follow-up, workout planner */
 function risk(m){const v=m.visits||[],a=away(m),ago=d=>gap(day(),d),why=[];let n=0;const add=(p,t)=>{n+=p;why.push(t)};
 if(a===null){if(m.joined&&ago(m.joined)>7)add(40,'joined over a week ago, never checked in')}else if(a>14)add(60,'away '+a+' days');else if(a>7)add(40,'away '+a+' days');
