@@ -145,9 +145,10 @@ const auth=U.getAuth(app),fs=F.initializeFirestore(app,{ignoreUndefinedPropertie
 await auth.authStateReady();
 if(!auth.currentUser)await new Promise(done=>{
 const d=document.createElement('dialog');
-d.innerHTML='<form><h2>Cloud sign in</h2><p><input name="e" type="email" placeholder="Email" required></p><p><input name="p" type="password" placeholder="Password" required></p><p></p><button>Sign in</button></form>';
+d.innerHTML='<form><h2>Cloud sign in</h2><p><input name="e" type="email" placeholder="Email" required></p><p><input name="p" type="password" placeholder="Password" required></p><p></p><button>Sign in</button> <button type="button" data-x>Cancel</button></form>';
 document.body.append(d);d.oncancel=e=>e.preventDefault();d.showModal();
 const f=d.querySelector('form');
+d.querySelector('[data-x]').onclick=()=>{localStorage.removeItem('irondeck-cloud');location.reload()};
 f.onsubmit=async e=>{e.preventDefault();try{await U.signInWithEmailAndPassword(auth,f.e.value,f.p.value);d.remove();done()}catch(x){f.querySelectorAll('p')[2].textContent='Sign in failed: '+x.code}}});
 const root='users/'+auth.currentUser.uid+'/gyms/'+gymId+'/',key='irondeck-data-'+gymId;
 const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),ref=p=>F.doc(fs,root+p);
@@ -377,7 +378,8 @@ $('view').addEventListener('click',e=>{const id=e.target.dataset.dlg,g=owner&&ma
 const one=JSON.stringify([{id:g.id,name:g.name,code:codeOf(g)}]).replace(/</g,'\\u003c');
 const out=SRC.replace(/const GYMS=\[[\s\S]*?\n\];/,()=>'const GYMS='+one+';').replace(/const OWNER='[0-9a-f]{64}'/,()=>"const OWNER=''");
 dl.save({filename:'IronDeck_'+g.name.replace(/\W+/g,'_')+'.html',data:out})});
-(async()=>{try{db=await cloudDB(GYM.id);boss=true;
+const adminView=U.Admin;U.Admin=()=>adminView()+(localStorage.getItem('irondeck-cloud')?'':`<p><button type="button" class="go" onclick="localStorage.setItem('irondeck-cloud','1');location.reload()">Cloud sign in (owner only)</button></p>`);
+(async()=>{try{db=localStorage.getItem('irondeck-cloud')?await cloudDB(GYM.id):localDB('irondeck-data-'+GYM.id);boss=true;
 const idKey='irondeck-user-'+GYM.id;uid=localStorage.getItem(idKey);if(!uid){uid=crypto.randomUUID();localStorage.setItem(idKey,uid)}
 dl={save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data]));l.download=filename;l.click()}};
 say('');for(const k in D)db.collection(k).onSnapshot(s=>{D[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(k=='members')sync();draw()});
