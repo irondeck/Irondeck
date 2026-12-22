@@ -123,10 +123,13 @@ const GYMS=[
 {id:'max',name:'Max',code:'MAX123'}
 ];
 try{GYMS.push(...JSON.parse(localStorage.getItem('irondeck-gyms')||'[]'))}catch{}
+// Member link: app.html?gym=ID&o=OWNER
+let M=null;try{const q=new URLSearchParams(location.search);if(q.get('o')&&/^[\w-]+$/.test(q.get('gym'))&&/^\w+$/.test(q.get('o'))){localStorage.setItem('irondeck-member',JSON.stringify({o:q.get('o'),g:q.get('gym')}));history.replaceState(null,'',location.pathname)}M=JSON.parse(localStorage.getItem('irondeck-member'))}catch{}
 // A code changed in Setup replaces the starting code above.
 const codeOf=g=>{try{return JSON.parse(localStorage.getItem('irondeck-data-'+g.id))['settings/gym'].code||g.code}catch{return g.code}};
 const match=c=>GYMS.find(g=>codeOf(g)==String(c).trim());
 let GYM=null;try{const k=JSON.parse(localStorage.getItem('irondeck-gym'));GYM=k&&match(k.code)||null}catch{}
+if(M){GYM=GYMS.find(g=>g.id==M.g)||{id:M.g,name:'Gym',code:M.g};if(!GYMS.includes(GYM))GYMS.push(GYM);document.head.insertAdjacentHTML('beforeend','<style>nav [data-t="Admin"]{display:none}</style>')}
 // Each gym's data is kept separately, in this browser.
 function localDB(key){const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),subs=[];
 const snap=p=>{const d=read();return p.includes('/')?{data:()=>d[p]}:{docs:Object.keys(d).filter(k=>k.startsWith(p+'/')).map(k=>({id:k.slice(p.length+1),data:()=>d[k]}))}};
@@ -145,13 +148,35 @@ const auth=U.getAuth(app),fs=F.initializeFirestore(app,{ignoreUndefinedPropertie
 await auth.authStateReady();
 if(!auth.currentUser)await new Promise(done=>{
 const d=document.createElement('dialog');
-d.innerHTML='<form><h2>Cloud sign in</h2><p><input name="e" type="email" placeholder="Email" required></p><p><input name="p" type="password" placeholder="Password" required></p><p></p><button>Sign in</button> <button type="button" data-x>Cancel</button></form>';
+d.innerHTML='<form><h2>'+(M?'Member sign in':'Cloud sign in')+'</h2><p><input name="e" type="email" placeholder="Email" required></p><p><input name="p" type="password" placeholder="Password (6+ characters)" minlength="6" required></p><p></p><button>Sign in</button> '+(M?'<button type="button" data-n>Create account</button> <button type="button" data-r>Forgot password</button> ':'')+'<button type="button" data-x>Cancel</button></form>';
 document.body.append(d);d.oncancel=e=>e.preventDefault();d.showModal();
-const f=d.querySelector('form');
-d.querySelector('[data-x]').onclick=()=>{localStorage.removeItem('irondeck-cloud');location.reload()};
-f.onsubmit=async e=>{e.preventDefault();try{await U.signInWithEmailAndPassword(auth,f.e.value,f.p.value);d.remove();done()}catch(x){f.querySelectorAll('p')[2].textContent='Sign in failed: '+x.code}}});
-const root='users/'+auth.currentUser.uid+'/gyms/'+gymId+'/',key='irondeck-data-'+gymId;
+const f=d.querySelector('form'),msg=t=>f.querySelectorAll('p')[2].textContent=t;
+const go=async fn=>{try{await fn(auth,f.e.value,f.p.value);d.remove();done()}catch(x){msg('Failed: '+x.code)}};
+f.onsubmit=e=>{e.preventDefault();go(U.signInWithEmailAndPassword)};
+d.querySelector('[data-x]').onclick=()=>{localStorage.removeItem(M?'irondeck-member':'irondeck-cloud');if(M)localStorage.removeItem('irondeck-gym');location.reload()};
+if(M){d.querySelector('[data-n]').onclick=()=>f.reportValidity()&&go(U.createUserWithEmailAndPassword);
+d.querySelector('[data-r]').onclick=async()=>{try{await U.sendPasswordResetEmail(auth,f.e.value);msg('Check your email.')}catch(x){msg('Enter your email first.')}}}});
+const me=auth.currentUser.uid;
+// Activation: the seller switches this on in Firebase; the database rules enforce it.
+if(!M){let ok=false;try{const l=(await F.getDocFromServer(F.doc(fs,'licenses/'+me))).data();ok=!!l&&l.active===true&&l.gym===gymId}catch(e){if(e.code!='permission-denied')throw e}
+if(!ok)throw Error('This gym is not active. Send this ID to your seller: '+me)}
+if(M){const base='users/'+M.o+'/gyms/'+gymId+'/',at=p=>F.doc(fs,base+p),bad=e=>say(e.code=='permission-denied'?'This gym is not active right now. Please ask the gym.':'Cloud error: '+e.code);
+const one=(p,cb)=>F.onSnapshot(at(p),x=>cb(x),bad);
+const list=(p,id,extra)=>cb=>one(p,x=>cb({docs:x.exists()?[{id,data:()=>({...x.data(),...extra})}]:[]}));
+const from={settings:list('public/gym','gym'),members:list('cards/'+me,'card',{uid:me}),people:list('people/'+me,me)};
+const doc=p=>({id:p.split('/')[1],
+set:async v=>{if(p.startsWith('people/'))await F.setDoc(at(p),v)},
+update:async v=>{if(p.startsWith('people/'))await F.setDoc(at(p),v,{mergeFields:Object.keys(v)})},
+delete:async()=>{},
+onSnapshot:cb=>one(p,cb)});
+return{uid:me,doc,collection:c=>({doc:()=>doc(c+'/'+crypto.randomUUID()),onSnapshot:from[c]||(cb=>cb({docs:[]}))})}}
+const root='users/'+me+'/gyms/'+gymId+'/',key='irondeck-data-'+gymId;
 const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),ref=p=>F.doc(fs,root+p);
+// After a restore, replace the cloud copy with the backup.
+if(localStorage.getItem('irondeck-restore-'+gymId)){const data=read();
+for(const c of Object.keys(D))for(const x of (await F.getDocs(F.collection(fs,root+c))).docs)if(!data[c+'/'+x.id])await F.deleteDoc(x.ref);
+for(const [p,v] of Object.entries(data))await F.setDoc(ref(p),v);
+localStorage.removeItem('irondeck-restore-'+gymId)}
 // First time only: copy this browser's existing data to an empty cloud.
 const mark=ref('meta/migrated');
 if(!(await F.getDocFromServer(mark)).exists()){
@@ -162,7 +187,9 @@ const keep=(match,items)=>{const d=read();for(const k in d)if(match(k))delete d[
 const fail=e=>say('Cloud error: '+e.code);
 const doc=p=>({id:p.split('/')[1],set:v=>F.setDoc(ref(p),v),update:v=>F.setDoc(ref(p),v,{mergeFields:Object.keys(v)}),delete:()=>F.deleteDoc(ref(p)),
 onSnapshot:cb=>F.onSnapshot(ref(p),s=>{keep(k=>k==p,s.exists()?{[p]:s.data()}:{});cb(s)},fail)});
-return{doc,collection:c=>({doc:()=>doc(c+'/'+crypto.randomUUID()),onSnapshot:cb=>F.onSnapshot(F.collection(fs,root+c),s=>{keep(k=>k.startsWith(c+'/'),Object.fromEntries(s.docs.map(d=>[c+'/'+d.id,d.data()])));cb(s)},fail)})}}
+const publish=d=>{if(d)F.setDoc(ref('public/gym'),Object.fromEntries(Object.entries({name:GYM.name,...d}).filter(([k])=>/^(name|plans|upi|offer|ends|notice|classes|facilities|c1|c2|[lipo]\d+)$/.test(k)))).catch(fail)};
+publish((await F.getDoc(ref('settings/gym'))).data()||{});
+return{link:location.origin+location.pathname+'?gym='+encodeURIComponent(gymId)+'&o='+me,doc,collection:c=>({doc:()=>doc(c+'/'+crypto.randomUUID()),onSnapshot:cb=>F.onSnapshot(F.collection(fs,root+c),s=>{if(c=='settings')publish(s.docs.find(d=>d.id=='gym')?.data());keep(k=>k.startsWith(c+'/'),Object.fromEntries(s.docs.map(d=>[c+'/'+d.id,d.data()])));cb(s)},fail)})}}
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=(d=new Date())=>d.toLocaleDateString('en-CA'),R=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const D={members:[],leads:[],payments:[],settings:[],people:[]};let db,sample,dl,tab='Gym plans',gym=true,pick=1,sure='',uid,boss,mine,pass;
@@ -178,7 +205,7 @@ async function confirmPay(id){const p=D.people.find(x=>x.id==id),q=p?.claim;if(!
 await save(ref('payments').set({member:r.id,name:o.name,amt:q.a,date:day(),mode:'UPI',for:q.n+' month plan'}));
 await save(r.set({...o,fee:base(q.n),months:q.n,from,till:addM(from,q.n),paid:[...(o.paid||[]),{d:day(),a:q.a,n:q.n}].slice(-30)}));
 await save(ref('people',id).update({claim:null}),'Payment confirmed. Plan is active.')}
-function sync(){for(const m of D.members){if(!m.uid)continue;const v={name:m.name,fee:+m.fee||0,till:m.till||'',from:m.from||'',paid:m.paid||[]};const key=m.uid+JSON.stringify(v);if(key!=m.sent){m.sent=key;save(ref('cards',m.uid).set(v),'')}}}
+function sync(){for(const m of D.members){if(!m.uid)continue;const v={name:m.name,fee:+m.fee||0,till:m.till||'',from:m.from||'',paid:m.paid||[],bal:+m.bal||0};const key=m.uid+JSON.stringify(v);if(key!=m.sent){m.sent=key;save(ref('cards',m.uid).set(v),'')}}}
 const cfg=()=>D.settings.find(s=>s.id=='gym')||{};
 const owes=m=>m.fee>0&&(!m.till||m.till<day());
 const away=m=>{const v=(m.visits||[]).at(-1);return v?Math.floor((new Date(day())-new Date(v))/864e5):null};
@@ -262,7 +289,7 @@ $('gateForm').oninput=()=>{const w=$('gdisc').getAnimations().at(-1);if(!w)retur
 /* light and wheel follow the finger or mouse; shake on a wrong entry */
 $('gate').onpointermove=e=>{const g=$('gate'),r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;g.style.setProperty('--x',x+'px');g.style.setProperty('--y',y+'px');g.style.setProperty('--tx',(x/r.width-.5)*-24+'px');g.style.setProperty('--ty',(y/r.height-.5)*-24+'px')};
 $('gateForm').addEventListener('submit',()=>{const f=$('gateForm');f.classList.remove('bad');if($('gateMsg').textContent){void f.offsetWidth;f.classList.add('bad')}});
-$('switch').onclick=()=>{localStorage.removeItem('irondeck-gym');location.reload()};
+$('switch').onclick=()=>{localStorage.removeItem('irondeck-gym');localStorage.removeItem('irondeck-member');location.reload()};
 // Accounts: fee register, cash book and month summary
 D.books=[];
 let mon=day().slice(0,7);
@@ -378,8 +405,9 @@ $('view').addEventListener('click',e=>{const id=e.target.dataset.dlg,g=owner&&ma
 const one=JSON.stringify([{id:g.id,name:g.name,code:codeOf(g)}]).replace(/</g,'\\u003c');
 const out=SRC.replace(/const GYMS=\[[\s\S]*?\n\];/,()=>'const GYMS='+one+';').replace(/const OWNER='[0-9a-f]{64}'/,()=>"const OWNER=''");
 dl.save({filename:'IronDeck_'+g.name.replace(/\W+/g,'_')+'.html',data:out})});
-(async()=>{try{db=localStorage.getItem('irondeck-cloud')?await cloudDB(GYM.id):localDB('irondeck-data-'+GYM.id);boss=true;
-const idKey='irondeck-user-'+GYM.id;uid=localStorage.getItem(idKey);if(!uid){uid=crypto.randomUUID();localStorage.setItem(idKey,uid)}
+(async()=>{try{db=M||localStorage.getItem('irondeck-cloud')?await cloudDB(GYM.id):localDB('irondeck-data-'+GYM.id);boss=true;
+const idKey='irondeck-user-'+GYM.id;uid=db.uid||localStorage.getItem(idKey);if(!uid){uid=crypto.randomUUID();localStorage.setItem(idKey,uid)}
+if(db.link){const t=V.Today,link=db.link;V.Today=()=>`<div class="c"><p><b>Member link</b> (share with your members)</p><p style="word-break:break-all">${esc(link)}</p></div>`+t()}
 dl={save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data]));l.download=filename;l.click()}};
 say('');for(const k in D)db.collection(k).onSnapshot(s=>{D[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(k=='members')sync();draw()});
 db.doc('people/'+uid).onSnapshot(s=>{mine=s.data();draw()});db.doc('cards/'+uid).onSnapshot(s=>{pass=s.data();draw()});
@@ -397,7 +425,7 @@ onText({text:[`Mon: Chest and triceps, 3 sets of 8-12\nTue: Back and biceps, 3 x
 /* Backup and restore */
 const setupNoBackup=V.Setup;V.Setup=()=>setupNoBackup()+`<h2>Backup</h2><div class="c"><p>Your records live only in this browser. Download a backup every week.</p><div class="a"><button class="go" data-a="bk">Download backup</button></div><p><label>Restore from a backup file<br><input type="file" id="restore" accept=".json"></label></p></div>`;
 $('view').addEventListener('click',e=>{if(e.target.dataset.a=='bk')dl.save({filename:'irondeck-backup-'+day()+'.json',data:localStorage.getItem('irondeck-data-'+GYM.id)||'{}'})});
-$('view').addEventListener('change',async e=>{if(e.target.id!='restore'||!e.target.files[0])return;try{const t=await e.target.files[0].text(),d=JSON.parse(t);if(!d||Array.isArray(d)||!Object.keys(d).length||!Object.keys(d).every(k=>k.includes('/')))throw 0;if(!confirm('Replace all records in this gym with this backup?'))return;localStorage.setItem('irondeck-data-'+GYM.id,t);location.reload()}catch{say('That file is not an IronDeck backup.')}});
+$('view').addEventListener('change',async e=>{if(e.target.id!='restore'||!e.target.files[0])return;try{const t=await e.target.files[0].text(),d=JSON.parse(t);if(!d||Array.isArray(d)||!Object.keys(d).length||!Object.keys(d).every(k=>k.includes('/')))throw 0;if(!confirm('Replace all records in this gym with this backup?'))return;localStorage.setItem('irondeck-restore-'+GYM.id,'1');setTimeout(()=>location.reload(),300);localStorage.setItem('irondeck-data-'+GYM.id,t);location.reload()}catch{say('That file is not an IronDeck backup.')}});
 /* Owner login lives at the bottom of Setup; admin login can be changed; search, receipts, timetable */
 U.Admin=plainAdmin;
 const adminView=U.Admin;U.Admin=()=>adminView()+(localStorage.getItem('irondeck-cloud')?'':`<p><button type="button" class="go" onclick="localStorage.setItem('irondeck-cloud','1');location.reload()">Cloud sign in (owner only)</button></p>`);
@@ -408,6 +436,14 @@ V.Payments=()=>`<h2>Payment history</h2><p>Deleting a record does not change the
 $('view').addEventListener('input',e=>{if(e.target.id!='find')return;const t=e.target.value.toLowerCase();$('view').querySelectorAll('div.c[data-id]').forEach(c=>{const m=D.members.find(x=>x.id==c.dataset.id);c.hidden=!(c.textContent+' '+(m?.phone||'')).toLowerCase().includes(t)})});
 const plansBase=U['Gym plans'];U['Gym plans']=()=>plansBase()+(cfg().classes?`<h2>Class timetable</h2><div class="c"><pre>${esc(cfg().classes)}</pre></div>`:'');
 const ttBase=$('view').onsubmit;$('view').onsubmit=async e=>{if(e.target.id!='tt')return ttBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(e.target));document.activeElement?.blur();await save(ref('settings','gym').set({...cfg(),...x}),'Timetable saved.');draw(true)};
+// Facilities: the owner adds them in Setup; members see them under Gym plans.
+const facs=()=>cfg().facilities||[];
+const facCard=(f,x='')=>`<div class="c"><b>${esc(f.n)}</b>${f.p?' · '+esc(f.p):''}${f.d?`<p>${esc(f.d)}</p>`:''}${x}</div>`;
+const plansWithClasses=U['Gym plans'];U['Gym plans']=()=>plansWithClasses()+(facs().length?`<h2>Facilities</h2>${facs().map(f=>facCard(f)).join('')}`:'');
+const setupFac=V.Setup;V.Setup=()=>setupFac()+`<h2>Facilities</h2><form class="c g" id="fac"><label>Facility<input name="n" list="faclist" required maxlength="40" placeholder="Sauna, swimming pool…"></label><datalist id="faclist">${['Gym floor','Sauna','Steam bath','Swimming pool','Shower','Lockers','Parking','Personal training'].map(v=>`<option value="${v}">`).join('')}</datalist><label>Price (optional)<input name="p" maxlength="30" placeholder="Free, or ₹300 per month"></label><label>Timings or details (optional)<input name="d" maxlength="120"></label><button class="go">Add facility</button></form>${facs().map((f,i)=>facCard(f,`<button data-fx="${i}">Remove</button>`)).join('')}`;
+const saveFacs=async(list,ok)=>{await save(ref('settings','gym').set({...cfg(),facilities:list}),ok);draw(true)};
+const facBase=$('view').onsubmit;$('view').onsubmit=async e=>{if(e.target.id!='fac')return facBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(e.target));if(!x.n.trim())return say('Enter a facility name.');document.activeElement?.blur();await saveFacs([...facs(),x],'Facility added.')};
+$('view').addEventListener('click',e=>{const i=e.target.dataset.fx;if(i!==undefined)saveFacs(facs().filter((f,n)=>n!=i),'Facility removed.')});
 draw(true);
 })();
 </script></body></html>
