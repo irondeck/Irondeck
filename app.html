@@ -130,6 +130,9 @@ const codeOf=g=>{try{return JSON.parse(localStorage.getItem('irondeck-data-'+g.i
 const match=c=>GYMS.find(g=>codeOf(g)==String(c).trim());
 let GYM=null;try{const k=JSON.parse(localStorage.getItem('irondeck-gym'));GYM=k&&match(k.code)||null}catch{}
 if(M){GYM=GYMS.find(g=>g.id==M.g)||{id:M.g,name:'Gym',code:M.g};if(!GYMS.includes(GYM))GYMS.push(GYM);document.head.insertAdjacentHTML('beforeend','<style>nav [data-t="Admin"]{display:none}</style>')}
+// A scanned gym QR opens that gym directly, without the name and code.
+let QR=null;try{const q=new URLSearchParams(location.search),g=q.get('g');if(g&&/^[\w-]+$/.test(g)){localStorage.removeItem('irondeck-member');M=null;localStorage.setItem('irondeck-qr',JSON.stringify({g,n:(q.get('n')||'Gym').slice(0,60)}));history.replaceState(null,'',location.pathname)}QR=JSON.parse(localStorage.getItem('irondeck-qr'))}catch{}
+if(QR&&!M){let g=GYMS.find(x=>x.id==QR.g);if(!g){g={id:QR.g,code:QR.g};GYMS.push(g)}g.name=QR.n;GYM=g;document.head.insertAdjacentHTML('beforeend','<style>nav [data-t="Admin"]{display:none}</style>')}
 // Each gym's data is kept separately, in this browser.
 function localDB(key){const read=()=>JSON.parse(localStorage.getItem(key)||'{}'),subs=[];
 const snap=p=>{const d=read();return p.includes('/')?{data:()=>d[p]}:{docs:Object.keys(d).filter(k=>k.startsWith(p+'/')).map(k=>({id:k.slice(p.length+1),data:()=>d[k]}))}};
@@ -221,7 +224,7 @@ const memberForm=(m={})=>`<form class="c g" id="mf" data-id="${esc(m.id||'')}">$
 const del=(c,id)=>`<button data-a="x" data-c="${c}" data-g="${esc(id)}">${sure==c+id?'Tap again to delete':'Delete'}</button>`;
 const payLink=(vpa,a)=>{const h=String(vpa||'').split('@')[1]||'',base=/^ok/i.test(h)?'tez://upi/pay':/^(ybl|ibl|axl)$/i.test(h)?'phonepe://pay':/^(paytm|pt)/i.test(h)?'paytmmp://pay':'upi://pay';return base+'?pa='+encodeURIComponent(cfg().upi)+'&pn='+encodeURIComponent(cfg().name||'Gym')+'&am='+a+'&cu=INR'};
 let showQR=false;
-const qrPoster=()=>{const q=qrcode(0,'M');q.addData(location.href.split('#')[0]);q.make();const c=document.createElement('canvas');c.width=640;c.height=800;const g=c.getContext('2d'),n=q.getModuleCount(),b=Math.floor(560/n),o=(640-n*b)/2;g.fillStyle='#fff';g.fillRect(0,0,640,800);g.fillStyle='#000';g.textAlign='center';g.font='900 60px "Big Shoulders Display",Impact,sans-serif';g.fillText(cfg().name||GYM?.name||'IronDeck',320,90,580);for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(o+x*b,130+y*b,b,b);g.font='32px sans-serif';g.fillText('Scan to open our gym',320,760);return c};
+const qrPoster=()=>{const q=qrcode(0,'M');q.addData(db?.link||location.origin+location.pathname+'?g='+encodeURIComponent(GYM.id)+'&n='+encodeURIComponent(cfg().name||GYM.name));q.make();const c=document.createElement('canvas');c.width=640;c.height=800;const g=c.getContext('2d'),n=q.getModuleCount(),b=Math.floor(560/n),o=(640-n*b)/2;g.fillStyle='#fff';g.fillRect(0,0,640,800);g.fillStyle='#000';g.textAlign='center';g.font='900 60px "Big Shoulders Display",Impact,sans-serif';g.fillText(cfg().name||GYM?.name||'IronDeck',320,90,580);for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(o+x*b,130+y*b,b,b);g.font='32px sans-serif';g.fillText('Scan to open our gym',320,760);return c};
 const need='<p>Register on the Register and pay tab first.</p>';
 const U={
 'Admin'(){return login('lg','Admin','Log in')},
@@ -289,7 +292,7 @@ $('gateForm').oninput=()=>{const w=$('gdisc').getAnimations().at(-1);if(!w)retur
 /* light and wheel follow the finger or mouse; shake on a wrong entry */
 $('gate').onpointermove=e=>{const g=$('gate'),r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;g.style.setProperty('--x',x+'px');g.style.setProperty('--y',y+'px');g.style.setProperty('--tx',(x/r.width-.5)*-24+'px');g.style.setProperty('--ty',(y/r.height-.5)*-24+'px')};
 $('gateForm').addEventListener('submit',()=>{const f=$('gateForm');f.classList.remove('bad');if($('gateMsg').textContent){void f.offsetWidth;f.classList.add('bad')}});
-$('switch').onclick=()=>{localStorage.removeItem('irondeck-gym');localStorage.removeItem('irondeck-member');location.reload()};
+$('switch').onclick=()=>{localStorage.removeItem('irondeck-qr');localStorage.removeItem('irondeck-gym');localStorage.removeItem('irondeck-member');location.reload()};
 // Accounts: fee register, cash book and month summary
 D.books=[];
 let mon=day().slice(0,7);
