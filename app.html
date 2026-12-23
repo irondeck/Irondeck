@@ -466,6 +466,10 @@ U['My plan']=planView;
 const planBase=$('view').onsubmit;$('view').onsubmit=e=>{const id=e.target.id;if(id!='plan'&&id!='weigh')return planBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(e.target)),p=planGet()||{};
 if(id=='plan'){const bmi=x.goal/(x.h/100)**2;if(bmi<18.5||bmi>35)return say('That goal weight isn’t in a range this app can plan for your height. Please speak to a doctor or dietitian.');Object.assign(p,{food:x.food,age:+x.age,h:+x.h,w:+x.w,goal:+x.goal})}else{p.w=+x.w;p.log=[...(p.log||[]),[new Date().toLocaleDateString('en-IN'),+x.w]]}
 try{localStorage.setItem(PK,JSON.stringify(p))}catch(err){return say('This browser is blocking storage.')}document.activeElement?.blur();draw(true)};
+// Daily habits, saved only on this phone.
+const hKey=()=>'irondeck-habits-'+GYM.id+'-'+uid,hGet=()=>{try{return JSON.parse(localStorage.getItem(hKey()))||{}}catch(e){return{}}},today=()=>new Date().toLocaleDateString('en-CA');
+const planOnly=U['My plan'];U['My plan']=()=>{const h=hGet(),t=today(),done=(h.done||[]).filter(d=>d.startsWith(t.slice(0,7)));return planOnly()+`<h2>Today</h2><div class="c"><p>Workouts this month: <b>${done.length}</b></p><button data-hb="done">${done.includes(t)?'Workout done ✓':'Mark workout done'}</button><p>Water: <b>${h.d==t?h.n:0}</b> glasses</p><button data-hb="water">Add a glass</button></div>`};
+$('view').addEventListener('click',e=>{const a=e.target.dataset.hb;if(!a)return;const h=hGet(),t=today();if(a=='done')h.done=[...new Set([...(h.done||[]),t])];else{h.n=(h.d==t?h.n:0)+1;h.d=t}try{localStorage.setItem(hKey(),JSON.stringify(h))}catch(x){return say('This browser is blocking storage.')}draw(true)});
 draw(true);
 })();
 </script></body></html>
