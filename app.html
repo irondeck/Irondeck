@@ -286,7 +286,9 @@ function draw(force){if(!ADMIN_LOGIN&&tab=='Admin'&&!M){gym=false;tab='Today'}th
 if((!db&&tab!='Admin'&&tab!='Gym plans')||(!force&&$('view').contains(document.activeElement)&&document.activeElement.matches('input,select,textarea')))return;$('view').innerHTML=S[tab]()}
 $('nav').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw(true)}};
 $('view').onsubmit=async e=>{e.preventDefault();const f=e.target,x=Object.fromEntries(new FormData(f));
-if(f.id=='lg'||f.id=='cl'){const u=x.user.trim();if(!boss)return say('This account does not have manager access.');if(!u||x.pw.length<6)return say('Enter a username and a password of at least 6 characters.');const h=await hash(u,x.pw);if(h!='c7e1a2606d3f6129a53c8bde2702b15f59589416b6e63d0f0a0282e13d84c0e2')return say('Wrong username or password.');document.activeElement.blur();say('');f.reset();gym=false;tab='Today';return draw(true)}
+if(f.id=='lg'||f.id=='cl'){const u=x.user.trim();if(!boss)return say('This account does not have manager access.');if(!u||x.pw.length<6)return say('Enter a username and a password of at least 6 characters.');const h=await hash(u,x.pw);if(f.id=='cl'){document.activeElement.blur();await save(ref('settings','gym').set({...cfg(),adm:h,user:u}),'Admin username and password changed.');f.reset();return draw(true)}
+if(!cfg().adm&&db?.link)await save(ref('settings','gym').set({...cfg(),adm:h,user:u}),' ');
+else if(h!=(cfg().adm||'c7e1a2606d3f6129a53c8bde2702b15f59589416b6e63d0f0a0282e13d84c0e2'))return say('Wrong username or password.');document.activeElement.blur();say('');f.reset();gym=false;tab='Today';return draw(true)}
 if(f.id=='gc'){const c=x.code.trim();if(c.length<6)return say('Use at least 6 characters.');if(GYMS.some(g=>g.id!=GYM.id&&codeOf(g)==c))return say('Choose a different code.');document.activeElement.blur();try{await ref('settings','gym').set({...cfg(),code:c});localStorage.setItem('irondeck-gym',JSON.stringify({code:c}));say('Your code is now '+c)}catch{say('Not saved. Try again.')}return draw(true)}
 if(f.id=='np'){const n=Math.round(+x.m),fee=+x.fee;if(!(n>=1&&n<=36&&fee>0))return say('Enter 1 to 36 months and a fee.');document.activeElement.blur();await save(ref('settings','gym').set({...cfg(),plans:[...new Set([...P,n])].sort((a,b)=>a-b),['p'+n]:fee,['o'+n]:0}),'Plan added.');return draw(true)}
 if(f.id=='pf'){const v=x.ref.trim();if(!v)return say('Enter the UPI reference number.');document.activeElement.blur();await save(ref('people',uid).update({claim:{n:pick,a:price(pick),ref:v,method:x.method,from:mine?.vpa||'',at:Date.now()}}),'Sent. The gym will confirm it.');return draw(true)}
@@ -447,7 +449,7 @@ if(m){const f=feeState(m);due=f.remind;msg=f.claim?'Payment sent. Waiting for th
 return `<h2>Notifications</h2><div class="c ${due?'due':''}"><b>${esc(msg)}</b></div>`};
 const plainDraw=draw;draw=force=>{plainDraw(force);const m=gym&&D.members.find(x=>x.uid==uid),b=$('nav').querySelector('[data-t="Notifications"]');if(b&&m&&feeState(m).remind)b.textContent='Notifications (1)'};
 /* Show gym name, admin username and gym code after login */
-const loginSubmit=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target,isLogin=f.id=='lg'||f.id=='cl',u=isLogin?String(new FormData(f).get('user')).trim():'';await loginSubmit(e);if(isLogin&&!gym){await save(ref('settings','gym').update({user:u}),' ');draw(true)}};
+const loginSubmit=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target,isLogin=f.id=='lg'||f.id=='cl',u=isLogin?String(new FormData(f).get('user')).trim():'';await loginSubmit(e);if(f.id=='lg'&&!gym){await save(ref('settings','gym').update({user:u}),' ');draw(true)}};
 /* Owner login: only the owner can create a gym name and code */
 const OWNER='';let owner=false;
 const made=()=>{try{return JSON.parse(localStorage.getItem('irondeck-gyms')||'[]')}catch{return[]}};
@@ -695,6 +697,7 @@ const stampIn=()=>{if(!inAt())try{localStorage.setItem(IK(),Date.now())}catch{}}
 if(sessionStorage.getItem('irondeck-scan')){sessionStorage.removeItem('irondeck-scan');stampIn()}
 if(M&&sessionStorage.getItem('irondeck-door'))stampIn();
 const gp=U['Gym plans'];U['Gym plans']=()=>(inAt()?`<div class="c"><b>Checked in today at ${clock(inAt())} ✓</b>${M?'':'<p>Saved on this phone. Show this at the front desk.</p>'}</div>`:'')+gp();
+const stCl=V.Settings;V.Settings=()=>stCl()+login('cl','Change admin username and password','Save admin login');
 draw(true);
 })();
 </script>
