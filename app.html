@@ -2,14 +2,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>IronDeck</title>
 <meta name="claude:search" content="A gym management app for owners: members, fees, check-ins, classes, trial enquiries and AI workout plans. Cobalt and orange with big condensed type.">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9ecf0;--fg:#12141b;--card:#fff;--hot:#1747ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101220;--fg:#eef0f6;--card:#1b1e30;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#101220;--fg:#eef0f6;--card:#1b1e30;color-scheme:dark}
-*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.5 "Instrument Sans",sans-serif}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 header{background:#1747ff;color:#fff;padding:32px 5vw 16px}
-h1,h2,.n{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95}h1{font-size:clamp(3.5rem,14vw,9rem);overflow-wrap:anywhere}h2{font-size:2.4rem;margin:28px 0 12px}
+h1,h2,.n{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:.95}h1{font-size:clamp(3.5rem,14vw,9rem);overflow-wrap:anywhere}h2{font-size:2.4rem;margin:28px 0 12px}
 nav{display:flex;gap:8px;overflow-x:auto;margin-top:20px}main{padding:8px 5vw 60px;max-width:1000px;margin:auto}
 button,input,select,textarea{font:inherit;border-radius:10px;border:1px solid #8886;padding:10px 14px;background:var(--card);color:var(--fg)}
 button{cursor:pointer;font-weight:600;white-space:nowrap}.go{background:var(--hot);color:#12141b;border:0}
@@ -32,11 +31,11 @@ button{border-radius:99px;transition:transform .2s}button:hover{transform:transl
 .c,.mem .c{border-radius:4px}
 .hero{position:relative;overflow:hidden;padding:48px 0 24px;min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px}
 .hero p{max-width:28ch;font-size:1.25rem;position:relative}
-.hero h3{font:900 clamp(5rem,24vw,17rem)/.82 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;position:relative}
+.hero h3{font:900 clamp(5rem,24vw,17rem)/.82 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-transform:uppercase;position:relative}
 .plate{position:absolute;top:0;right:-12vw;width:min(70vw,520px);aspect-ratio:1;border-radius:50%;background:var(--hot);color:#000;display:grid;place-items:center;animation:spin 24s linear infinite}
 .plate:before{content:"";width:22%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:0 0 0 18px #000}
-.plate span{position:absolute;top:8%;font:900 3rem "Big Shoulders Display",Impact,sans-serif}
-.tape{margin:0 -5vw;overflow:hidden;background:#1747ff;color:#fff;white-space:nowrap;padding:14px 0;font:800 2rem "Big Shoulders Display",Impact,sans-serif}
+.plate span{position:absolute;top:8%;font:900 3rem -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.tape{margin:0 -5vw;overflow:hidden;background:#1747ff;color:#fff;white-space:nowrap;padding:14px 0;font:800 2rem -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .tape div{display:inline-block;animation:run 18s linear infinite}
 .plans .c{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:none;border-top:2px solid;border-radius:0;margin:0;padding:24px 8px}
 .plans .c:hover{background:var(--fg);color:var(--bg)}.plans .n{font-size:clamp(3rem,11vw,7rem);grid-column:1/-1}.plans .a{justify-content:end}
@@ -51,62 +50,14 @@ input[type=color]{display:block;width:100%;height:56px;padding:4px;cursor:pointe
 #switch{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 2px 10px #0005}main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
 html{scroll-behavior:smooth}
-#gate:not([hidden]){display:block;background:#000;color:#eeede6;overflow:hidden}
 .gnav{position:fixed;z-index:9;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 20px;background:#eeede6;color:#000;border-radius:99px}
-.gnav b{font:900 1.7rem "Big Shoulders Display",Impact,sans-serif}
+.gnav b{font:900 1.7rem -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .gnav a,.gcta{background:#1747ff;color:#000;text-decoration:none;font-weight:600;border-radius:99px;padding:8px 18px}
 .gfirst{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:96px 5vw 48px}
-#gate h1{position:relative;font-size:clamp(5.5rem,25vw,22rem);line-height:.88;text-transform:uppercase}
-#gate h1 span{display:block;overflow:hidden}#gate h1 i{display:block;font-style:normal;animation:gup .9s cubic-bezier(.2,.8,.2,1) both}#gate h1 span+span i{animation-delay:.15s}
 .gfirst p{position:relative;max-width:30ch;font-size:1.3rem;margin:24px 0}.gfirst .gcta{position:relative;padding:16px 28px}
-.gdisc{position:absolute;top:12vh;right:-14vw;width:min(75vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#000 0 9%,#eeede6 9.5% 13%,#1747ff 13.5% 46%,#000 47% 50%,#1747ff 51%)}
-.gdisc:after{content:"20 KG";position:absolute;top:18%;width:100%;text-align:center;color:#000;font:900 3rem "Big Shoulders Display",Impact,sans-serif}
-.gband{background:#1747ff;color:#fff;white-space:nowrap;overflow:hidden;padding:20px 0;text-transform:uppercase;font:900 clamp(3rem,9vw,7rem)/1 "Big Shoulders Display",Impact,sans-serif}
-.gband div{display:inline-block;animation:run 20s linear infinite}
-#gateForm{display:grid;gap:22px;max-width:460px;margin:auto;padding:80px 24px 96px;scroll-margin-top:60px}
-#gateForm h2{margin:0}
-#gateForm input{display:block;width:100%;background:none;color:inherit;border:0;border-bottom:2px solid #eeede6;border-radius:0;padding:10px 0;font-size:1.3rem}
-#gateForm input:focus-visible{border-color:#1747ff}
-#gateForm .go{background:#1747ff;color:#000;padding:16px}
 @keyframes gup{from{transform:translateY(105%)}}
-#gate:not([hidden]){display:flex;flex-direction:column;justify-content:center;gap:32px;min-height:100svh;padding:32px 0}
-.gdisc{position:static;align-self:center;width:min(70vw,34svh,340px);flex:none;animation:spin 14s linear infinite}
-#gateForm{width:100%;padding:0 24px}
-#gate:not([hidden]){align-items:center;gap:clamp(24px,4svh,44px);padding:clamp(24px,5svh,56px) 0}
-.gdisc{width:min(62vw,30svh,300px)}
-.gband{align-self:stretch;padding:12px 0;font-size:clamp(2rem,7vw,3.5rem);line-height:1.1}
-#gateForm{max-width:380px;margin:0 auto;padding:0 24px;gap:20px;text-align:center}
-#gateForm label{display:block}
-#gateForm input{text-align:center;padding:8px 0;margin-top:4px}
-#gateForm .go{width:100%;margin-top:8px}
-#gateMsg:empty{margin-top:-20px}
-#gate:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:28px;min-height:100svh;padding:clamp(32px,7svh,72px) 0 0}
-#gateForm{grid-row:1;grid-column:1;width:100%;max-width:428px;margin:0;justify-self:start;text-align:left;gap:22px}
-#gateForm input{text-align:left}
-.gdisc{grid-row:2;grid-column:1;justify-self:end;align-self:center;width:min(78vw,44svh,460px);margin-right:calc(-1 * min(20vw,11svh,110px))}
-.gband{grid-row:3;grid-column:1/-1}
-#gateMsg:empty{margin-top:-22px}
-@media(min-width:760px){#gate:not([hidden]){grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding-top:40px}
-#gateForm{justify-self:center;align-self:center}
-.gdisc{grid-row:1;grid-column:2;width:min(46vw,70svh,620px);margin-right:-8vw}}
-#gate:not([hidden]){background:radial-gradient(90% 60% at 100% 65%,#0a2ab8,#000 70%)}
-.gdisc{background:radial-gradient(circle,#000 0 7%,#eeede6 7.5% 11%,#0a1f66 11.5% 17%,#1747ff 17.5% 30%,#000 30.5% 31%,#1747ff 31.5% 55%,#000 56% 58%,#6f8cff 59% 64%,#0a2ab8 66%,#1747ff 68%);box-shadow:0 0 80px #1747ff66;animation:roll 1.4s cubic-bezier(.16,1,.3,1) both,spin 14s 1.4s linear infinite}
-.gband{transform:rotate(-3deg) scale(1.08);margin-bottom:22px}
-#gateForm label,#gateForm .go{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
-#gateForm label:nth-of-type(2){animation-delay:.12s}#gateForm .go{animation-delay:.24s;transition:background .25s,letter-spacing .25s}
-#gateForm input{border-bottom-color:#eeede655;background:linear-gradient(#1747ff,#1747ff) left bottom/0 2px no-repeat;transition:background-size .45s}
-#gateForm input:focus{background-size:100% 2px;outline:0}
-#gateForm .go:hover,#gateForm .go:focus-visible{background:#eeede6;letter-spacing:.06em}
-@keyframes roll{from{transform:translateX(100%) rotate(300deg)}}@keyframes rise{from{opacity:0;transform:translateY(32px)}}
-#gate:not([hidden]){position:relative;isolation:isolate}
-#gate:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(320px circle at var(--x,80%) var(--y,65%),#1747ff38,#0000 70%);pointer-events:none}
-#gate:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,#0000 1px),linear-gradient(90deg,#fff 1px,#0000 1px);background-size:56px 56px;-webkit-mask:radial-gradient(circle at 80% 65%,#000,#0000 70%);mask:radial-gradient(circle at 80% 65%,#000,#0000 70%);pointer-events:none}
-.gdisc{translate:var(--tx,0) var(--ty,0);transition:translate .4s ease-out,scale .7s cubic-bezier(.7,0,.2,1)}
-.gband{position:relative}.gband:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1747ff,#0000 18%,#0000 82%,#1747ff)}
-#gate.enter .gdisc{position:relative;z-index:5;scale:9}
-#gate.enter #gateForm,#gate.enter .gband{opacity:0;transition:opacity .25s}
-#gateForm.bad{animation:shake .4s}@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-#gateMsg:not(:empty){color:#ff8a5c}
+@media(min-width:760px){}
+@keyframes roll{from{transform:translateX(100%) rotate(300deg)}}@keyframes rise{from{opacity:0;transform:translateY(32px)}}@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 #nameRow[hidden]{display:none!important}#forgot,#swap{background:none;border:0;color:inherit;text-decoration:underline;padding:8px}#gc{display:none}
 
 /* award-style layer */
@@ -120,7 +71,7 @@ h2{border-top:1px solid #8886;padding-top:20px}
 .plans .c{border-width:1px 0 0}.plans .c:hover{translate:0;padding-left:24px}.plans .c{transition:background .3s,color .3s,padding .3s}
 .go{padding:14px 26px}
 .rv{opacity:0;translate:0 48px}.rv.in{opacity:1;translate:0;transition:opacity .7s,translate .7s cubic-bezier(.16,1,.3,1)}
-#intro{position:fixed;inset:0;z-index:99;background:#000;color:#eeede6;display:flex;align-items:flex-end;justify-content:space-between;padding:6vw;font:900 clamp(3rem,16vw,10rem)/.85 "Big Shoulders Display",Impact,sans-serif;transition:translate .7s cubic-bezier(.76,0,.24,1)}
+#intro{position:fixed;inset:0;z-index:99;background:#000;color:#eeede6;display:flex;align-items:flex-end;justify-content:space-between;padding:6vw;font:900 clamp(3rem,16vw,10rem)/.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:translate .7s cubic-bezier(.76,0,.24,1)}
 #intro.out{translate:0 -100%}
 #dot{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:98;translate:-99px -99px;transition:scale .2s}#dot.big{scale:2.4}
 @media(hover:none){#dot{display:none}}
@@ -133,12 +84,6 @@ h2{border-top:1px solid #8886;padding-top:20px}
 .tape,:root.th .tape{background:var(--hot)!important;color:#fff!important}
 .hero h3{color:var(--hot)}
 #intro{background:#1747ff;color:#fff}
-#gate:not([hidden]){background:#1747ff!important;color:#fff}
-#gate:before{background:radial-gradient(320px circle at var(--x,80%) var(--y,65%),#ffffff33,#0000 70%)!important}
-#gate .go{background:#fff!important;color:#1747ff!important}
-#gate input{color:#fff;border-bottom-color:#fff8!important;background-image:linear-gradient(#fff,#fff)!important}
-#gateMsg:not(:empty){color:#fff!important;font-weight:700}
-.gdisc{filter:drop-shadow(0 0 2px #fff)}.gdisc:after{color:#fff}
 
 /* polish */
 body{-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
@@ -154,14 +99,76 @@ h2{border-top:0;letter-spacing:-.01em;color:var(--hot)}
 .plans{counter-reset:none}.plans .c{border-radius:28px;background:var(--card);margin-bottom:12px;border:0;padding:28px 24px}
 .plans .c:hover{background:var(--hot);color:#fff}.plans .c:hover .n{color:#fff}.plans .c:hover .go{background:#fff!important;color:#1747ff!important}
 input,select,textarea{border:1.5px solid #1747ff33;border-radius:14px}input:focus,textarea:focus,select:focus{border-color:var(--hot);outline:3px solid #1747ff2e}
-#gate input{border-width:0 0 2px;border-radius:0;outline:0}
 #view>.c:has(.n),.g>.c:has(.n){background:var(--hot);color:#fff}#view .c:has(.n) .n{color:inherit}.plans .c:has(.n){background:var(--card);color:var(--fg)}.plans .c:has(.n):hover{background:var(--hot);color:#fff}.plans .c .n{color:var(--hot)}.plans .c:hover .n{color:#fff!important}
 #bar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--hot);transform-origin:left;transform:scaleX(0);z-index:30}
-.sign{margin:72px -5vw -60px;padding:56px 5vw 110px;background:var(--hot);color:#fff;font:900 clamp(4rem,19vw,14rem)/.85 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
-</style></head><body>
-<section id="gate" hidden><div class="gdisc" id="gdisc" aria-hidden="true"></div><div class="gband" aria-hidden="true"><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div></div>
-<form id="gateForm"><h2 id="gateTitle">Log in</h2><label id="nameRow" hidden>Gym name<input name="gym" autocomplete="organization" maxlength="60"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label><button class="go" id="gateGo">Log in</button><p id="gateMsg" role="alert"></p><button type="button" id="forgot">Forgot password?</button><button type="button" id="swap">New here? Create account</button></form></section>
-<header><h1 id="title">IronDeck</h1><nav id="nav"></nav><button type="button" id="switch">Log out</button></header>
+.sign{margin:72px -5vw -60px;padding:56px 5vw 110px;background:var(--hot);color:#fff;font:900 clamp(4rem,19vw,14rem)/.85 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+/* simple, calm layout */
+.sign,.tape,#dot,#bar{display:none!important}.rv{opacity:1!important;transform:none!important;translate:none!important}
+header{padding:20px 5vw 14px!important}#title{font-size:2.4rem!important}h2{font-size:1.8rem!important}
+nav{flex-wrap:wrap;overflow:visible;border-radius:16px!important}nav button{flex:1 1 30%!important;border-radius:12px;font-size:.9rem;padding:10px 6px;white-space:normal}
+.c{border:1px solid #8883!important}summary{cursor:pointer;padding:4px 0}details p{margin-top:12px}
+</style><style>
+button,input,select{letter-spacing:0}.hero h3{font-size:clamp(3rem,13vw,8rem)!important}#intro{font-size:clamp(3rem,12vw,7rem)!important;font-weight:700!important}</style><style>
+label{font-size:1rem;font-weight:600}
+input:not([type=checkbox]):not([type=color]),select{min-height:54px;font-size:17px!important;border-radius:12px!important}
+</style><style>
+header{border-bottom:4px solid #e10600!important}
+h2:after{content:"";display:block;width:40px;height:4px;margin-top:6px;background:#e10600;border-radius:4px}
+.due{border:3px solid #e10600!important}
+</style><style>
+:root,:root.mem,:root[data-theme]{--hot:#1747ff}
+body{color:#0b1437!important}
+#gate:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:100svh;background:#fff;color:#0b1437;overflow:hidden;position:relative}
+#gate .brand{padding:40px 24px 0;font-size:clamp(4.2rem,23vw,11rem);line-height:.86!important;font-weight:900!important;letter-spacing:-.06em!important;position:relative;z-index:1}
+#gate .brand span{display:block;animation:pop .8s cubic-bezier(.16,1,.3,1) both}#gate .brand span+span{color:#1747ff;animation-delay:.12s}
+#gate .brand i{font-style:normal;color:#e10600}
+@keyframes pop{from{opacity:0;transform:translateY(40px)}}
+.gdisc{position:absolute;top:56px;right:-34px;width:130px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 9%,#0b1437 9.5% 13%,#e10600 13.5% 34%,#a80400 34.5% 36%,#e10600 36.5% 60%,#a80400 60.5% 63%,#ff2a1f 63.5%);box-shadow:0 24px 50px #e1060040;animation:spin 12s linear infinite}
+.gdisc:after{content:"20 KG";position:absolute;top:17%;width:100%;text-align:center;color:#fff;font-weight:800;font-size:1rem}
+@keyframes spin{to{rotate:360deg}}
+#gate #gateForm{grid-row:2;align-self:center;width:100%;max-width:420px;margin:0 auto;padding:32px 24px;display:grid;gap:12px;position:relative;z-index:2}
+#gate #gateForm h2{margin:0 0 6px;color:#0b1437;font-size:1.5rem!important}
+#gate #gateForm h2:after{display:none}
+#gate #gateForm label{font-size:0;display:block}#gate #gateForm label[hidden]{display:none}
+#gate #gateForm input{display:block;width:100%;height:58px;padding:0 18px;background:#f3f5fb;color:#0b1437;border:2px solid transparent;border-radius:16px!important;font-size:17px!important}
+#gate #gateForm input:focus{background:#fff;border-color:#1747ff;outline:0}
+#gate #gateForm .go{height:58px;border-radius:99px;background:#1747ff!important;color:#fff!important;font-size:17px;margin-top:6px}
+#gate #forgot,#gate #swap{border:0;background:none;color:#1747ff;min-height:44px}
+#gate #swap{border:2px solid #0b1437;color:#0b1437;border-radius:99px}
+#gateMsg{color:#c00;font-weight:600}#gateMsg:empty{margin-top:-12px}
+.gband{grid-row:3;background:#e10600;color:#fff;white-space:nowrap;overflow:hidden;padding:18px 0;font-size:1.5rem!important;font-weight:800!important;text-transform:uppercase!important;rotate:-3deg;scale:1.08;margin-bottom:24px}
+.gband div{display:inline-block;animation:run 20s linear infinite}
+#gate.enter .gdisc{scale:14;transition:scale .7s cubic-bezier(.7,0,.2,1);z-index:5}
+@media(min-width:800px){#gate:not([hidden]){grid-template-columns:1.2fr 1fr;grid-template-rows:1fr auto}#gate .brand{grid-row:1;grid-column:1;align-self:center;padding-left:6vw}#gate #gateForm{grid-row:1;grid-column:2}.gdisc{top:auto;bottom:40px;left:30%;right:auto;width:260px}.gband{grid-row:2;grid-column:1/-1}}
+header{background:#fff!important;color:#0b1437!important;border-bottom:0!important}#title{color:#0b1437!important;font-size:2.6rem!important;letter-spacing:-.04em!important}#title:after{content:".";color:#e10600}
+nav{background:#f3f5fb!important;border:0}nav button{color:#0b1437!important}
+nav button[aria-current=true],.mem nav button[aria-current=true]{background:#1747ff!important;color:#fff!important}
+h2{color:#0b1437!important}
+.c,.mem .c{background:#fff;border:1px solid #e6e9f2!important;border-radius:18px;box-shadow:0 8px 24px #0b14370d}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+body{background:#fff!important}
+header{position:relative;overflow:hidden;padding:36px 24px 16px!important}
+header:before{content:"";position:absolute;top:18px;right:-34px;width:120px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 9%,#0b1437 9.5% 13%,#e10600 13.5% 34%,#a80400 34.5% 36%,#e10600 36.5% 60%,#a80400 60.5% 63%,#ff2a1f 63.5%);box-shadow:0 18px 40px #e1060040}
+#title{font-size:clamp(2.8rem,13vw,5rem)!important;font-weight:900!important;line-height:.95!important;letter-spacing:-.06em!important;max-width:calc(100% - 80px);text-transform:uppercase}
+.ribbon{background:#e10600;color:#fff;white-space:nowrap;overflow:hidden;padding:10px 0;font-weight:800;text-transform:uppercase;rotate:-2deg;scale:1.05;margin:4px 0 12px}.ribbon div{display:inline-block;animation:run 24s linear infinite}
+main{padding:8px 20px 60px!important}
+nav{background:transparent!important;padding:0!important;gap:8px;position:relative;margin-top:20px}
+nav button{background:#f3f5fb!important;border-radius:99px!important;min-height:46px}
+h2{font-size:1.6rem!important;font-weight:800!important;margin:28px 0 12px!important}h2:after{width:32px}
+.c,.mem .c{border-radius:22px!important;padding:20px}
+.g>.c:has(.n),#view>.c:has(.n){background:#1747ff!important;color:#fff!important;border:0!important}
+.g>.c:has(.n):nth-child(even){background:#0b1437!important}
+form.g{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+main input:not([type=checkbox]):not([type=color]):not([type=file]),main select,main textarea{width:100%;background:#f3f5fb!important;color:#0b1437!important;border:2px solid transparent!important;border-radius:16px!important}
+main input:focus,main select:focus,main textarea:focus{background:#fff!important;border-color:#1747ff!important}
+main button{border-radius:99px!important;min-height:46px;border:2px solid #0b1437;background:#fff;color:#0b1437}
+main .go{background:#1747ff!important;color:#fff!important;border:0!important;min-height:56px}
+main a[href]{color:#1747ff;font-weight:600}
+</style><style>#title:after{content:none!important}.hero .plate{display:none!important}.hero h3{font-size:clamp(3.5rem,19vw,8rem)!important;color:#1747ff!important;margin:8px 0}.hero{min-height:0!important;padding:0!important}</style></head><body>
+<section id="gate" hidden><h1 class="brand" aria-label="IronDeck"><span>IRON</span><span>DECK<i>.</i></span></h1><div class="gdisc" id="gdisc" aria-hidden="true"></div><div class="gband" aria-hidden="true"><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div></div>
+<form id="gateForm"><h2 id="gateTitle">Log in</h2><label id="nameRow" hidden>Gym name<input name="gym" placeholder="Gym name" autocomplete="organization" maxlength="60"></label><label>Email<input name="email" placeholder="Email" type="email" required autocomplete="email"></label><label>Password<input name="pw" placeholder="Password" type="password" required minlength="6" autocomplete="current-password"></label><button class="go" id="gateGo">Log in</button><p id="gateMsg" role="alert"></p><button type="button" id="forgot">Forgot password?</button><button type="button" id="swap">New here? Create account</button></form></section>
+<header><h1 id="title">IronDeck</h1><nav id="nav"></nav><button type="button" id="switch">Log out</button></header><div class="ribbon" aria-hidden="true"><div>Train · Lift · Repeat · Train · Lift · Repeat · Train · Lift · Repeat · Train · Lift · Repeat · Train · Lift · Repeat · Train · Lift · Repeat · </div></div>
 <main><p id="status" role="status">Loading your gym…</p><div id="view"></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -259,7 +266,7 @@ async function confirmPay(id){const p=D.people.find(x=>x.id==id),q=p?.claim;if(!
 await save(ref('payments').set({member:r.id,name:o.name,amt:q.a,date:day(),mode:q.method||'UPI',for:q.n+' month plan',ref:q.ref||'',from:q.from||'',phone:p.phone||'',source:'Paid by member in the app',at:Date.now()}));
 await save(r.set({...o,fee:base(q.n),months:q.n,from,till:addM(from,q.n),paid:[...(o.paid||[]),{d:day(),a:q.a,n:q.n}].slice(-30)}));
 await save(ref('people',id).update({claim:null}),'Payment confirmed. Plan is active.')}
-function sync(){for(const m of D.members){if(!m.uid)continue;const v={name:m.name,fee:+m.fee||0,till:m.till||'',from:m.from||'',paid:m.paid||[],bal:+m.bal||0};const key=m.uid+JSON.stringify(v);if(key!=m.sent){m.sent=key;save(ref('cards',m.uid).set(v),'')}}}
+function sync(){for(const m of D.members){if(!m.uid)continue;const v={name:m.name,fee:+m.fee||0,till:m.till||'',from:m.from||'',paid:m.paid||[],bal:+m.bal||0,diet:m.diet||null};const key=m.uid+JSON.stringify(v);if(key!=m.sent){m.sent=key;save(ref('cards',m.uid).set(v),'')}}}
 const cfg=()=>D.settings.find(s=>s.id=='gym')||{};
 const owes=m=>m.fee>0&&(!m.till||m.till<day());
 const away=m=>{const v=(m.visits||[]).at(-1);return v?Math.floor((new Date(day())-new Date(v))/864e5):null};
@@ -276,7 +283,7 @@ const memberForm=(m={})=>`<form class="c g" id="mf" data-id="${esc(m.id||'')}">$
 const del=(c,id)=>`<button data-a="x" data-c="${c}" data-g="${esc(id)}">${sure==c+id?'Tap again to delete':'Delete'}</button>`;
 const payLink=(vpa,a)=>{const h=String(vpa||'').split('@')[1]||'',base=/^ok/i.test(h)?'tez://upi/pay':/^(ybl|ibl|axl)$/i.test(h)?'phonepe://pay':/^(paytm|pt)/i.test(h)?'paytmmp://pay':'upi://pay';return base+'?pa='+encodeURIComponent(cfg().upi)+'&pn='+encodeURIComponent(cfg().name||'Gym')+'&am='+a+'&cu=INR'};
 let showQR=false;
-const qrPoster=()=>{const q=qrcode(0,'M');q.addData(db?.link||location.origin+location.pathname+'?g='+encodeURIComponent(GYM.id)+'&n='+encodeURIComponent(cfg().name||GYM.name));q.make();const c=document.createElement('canvas');c.width=640;c.height=800;const g=c.getContext('2d'),n=q.getModuleCount(),b=Math.floor(560/n),o=(640-n*b)/2;g.fillStyle='#fff';g.fillRect(0,0,640,800);g.fillStyle='#000';g.textAlign='center';g.font='900 60px "Big Shoulders Display",Impact,sans-serif';g.fillText(cfg().name||GYM?.name||'IronDeck',320,90,580);for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(o+x*b,130+y*b,b,b);g.font='32px sans-serif';g.fillText('Scan to open our gym',320,760);return c};
+const qrPoster=()=>{const q=qrcode(0,'M');q.addData(db?.link||location.origin+location.pathname+'?g='+encodeURIComponent(GYM.id)+'&n='+encodeURIComponent(cfg().name||GYM.name));q.make();const c=document.createElement('canvas');c.width=640;c.height=800;const g=c.getContext('2d'),n=q.getModuleCount(),b=Math.floor(560/n),o=(640-n*b)/2;g.fillStyle='#fff';g.fillRect(0,0,640,800);g.fillStyle='#000';g.textAlign='center';g.font='900 60px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';g.fillText(cfg().name||GYM?.name||'IronDeck',320,90,580);for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(o+x*b,130+y*b,b,b);g.font='32px sans-serif';g.fillText('Scan to open our gym',320,760);return c};
 const payWays=(s,a)=>{let h='';if(s.upi){h+=`<h3>UPI</h3><p>Pay to <b>${esc(s.upi)}</b>. <a href="${esc(payLink(mine?.vpa,a))}" target="_blank">Open UPI app</a></p>`;if(window.qrcode){const q=qrcode(0,'M');q.addData('upi://pay?pa='+encodeURIComponent(s.upi)+'&pn='+encodeURIComponent(s.name||GYM.name)+'&am='+a+'&cu=INR');q.make();h+=`<h3>Scan to pay</h3><img alt="UPI payment QR code" style="width:220px;background:#fff;padding:8px" src="${q.createDataURL(6,8)}">`}}
 if(s.acno&&s.ifsc)h+=`<h3>Bank transfer</h3><p>Name: <b>${esc(s.acname)}</b><br>Bank: <b>${esc(s.bank)}</b><br>Account: <b>${esc(s.acno)}</b><br>IFSC: <b>${esc(s.ifsc)}</b></p>`;return h||'<p>The gym has not added payment details yet.</p>'};
 const when=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
@@ -302,7 +309,7 @@ function theme(){const{c1,c2}=cfg(),r=document.documentElement,on=hex(c1)&&hex(c
 const v=on?{'--bg':c1,'--hot':c2,'--fg':ink(c1),'--card':`color-mix(in srgb,${c1} 90%,${c2})`,'--on':ink(c2),'--hl':ratio(c1,c2)<3?ink(c1):c2}:{};
 for(const k of['--bg','--hot','--fg','--card','--on','--hl'])v[k]?r.style.setProperty(k,v[k]):r.style.removeProperty(k);
 r.style.colorScheme=on?(ink(c1)=='#ffffff'?'dark':'light'):''}
-function draw(force){theme();$('title').textContent=document.title=cfg().name||GYM?.name||'IronDeck';document.documentElement.classList.toggle('mem',gym);P=cfg().plans||[1,3,6,12];if(!P.includes(pick))pick=P[0];const S=gym?U:V;if(!S[tab])tab=Object.keys(S)[0];if(!gym)$('title').textContent+=' manager';$('nav').innerHTML=Object.keys(S).sort((a,b)=>(a=='Admin')-(b=='Admin')).map(k=>`<button data-t="${k}" aria-current="${k==tab}">${k}</button>`).join('');
+function draw(force){theme();$('title').textContent=document.title=cfg().name||GYM?.name||'IronDeck';document.documentElement.classList.toggle('mem',gym);P=cfg().plans||[1,3,6,12];if(!P.includes(pick))pick=P[0];const S=gym?U:V;if(!S[tab])tab=Object.keys(S)[0];if(!gym)$('title').textContent+=' manager';$('nav').innerHTML=Object.keys(S).sort((a,b)=>{const r=k=>k=='Admin'?99:({Today:1,Members:2,'Diet plans':3,Payments:4}[k]||50);return r(a)-r(b)}).map(k=>`<button data-t="${k}" aria-current="${k==tab}">${k}</button>`).join('');
 if((!db&&tab!='Admin'&&tab!='Gym plans')||(!force&&$('view').contains(document.activeElement)&&document.activeElement.matches('input,select,textarea')))return;$('view').innerHTML=S[tab]()}
 $('nav').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw(true)}};
 $('view').onsubmit=async e=>{e.preventDefault();const f=e.target,x=Object.fromEntries(new FormData(f));
@@ -541,6 +548,21 @@ try{localStorage.setItem(PK,JSON.stringify(p))}catch(err){return say('This brows
 const hKey=()=>'irondeck-habits-'+GYM.id+'-'+uid,hGet=()=>{try{return JSON.parse(localStorage.getItem(hKey()))||{}}catch(e){return{}}},today=()=>new Date().toLocaleDateString('en-CA');
 const planOnly=U['My plan'];U['My plan']=()=>{const h=hGet(),t=today(),done=(h.done||[]).filter(d=>d.startsWith(t.slice(0,7)));return planOnly()+`<h2>Today</h2><div class="c"><p>Workouts this month: <b>${done.length}</b></p><button data-hb="done">${done.includes(t)?'Workout done ✓':'Mark workout done'}</button><p>Water: <b>${h.d==t?h.n:0}</b> glasses</p><button data-hb="water">Add a glass</button></div>`};
 $('view').addEventListener('click',e=>{const a=e.target.dataset.hb;if(!a)return;const h=hGet(),t=today();if(a=='done')h.done=[...new Set([...(h.done||[]),t])];else{h.n=(h.d==t?h.n:0)+1;h.d=t}try{localStorage.setItem(hKey(),JSON.stringify(h))}catch(x){return say('This browser is blocking storage.')}draw(true)});
+// Coach diet plans: inputs are saved on the member; the 4 weeks are built from them.
+const AIM={lose:'Lose fat',keep:'Stay fit',gain:'Gain muscle'};
+function dietHTML(d){
+const bmr=10*d.w+6.25*d.h-5*d.age+(d.sex=='m'?5:-161),kcal=Math.round(Math.max(d.sex=='m'?1500:1200,bmr*1.45+{lose:-400,keep:0,gain:300}[d.aim])/50)*50;
+const rw=Math.min(d.w,25*(d.h/100)**2),[lo,hi]={lose:[1,1.4],keep:[.83,1.2],gain:[1.2,1.6]}[d.aim];
+const size={lose:'1–2 roti or 1 katori rice, half the plate vegetables',keep:'2 roti or 1½ katori rice, half the plate vegetables',gain:'3 roti or 2 katori rice, plus an extra katori of dal or protein'}[d.aim];
+const M=MEALS[d.food],snack=['Fruit + buttermilk','Roasted chana + fruit','Sprout chaat','Curd + a few peanuts'];
+return `<p><b>${d.food=='veg'?'Vegetarian':'Non-veg'} · ${AIM[d.aim]}</b><br>About ${kcal} kcal · protein ${Math.round(rw*lo)}–${Math.round(rw*hi)} g a day · water 2.5–3 L<br>Each lunch and dinner: ${size}.</p>`+[0,1,2,3].map(w=>`<details class="c"><summary><b>Week ${w+1}</b></summary>${M.map((_,i)=>`<p><b>Day ${i+1}</b><br>Breakfast: ${M[(i+w)%7][0]}<br>Lunch: ${M[(i+2*w)%7][1]}<br>Snack: ${snack[w]}<br>Dinner: ${M[(i+3*w)%7][2]}</p>`).join('')}</details>`).join('')+'<p>General guidance, not medical advice. Skip foods you are allergic to.</p>'}
+const dietText=m=>`Hi ${m.name}, your diet plan from ${cfg().name||GYM.name}:\n`+dietHTML(m.diet).replace(/<br>|<\/p>|<\/summary>/g,'\n').replace(/<[^>]+>/g,'');
+V['Diet plans']=()=>{const num=(n,l,a,b)=>`<label>${l}<br><input name="${n}" type="number" min="${a}" max="${b}" step="0.1" required style="width:100%"></label>`,sel=(n,l,o)=>`<label>${l}<br><select name="${n}" required style="width:100%">${o}</select></label>`,op=o=>Object.entries(o).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+return `<h2>Diet plans</h2><p>Pick a member, fill in the details, tap Make plan.</p><form class="c g" id="diet">${sel('id','Member','<option value="">Choose</option>'+D.members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join(''))}${num('age','Age',18,65)}${sel('sex','Gender',op({m:'Male',f:'Female'}))}${num('h','Height (cm)',130,220)}${num('w','Weight (kg)',35,200)}${sel('food','Food',op({veg:'Vegetarian',non:'Non-veg'}))}${sel('aim','Goal',op(AIM))}<label><input type="checkbox" required> Member is not pregnant and has no medical condition that limits diet</label><button class="go">Make plan</button></form>`+D.members.filter(m=>m.diet).map(m=>`<div class="c"><b>${esc(m.name)}</b>${dietHTML(m.diet)}<div class="a">${wa(m.phone,dietText(m))}</div></div>`).join('')};
+const dietBase=$('view').onsubmit;$('view').onsubmit=async e=>{if(e.target.id!='diet')return dietBase(e);e.preventDefault();const{id,...x}=Object.fromEntries(new FormData(e.target));for(const k of ['age','h','w'])x[k]=+x[k];
+const bmi=x.w/(x.h/100)**2;if(x.aim=='lose'&&bmi<18.5)return say('Not saved: this member is already underweight. Choose another goal or ask a dietitian.');
+document.activeElement?.blur();await save(ref('members',id).update({diet:x}),'Diet plan saved.');draw(true)};
+const ownPlan=U['My plan'];U['My plan']=()=>pass?.diet?`<h2>Diet from your coach</h2>${dietHTML(pass.diet)}<details class="c"><summary><b>Exercise and daily tracker</b></summary>${ownPlan()}</details>`:ownPlan();
 draw(true);
 })();
 </script><script>
