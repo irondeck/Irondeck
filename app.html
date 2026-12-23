@@ -4,23 +4,23 @@
 <meta name="claude:search" content="A gym management app for owners: members, fees, check-ins, classes, trial enquiries and AI workout plans. Cobalt and orange with big condensed type.">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9ecf0;--fg:#12141b;--card:#fff;--hot:#ff5a1f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#e9ecf0;--fg:#12141b;--card:#fff;--hot:#1747ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101220;--fg:#eef0f6;--card:#1b1e30;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#101220;--fg:#eef0f6;--card:#1b1e30;color-scheme:dark}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.5 "Instrument Sans",sans-serif}
-header{background:#2b39f5;color:#fff;padding:32px 5vw 16px}
+header{background:#1747ff;color:#fff;padding:32px 5vw 16px}
 h1,h2,.n{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:.95}h1{font-size:clamp(3.5rem,14vw,9rem);overflow-wrap:anywhere}h2{font-size:2.4rem;margin:28px 0 12px}
 nav{display:flex;gap:8px;overflow-x:auto;margin-top:20px}main{padding:8px 5vw 60px;max-width:1000px;margin:auto}
 button,input,select,textarea{font:inherit;border-radius:10px;border:1px solid #8886;padding:10px 14px;background:var(--card);color:var(--fg)}
 button{cursor:pointer;font-weight:600;white-space:nowrap}.go{background:var(--hot);color:#12141b;border:0}
-nav button{background:transparent;color:#fff;border-color:#fff6}nav button[aria-current=true]{background:#fff;color:#2b39f5}
+nav button{background:transparent;color:#fff;border-color:#fff6}nav button[aria-current=true]{background:#fff;color:#1747ff}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.c{background:var(--card);padding:16px;border-radius:12px;margin-bottom:8px}.n{font-size:2.8rem;display:block}
 .a{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}a{color:inherit}pre{white-space:pre-wrap;font:inherit;margin-top:10px}textarea{width:100%;min-height:140px}
 :root.mem{--bg:#fff3e6;--hot:#c6f432}.mem header{background:#12141b}.mem nav button[aria-current=true]{background:#c6f432;color:#12141b}.mem .c{border-radius:22px}
 @media(prefers-color-scheme:dark){:root.mem:not([data-theme=light]){--bg:#17140f;--card:#29231a}}
 .due{border:3px solid var(--hot)}
 
-:root,:root.mem{--bg:#e4e3dc;--fg:#000;--card:#f3f2ec;--hot:#ff4d00}
+:root,:root.mem{--bg:#e4e3dc;--fg:#000;--card:#f3f2ec;--hot:#1747ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]),:root.mem:not([data-theme=light]){--bg:#000;--fg:#eeede6;--card:#161616}}
 :root[data-theme=dark],:root.mem[data-theme=dark]{--bg:#000;--fg:#eeede6;--card:#161616}
 header,.mem header{background:var(--bg);color:var(--fg);padding:16px 5vw;border-bottom:2px solid}
@@ -36,7 +36,7 @@ button{border-radius:99px;transition:transform .2s}button:hover{transform:transl
 .plate{position:absolute;top:0;right:-12vw;width:min(70vw,520px);aspect-ratio:1;border-radius:50%;background:var(--hot);color:#000;display:grid;place-items:center;animation:spin 24s linear infinite}
 .plate:before{content:"";width:22%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:0 0 0 18px #000}
 .plate span{position:absolute;top:8%;font:900 3rem "Big Shoulders Display",Impact,sans-serif}
-.tape{margin:0 -5vw;overflow:hidden;background:#2b39f5;color:#fff;white-space:nowrap;padding:14px 0;font:800 2rem "Big Shoulders Display",Impact,sans-serif}
+.tape{margin:0 -5vw;overflow:hidden;background:#1747ff;color:#fff;white-space:nowrap;padding:14px 0;font:800 2rem "Big Shoulders Display",Impact,sans-serif}
 .tape div{display:inline-block;animation:run 18s linear infinite}
 .plans .c{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:none;border-top:2px solid;border-radius:0;margin:0;padding:24px 8px}
 .plans .c:hover{background:var(--fg);color:var(--bg)}.plans .n{font-size:clamp(3rem,11vw,7rem);grid-column:1/-1}.plans .a{justify-content:end}
@@ -54,20 +54,20 @@ html{scroll-behavior:smooth}
 #gate:not([hidden]){display:block;background:#000;color:#eeede6;overflow:hidden}
 .gnav{position:fixed;z-index:9;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 20px;background:#eeede6;color:#000;border-radius:99px}
 .gnav b{font:900 1.7rem "Big Shoulders Display",Impact,sans-serif}
-.gnav a,.gcta{background:#ff4d00;color:#000;text-decoration:none;font-weight:600;border-radius:99px;padding:8px 18px}
+.gnav a,.gcta{background:#1747ff;color:#000;text-decoration:none;font-weight:600;border-radius:99px;padding:8px 18px}
 .gfirst{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:96px 5vw 48px}
 #gate h1{position:relative;font-size:clamp(5.5rem,25vw,22rem);line-height:.88;text-transform:uppercase}
 #gate h1 span{display:block;overflow:hidden}#gate h1 i{display:block;font-style:normal;animation:gup .9s cubic-bezier(.2,.8,.2,1) both}#gate h1 span+span i{animation-delay:.15s}
 .gfirst p{position:relative;max-width:30ch;font-size:1.3rem;margin:24px 0}.gfirst .gcta{position:relative;padding:16px 28px}
-.gdisc{position:absolute;top:12vh;right:-14vw;width:min(75vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#000 0 9%,#eeede6 9.5% 13%,#ff4d00 13.5% 46%,#000 47% 50%,#ff4d00 51%)}
+.gdisc{position:absolute;top:12vh;right:-14vw;width:min(75vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#000 0 9%,#eeede6 9.5% 13%,#1747ff 13.5% 46%,#000 47% 50%,#1747ff 51%)}
 .gdisc:after{content:"20 KG";position:absolute;top:18%;width:100%;text-align:center;color:#000;font:900 3rem "Big Shoulders Display",Impact,sans-serif}
-.gband{background:#2b39f5;color:#fff;white-space:nowrap;overflow:hidden;padding:20px 0;text-transform:uppercase;font:900 clamp(3rem,9vw,7rem)/1 "Big Shoulders Display",Impact,sans-serif}
+.gband{background:#1747ff;color:#fff;white-space:nowrap;overflow:hidden;padding:20px 0;text-transform:uppercase;font:900 clamp(3rem,9vw,7rem)/1 "Big Shoulders Display",Impact,sans-serif}
 .gband div{display:inline-block;animation:run 20s linear infinite}
 #gateForm{display:grid;gap:22px;max-width:460px;margin:auto;padding:80px 24px 96px;scroll-margin-top:60px}
 #gateForm h2{margin:0}
 #gateForm input{display:block;width:100%;background:none;color:inherit;border:0;border-bottom:2px solid #eeede6;border-radius:0;padding:10px 0;font-size:1.3rem}
-#gateForm input:focus-visible{border-color:#ff4d00}
-#gateForm .go{background:#ff4d00;color:#000;padding:16px}
+#gateForm input:focus-visible{border-color:#1747ff}
+#gateForm .go{background:#1747ff;color:#000;padding:16px}
 @keyframes gup{from{transform:translateY(105%)}}
 #gate:not([hidden]){display:flex;flex-direction:column;justify-content:center;gap:32px;min-height:100svh;padding:32px 0}
 .gdisc{position:static;align-self:center;width:min(70vw,34svh,340px);flex:none;animation:spin 14s linear infinite}
@@ -89,20 +89,20 @@ html{scroll-behavior:smooth}
 @media(min-width:760px){#gate:not([hidden]){grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding-top:40px}
 #gateForm{justify-self:center;align-self:center}
 .gdisc{grid-row:1;grid-column:2;width:min(46vw,70svh,620px);margin-right:-8vw}}
-#gate:not([hidden]){background:radial-gradient(90% 60% at 100% 65%,#3a1200,#000 70%)}
-.gdisc{background:radial-gradient(circle,#000 0 7%,#eeede6 7.5% 11%,#b83700 11.5% 17%,#ff4d00 17.5% 30%,#000 30.5% 31%,#ff4d00 31.5% 55%,#000 56% 58%,#ff6a26 59% 64%,#c23a00 66%,#ff4d00 68%);box-shadow:0 0 80px #ff4d0066;animation:roll 1.4s cubic-bezier(.16,1,.3,1) both,spin 14s 1.4s linear infinite}
+#gate:not([hidden]){background:radial-gradient(90% 60% at 100% 65%,#0a2ab8,#000 70%)}
+.gdisc{background:radial-gradient(circle,#000 0 7%,#eeede6 7.5% 11%,#0a1f66 11.5% 17%,#1747ff 17.5% 30%,#000 30.5% 31%,#1747ff 31.5% 55%,#000 56% 58%,#6f8cff 59% 64%,#0a2ab8 66%,#1747ff 68%);box-shadow:0 0 80px #1747ff66;animation:roll 1.4s cubic-bezier(.16,1,.3,1) both,spin 14s 1.4s linear infinite}
 .gband{transform:rotate(-3deg) scale(1.08);margin-bottom:22px}
 #gateForm label,#gateForm .go{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
 #gateForm label:nth-of-type(2){animation-delay:.12s}#gateForm .go{animation-delay:.24s;transition:background .25s,letter-spacing .25s}
-#gateForm input{border-bottom-color:#eeede655;background:linear-gradient(#ff4d00,#ff4d00) left bottom/0 2px no-repeat;transition:background-size .45s}
+#gateForm input{border-bottom-color:#eeede655;background:linear-gradient(#1747ff,#1747ff) left bottom/0 2px no-repeat;transition:background-size .45s}
 #gateForm input:focus{background-size:100% 2px;outline:0}
 #gateForm .go:hover,#gateForm .go:focus-visible{background:#eeede6;letter-spacing:.06em}
 @keyframes roll{from{transform:translateX(100%) rotate(300deg)}}@keyframes rise{from{opacity:0;transform:translateY(32px)}}
 #gate:not([hidden]){position:relative;isolation:isolate}
-#gate:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(320px circle at var(--x,80%) var(--y,65%),#ff4d0038,#0000 70%);pointer-events:none}
+#gate:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(320px circle at var(--x,80%) var(--y,65%),#1747ff38,#0000 70%);pointer-events:none}
 #gate:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,#0000 1px),linear-gradient(90deg,#fff 1px,#0000 1px);background-size:56px 56px;-webkit-mask:radial-gradient(circle at 80% 65%,#000,#0000 70%);mask:radial-gradient(circle at 80% 65%,#000,#0000 70%);pointer-events:none}
 .gdisc{translate:var(--tx,0) var(--ty,0);transition:translate .4s ease-out,scale .7s cubic-bezier(.7,0,.2,1)}
-.gband{position:relative}.gband:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2b39f5,#0000 18%,#0000 82%,#2b39f5)}
+.gband{position:relative}.gband:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1747ff,#0000 18%,#0000 82%,#1747ff)}
 #gate.enter .gdisc{position:relative;z-index:5;scale:9}
 #gate.enter #gateForm,#gate.enter .gband{opacity:0;transition:opacity .25s}
 #gateForm.bad{animation:shake .4s}@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
@@ -124,6 +124,40 @@ h2{border-top:1px solid #8886;padding-top:20px}
 #intro.out{translate:0 -100%}
 #dot{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:98;translate:-99px -99px;transition:scale .2s}#dot.big{scale:2.4}
 @media(hover:none){#dot{display:none}}
+#toast{position:fixed;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top,0px));max-width:420px;margin:auto;z-index:100;padding:14px 18px;border-radius:12px;background:#146c43;color:#fff;font-weight:600;opacity:0;pointer-events:none;translate:0 -20px;transition:.3s}#toast.on{opacity:1;translate:0}#toast.bad{background:#b3261e}
+
+/* blue and white */
+:root,:root.mem,:root[data-theme],:root.mem[data-theme],:root:not([data-theme=light]),:root.mem:not([data-theme=light]){--bg:#fff!important;--fg:#0a1f66!important;--card:#f1f5ff!important;--hot:#1747ff!important;color-scheme:light}
+.go,.mem .go,:root.th .go{background:var(--hot)!important;color:#fff!important}
+.plate,:root.th .plate{color:#fff!important}.plate:before{box-shadow:0 0 0 18px #0a1f66!important}
+.tape,:root.th .tape{background:var(--hot)!important;color:#fff!important}
+.hero h3{color:var(--hot)}
+#intro{background:#1747ff;color:#fff}
+#gate:not([hidden]){background:#1747ff!important;color:#fff}
+#gate:before{background:radial-gradient(320px circle at var(--x,80%) var(--y,65%),#ffffff33,#0000 70%)!important}
+#gate .go{background:#fff!important;color:#1747ff!important}
+#gate input{color:#fff;border-bottom-color:#fff8!important;background-image:linear-gradient(#fff,#fff)!important}
+#gateMsg:not(:empty){color:#fff!important;font-weight:700}
+.gdisc{filter:drop-shadow(0 0 2px #fff)}.gdisc:after{color:#fff}
+
+/* polish */
+body{-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+header{border-bottom:1px solid #1747ff22!important}
+#title{color:var(--hot)}
+nav{scrollbar-width:none;background:var(--card);padding:5px;border-radius:99px}nav::-webkit-scrollbar{display:none}
+nav button,.mem nav button{border-color:transparent!important;flex:none}
+nav button[aria-current=true],.mem nav button[aria-current=true]{background:var(--hot)!important;color:#fff!important}
+.hero h3 .ln{display:block;overflow:hidden}.hero h3 .ln i{display:block;font-style:normal;animation:up 1s cubic-bezier(.16,1,.3,1) both}.hero h3 .ln+.ln i{animation-delay:.12s;color:var(--fg)}
+@keyframes up{from{transform:translateY(105%)}}
+h2{border-top:0;letter-spacing:-.01em;color:var(--hot)}
+.c,.mem .c{border-radius:20px;border:0;padding:20px}
+.plans{counter-reset:none}.plans .c{border-radius:28px;background:var(--card);margin-bottom:12px;border:0;padding:28px 24px}
+.plans .c:hover{background:var(--hot);color:#fff}.plans .c:hover .n{color:#fff}.plans .c:hover .go{background:#fff!important;color:#1747ff!important}
+input,select,textarea{border:1.5px solid #1747ff33;border-radius:14px}input:focus,textarea:focus,select:focus{border-color:var(--hot);outline:3px solid #1747ff2e}
+#gate input{border-width:0 0 2px;border-radius:0;outline:0}
+#view>.c:has(.n),.g>.c:has(.n){background:var(--hot);color:#fff}#view .c:has(.n) .n{color:inherit}.plans .c:has(.n){background:var(--card);color:var(--fg)}.plans .c:has(.n):hover{background:var(--hot);color:#fff}.plans .c .n{color:var(--hot)}.plans .c:hover .n{color:#fff!important}
+#bar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--hot);transform-origin:left;transform:scaleX(0);z-index:30}
+.sign{margin:72px -5vw -60px;padding:56px 5vw 110px;background:var(--hot);color:#fff;font:900 clamp(4rem,19vw,14rem)/.85 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 </style></head><body>
 <section id="gate" hidden><div class="gdisc" id="gdisc" aria-hidden="true"></div><div class="gband" aria-hidden="true"><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div></div>
 <form id="gateForm"><h2 id="gateTitle">Log in</h2><label id="nameRow" hidden>Gym name<input name="gym" autocomplete="organization" maxlength="60"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label><button class="go" id="gateGo">Log in</button><p id="gateMsg" role="alert"></p><button type="button" id="forgot">Forgot password?</button><button type="button" id="swap">New here? Create account</button></form></section>
@@ -207,7 +241,7 @@ const keep=(match,items)=>{const d=read();for(const k in d)if(match(k))delete d[
 const fail=e=>say('Cloud error: '+e.code);
 const doc=p=>({id:p.split('/')[1],set:v=>F.setDoc(ref(p),v),update:v=>F.setDoc(ref(p),v,{mergeFields:Object.keys(v)}),delete:()=>F.deleteDoc(ref(p)),
 onSnapshot:cb=>F.onSnapshot(ref(p),s=>{keep(k=>k==p,s.exists()?{[p]:s.data()}:{});cb(s)},fail)});
-const publish=d=>{if(d)F.setDoc(ref('public/gym'),Object.fromEntries(Object.entries({name:GYM.name,...d}).filter(([k])=>/^(name|plans|upi|offer|ends|notice|classes|facilities|c1|c2|[lipo]\d+)$/.test(k)))).catch(fail)};
+const publish=d=>{if(d)F.setDoc(ref('public/gym'),Object.fromEntries(Object.entries({name:GYM.name,...d}).filter(([k])=>/^(name|plans|upi|acname|bank|acno|ifsc|offer|ends|notice|classes|facilities|c1|c2|[lipo]\d+)$/.test(k)))).catch(fail)};
 publish((await F.getDoc(ref('settings/gym'))).data()||{});
 return{link:location.origin+location.pathname+'?gym='+encodeURIComponent(gymId)+'&o='+me,doc,collection:c=>({doc:()=>doc(c+'/'+crypto.randomUUID()),onSnapshot:cb=>F.onSnapshot(F.collection(fs,root+c),s=>{if(c=='settings')publish(s.docs.find(d=>d.id=='gym')?.data());keep(k=>k.startsWith(c+'/'),Object.fromEntries(s.docs.map(d=>[c+'/'+d.id,d.data()])));cb(s)},fail)})}}
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -222,14 +256,15 @@ const live=()=>cfg().ends>=day(),base=n=>+(cfg()['p'+n]||DEF[n]||0),price=n=>Mat
 
 const next=m=>m?.till>=day()?shift(m.till,1):day();
 async function confirmPay(id){const p=D.people.find(x=>x.id==id),q=p?.claim;if(!q?.n)return;const m=D.members.find(x=>x.uid==id),{id:mid,...o}=m||{visits:[],joined:day(),uid:id,name:p.name,phone:p.phone,goal:p.goal||''},from=next(m),r=ref('members',mid);
-await save(ref('payments').set({member:r.id,name:o.name,amt:q.a,date:day(),mode:'UPI',for:q.n+' month plan'}));
+await save(ref('payments').set({member:r.id,name:o.name,amt:q.a,date:day(),mode:q.method||'UPI',for:q.n+' month plan',ref:q.ref||'',from:q.from||'',phone:p.phone||'',source:'Paid by member in the app',at:Date.now()}));
 await save(r.set({...o,fee:base(q.n),months:q.n,from,till:addM(from,q.n),paid:[...(o.paid||[]),{d:day(),a:q.a,n:q.n}].slice(-30)}));
 await save(ref('people',id).update({claim:null}),'Payment confirmed. Plan is active.')}
 function sync(){for(const m of D.members){if(!m.uid)continue;const v={name:m.name,fee:+m.fee||0,till:m.till||'',from:m.from||'',paid:m.paid||[],bal:+m.bal||0};const key=m.uid+JSON.stringify(v);if(key!=m.sent){m.sent=key;save(ref('cards',m.uid).set(v),'')}}}
 const cfg=()=>D.settings.find(s=>s.id=='gym')||{};
 const owes=m=>m.fee>0&&(!m.till||m.till<day());
 const away=m=>{const v=(m.visits||[]).at(-1);return v?Math.floor((new Date(day())-new Date(v))/864e5):null};
-const say=t=>$('status').textContent=t;
+const toast=(t,bad)=>{let b=document.getElementById('toast');if(!b){b=document.createElement('div');b.id='toast';b.setAttribute('role','status');document.body.append(b)}b.textContent=t;b.className=bad?'bad on':'on';clearTimeout(b.t);b.t=setTimeout(()=>b.className='',bad?7000:3500)};
+const say=t=>{$('status').textContent=t;if(t&&t.trim())toast(t,/not |wrong|error|enter|choose|could|blocked|ended|does not|use at|is more/i.test(t))};
 async function save(p,ok){try{await p;say(ok||'Saved.')}catch(e){say('Not saved: '+(e.message||e.code))}}
 const ref=(c,id)=>id?db.doc(c+'/'+id):db.collection(c).doc();
 const wa=(p,t)=>{let n=String(p||'').replace(/\D/g,'');if(n.length==10)n='91'+n;return n?`<a href="https://wa.me/${n}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a>`:''};
@@ -242,19 +277,23 @@ const del=(c,id)=>`<button data-a="x" data-c="${c}" data-g="${esc(id)}">${sure==
 const payLink=(vpa,a)=>{const h=String(vpa||'').split('@')[1]||'',base=/^ok/i.test(h)?'tez://upi/pay':/^(ybl|ibl|axl)$/i.test(h)?'phonepe://pay':/^(paytm|pt)/i.test(h)?'paytmmp://pay':'upi://pay';return base+'?pa='+encodeURIComponent(cfg().upi)+'&pn='+encodeURIComponent(cfg().name||'Gym')+'&am='+a+'&cu=INR'};
 let showQR=false;
 const qrPoster=()=>{const q=qrcode(0,'M');q.addData(db?.link||location.origin+location.pathname+'?g='+encodeURIComponent(GYM.id)+'&n='+encodeURIComponent(cfg().name||GYM.name));q.make();const c=document.createElement('canvas');c.width=640;c.height=800;const g=c.getContext('2d'),n=q.getModuleCount(),b=Math.floor(560/n),o=(640-n*b)/2;g.fillStyle='#fff';g.fillRect(0,0,640,800);g.fillStyle='#000';g.textAlign='center';g.font='900 60px "Big Shoulders Display",Impact,sans-serif';g.fillText(cfg().name||GYM?.name||'IronDeck',320,90,580);for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))g.fillRect(o+x*b,130+y*b,b,b);g.font='32px sans-serif';g.fillText('Scan to open our gym',320,760);return c};
+const payWays=(s,a)=>{let h='';if(s.upi){h+=`<h3>UPI</h3><p>Pay to <b>${esc(s.upi)}</b>. <a href="${esc(payLink(mine?.vpa,a))}" target="_blank">Open UPI app</a></p>`;if(window.qrcode){const q=qrcode(0,'M');q.addData('upi://pay?pa='+encodeURIComponent(s.upi)+'&pn='+encodeURIComponent(s.name||GYM.name)+'&am='+a+'&cu=INR');q.make();h+=`<h3>Scan to pay</h3><img alt="UPI payment QR code" style="width:220px;background:#fff;padding:8px" src="${q.createDataURL(6,8)}">`}}
+if(s.acno&&s.ifsc)h+=`<h3>Bank transfer</h3><p>Name: <b>${esc(s.acname)}</b><br>Bank: <b>${esc(s.bank)}</b><br>Account: <b>${esc(s.acno)}</b><br>IFSC: <b>${esc(s.ifsc)}</b></p>`;return h||'<p>The gym has not added payment details yet.</p>'};
+const when=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+const details=(p,m)=>[['Phone',p.phone||m?.phone],['For',p.for],['Method',p.mode],['Source',p.source||'Recorded at the gym'],['Paid from UPI',p.from],['Reference',p.ref],['Recorded',when(p.at)]].filter(x=>x[1]).map(x=>x[0]+': <b>'+esc(x[1])+'</b>').join('<br>');
 const need='<p>Register on the Register and pay tab first.</p>';
 const U={
 'Admin'(){return login('lg','Admin','Log in')},
-'Gym plans'(){const tape='Strength / Conditioning / Consistency / '.repeat(3);return `<section class="hero"><div class="plate" aria-hidden="true"><span>20 KG</span></div><h3>Lift<br>heavier</h3><p>Pick a plan, check in daily and keep your progress moving at ${esc(cfg().name||GYM?.name||'IronDeck')}.</p><button class="go" data-a="see">See the plans</button></section><div class="tape" aria-hidden="true"><div>${tape}</div><div>${tape}</div></div><h2 id="plans">Gym plans</h2>${cfg().notice?`<div class="c due">${esc(cfg().notice)}</div>`:''}${live()&&cfg().offer?`<div class="c due"><b>${esc(cfg().offer)}</b>, ends ${esc(cfg().ends)}</div>`:''}<div class="plans">${P.map(n=>`<div class="c">${cfg()['l'+n]?`<b>${esc(cfg()['l'+n])}</b><br>`:''}${n} month${n>1?'s':''}<p>${esc(cfg()['i'+n])}</p><span class="n">${R(price(n))}</span>${price(n)<base(n)?`<s>${R(base(n))}</s><br>`:''}${R(Math.round(price(n)/n))} a month<div class="a"><button class="go" data-a="pick" data-n="${n}">Choose</button></div></div>`).join('')}</div>${['hours','closing','address','contact'].some(k=>cfg()[k])?`<h2>About the gym</h2><div class="c"><pre>${[['Opening hours','hours'],['Closing hours','closing'],['Address','address'],['Phone','contact']].filter(x=>cfg()[x[1]]).map(x=>x[0]+': '+esc(cfg()[x[1]])).join('\n')}</pre></div>`:''}`},
-'Register and pay'(){const s=cfg(),n=pick,q=mine?.claim,a=price(n);return `<h2>Register</h2><form class="c g" id="jf">${field('name','Name',mine?.name)}${field('phone','Phone',mine?.phone,'tel')}${field('goal','Goal',mine?.goal)}<label>Plan<br><select name="plan" style="width:100%">${P.map(v=>`<option value="${v}" ${v==n?'selected':''}>${v} month${v>1?'s':''}, ${R(price(v))}</option>`).join('')}</select></label>${field('vpa','Your UPI ID (like name@okaxis)',mine?.vpa)}<button class="go" style="justify-self:start;align-self:end">${q?.n?'Save details':'Pay now'}</button></form><h2>Payment</h2>${!mine?.name?'<p>Register above, then pay.</p>':q?.n?`<div class="c">Waiting for the gym to confirm ${R(q.a)} for ${+q.n} month(s).</div>`:`<form class="c" id="pf"><div class="a">${P.map(x=>`<button type="button" data-a="pick" data-n="${x}" class="${x==n?'go':''}">${x} mo</button>`).join('')}</div><p class="n">${R(a)}</p>${s.upi?`<p>Pay to UPI ID <b>${esc(s.upi)}</b>. <a href="${esc(payLink(mine.vpa,a))}" target="_blank">Open UPI app</a>. After paying, enter the reference number below.</p>`:'<p>The gym has not added its UPI ID yet.</p>'}${field('ref','UPI reference number')}<button class="go">I have paid</button></form>`}${(pass?.paid||[]).map(p=>`<div class="c">${esc(p.d)}: paid ${R(p.a)} ${+p.n?'for '+ +p.n+' month(s)':'(balance)'}</div>`).join('')}`},
+'Gym plans'(){const tape='Strength / Conditioning / Consistency / '.repeat(3);return `<section class="hero"><div class="plate" aria-hidden="true"><span>20 KG</span></div><h3><span class="ln"><i>Lift</i></span><span class="ln"><i>heavier</i></span></h3><p>Pick a plan, check in daily and keep your progress moving at ${esc(cfg().name||GYM?.name||'IronDeck')}.</p><button class="go" data-a="see">See the plans</button></section><div class="tape" aria-hidden="true"><div>${tape}</div><div>${tape}</div></div><h2 id="plans">Gym plans</h2>${cfg().notice?`<div class="c due">${esc(cfg().notice)}</div>`:''}${live()&&cfg().offer?`<div class="c due"><b>${esc(cfg().offer)}</b>, ends ${esc(cfg().ends)}</div>`:''}<div class="plans">${P.map(n=>`<div class="c">${cfg()['l'+n]?`<b>${esc(cfg()['l'+n])}</b><br>`:''}${n} month${n>1?'s':''}<p>${esc(cfg()['i'+n])}</p><span class="n">${R(price(n))}</span>${price(n)<base(n)?`<s>${R(base(n))}</s><br>`:''}${R(Math.round(price(n)/n))} a month<div class="a"><button class="go" data-a="pick" data-n="${n}">Choose</button></div></div>`).join('')}</div>${['hours','closing','address','contact'].some(k=>cfg()[k])?`<h2>About the gym</h2><div class="c"><pre>${[['Opening hours','hours'],['Closing hours','closing'],['Address','address'],['Phone','contact']].filter(x=>cfg()[x[1]]).map(x=>x[0]+': '+esc(cfg()[x[1]])).join('\n')}</pre></div>`:''}`},
+'Register and pay'(){const s=cfg(),n=pick,q=mine?.claim,a=price(n);return `<h2>Register</h2><form class="c g" id="jf">${field('name','Name',mine?.name)}${field('phone','Phone',mine?.phone,'tel')}${field('goal','Goal',mine?.goal)}<label>Plan<br><select name="plan" style="width:100%">${P.map(v=>`<option value="${v}" ${v==n?'selected':''}>${v} month${v>1?'s':''}, ${R(price(v))}</option>`).join('')}</select></label>${field('vpa','Your UPI ID (optional)',mine?.vpa)}<button class="go" style="justify-self:start;align-self:end">${q?.n?'Save details':'Continue to payment'}</button></form><h2>Payment</h2>${!mine?.name?'<p>Register above, then pay.</p>':q?.n?`<div class="c">Waiting for the gym to confirm ${R(q.a)} for ${+q.n} month(s).</div>`:`<form class="c" id="pf"><div class="a">${P.map(x=>`<button type="button" data-a="pick" data-n="${x}" class="${x==n?'go':''}">${x} mo</button>`).join('')}</div><p class="n">${R(a)}</p>${payWays(s,a)}<label>How did you pay?<br><select name="method"><option>UPI ID</option><option>QR scan</option><option>Bank transfer</option></select></label>${field('ref','Transaction / UTR reference number')}<button class="go">I have paid</button></form>`}${(pass?.paid||[]).map(p=>`<div class="c">${esc(p.d)}: paid ${R(p.a)} ${+p.n?'for '+ +p.n+' month(s)':'(balance)'}</div>`).join('')}`},
 'Notifications'(){if(!mine?.name)return need;const left=pass?.till?gap(pass.till,day()):null;return `<h2>Notifications</h2><div class="c ${left!==null&&left<=7?'due':''}"><b>${left===null?'No active plan yet.':left<0?'Your gym fee is overdue.':left==0?'Your gym fee is due today.':left==1?'Tomorrow you have to pay your gym fees.':left<=7?'Your fee is due in '+left+' days.':'Paid till '+esc(pass.till)+'. '+left+' days left.'}</b></div>`}};
 const V={
 Today(){const M=D.members,month=day().slice(0,7);return `<h2>Today</h2><div class="g">${[['Members',M.length],['Checked in',M.filter(m=>(m.visits||[]).includes(day())).length],['Fees due',R(M.reduce((s,m)=>s+(owes(m)?+m.fee:0)+(+m.bal||0),0))],['Collected this month',R(D.payments.filter(p=>p.date.startsWith(month)).reduce((s,p)=>s+ +p.amt,0))],['New enquiries',D.leads.filter(l=>!l.done).length]].map(x=>`<div class="c">${x[0]}<span class="n">${x[1]}</span></div>`).join('')}</div><h2>Needs a call</h2>${M.filter(m=>owes(m)||away(m)>7).map(card).join('')||'<p>No one is overdue or missing for over a week.</p>'}`},
 'Plans and fees'(){const c=cfg();return `<h2>Plans, fees and offers</h2><form class="c g" id="ff">${P.map(n=>field('l'+n,n+' month plan name',c['l'+n])+field('i'+n,n+' month plan includes',c['i'+n])+field('p'+n,n+' month fee (₹)',base(n),'number')+field('o'+n,n+' month offer (% off)',c['o'+n]||0,'number')).join('')}${field('offer','Offer name',c.offer)}${field('ends','Offer ends',c.ends,'date')}<button class="go">Save fees</button></form><h2>Add or remove plans</h2><form class="c g" id="np">${field('m','Months','','number')}${field('fee','Fee (₹)','','number')}<button class="go">Add plan</button></form><div class="a">${P.map(n=>`<button data-a="rp" data-n="${n}">${sure=='p'+n?'Tap again to remove':'Remove '+n+' month'}</button>`).join('')}</div><p>Starting fees are a mid-range estimate. Set your own. GST on gym services is 5%, so decide if your fees include it.</p>`},
-Payments(){return `<h2>Payment history</h2><p>Deleting a record does not change the member’s paid-till date. Edit the member to change that.</p>${[...D.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="c"><b>${esc(p.name)}</b> ${R(p.amt)} on ${esc(p.date)}<div class="a">${del('payments',p.id)}</div></div>`).join('')||'<p>No payments recorded yet.</p>'}`},
-Members(){return `<h2>App sign-ups</h2>${D.people.map(p=>`<div class="c"><b>${esc(p.name)}</b> ${esc(p.phone)} ${p.claim?.n?`<br>Says they paid ${R(p.claim.a)} for ${+p.claim.n} month(s), UPI ref ${esc(p.claim.ref)}. Check your UPI app first.<br><button class="go" data-a="ok" data-p="${esc(p.id)}">Confirm payment</button> <button data-a="no" data-p="${esc(p.id)}">Reject claim</button>`:''} <button data-a="rs" data-p="${esc(p.id)}">${sure==p.id?'Tap again to remove':'Remove sign-up'}</button><br><select data-link="${esc(p.id)}"><option value="">Link to a member…</option>${D.members.map(m=>`<option value="${esc(m.id)}" ${m.uid==p.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`).join('')||'<p>No one has signed up from their phone yet.</p>'}<h2>Add a member</h2>${memberForm()}<h2>Members</h2><button data-a="csv">Download list</button><div style="margin-top:8px">${D.members.map(card).join('')||'<p>Add your first member above.</p>'}</div>`},
+Payments(){return `<h2>Payment history</h2><p>Deleting a record does not change the member’s paid-till date. Edit the member to change that.</p>${[...D.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="c"><b>${esc(p.name)}</b> ${R(p.amt)} on ${esc(p.date)}<p>${details(p)}</p><div class="a">${del('payments',p.id)}</div></div>`).join('')||'<p>No payments recorded yet.</p>'}`},
+Members(){return `<h2>App sign-ups</h2>${D.people.map(p=>`<div class="c"><b>${esc(p.name)}</b> ${esc(p.phone)} ${p.claim?.n?`<br>Says they paid ${R(p.claim.a)} for ${+p.claim.n} month(s), by ${esc(p.claim.method||"UPI")}, ref ${esc(p.claim.ref)}${p.claim.from?", from "+esc(p.claim.from):""}${p.claim.at?", sent "+when(p.claim.at):""}. Check that the money reached your account before confirming.<br><button class="go" data-a="ok" data-p="${esc(p.id)}">Confirm payment</button> <button data-a="no" data-p="${esc(p.id)}">Reject claim</button>`:''} <button data-a="rs" data-p="${esc(p.id)}">${sure==p.id?'Tap again to remove':'Remove sign-up'}</button><br><select data-link="${esc(p.id)}"><option value="">Link to a member…</option>${D.members.map(m=>`<option value="${esc(m.id)}" ${m.uid==p.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`).join('')||'<p>No one has signed up from their phone yet.</p>'}<h2>Add a member</h2>${memberForm()}<h2>Members</h2><button data-a="csv">Download list</button><div style="margin-top:8px">${D.members.map(card).join('')||'<p>Add your first member above.</p>'}</div>`},
 Enquiries(){return `<h2>Trial enquiries</h2><form class="c g" id="lf">${field('name','Name')}${field('phone','Phone','','tel')}<button class="go">Add enquiry</button></form>${D.leads.map(l=>`<div class="c" data-id="${esc(l.id)}"><b>${esc(l.name)}</b> ${esc(l.phone)} ${l.done?'(joined)':''}<div class="a">${l.done?'':'<button data-a="join">Make member</button>'}${del('leads',l.id)}${wa(l.phone,`Hi ${l.name}, would you like to book a free trial session?`)}</div></div>`).join('')}`},
-Setup(){const s=cfg();return `<h2>Code</h2><form class="c g" id="gc">${field('code','New code (at least 6 characters)')}<button class="go">Change code</button></form><h2>Theme</h2><form class="c" id="tf"><div class="g"><label>First color (background)<input type="color" name="c1" value="${hex(s.c1)?s.c1:'#000000'}"></label><label>Second color (highlights)<input type="color" name="c2" value="${hex(s.c2)?s.c2:'#22c55e'}"></label></div><div class="a"><button class="go">Apply theme</button><button type="button" data-a="rt">Use original colors</button></div></form><h2>Your gym</h2><form class="c" id="sf">${field('name','Gym name',s.name)}${field('upi','UPI ID for fee messages',s.upi)}${field('hours','Opening hours',s.hours)}${field('closing','Closing hours',s.closing)}${field('address','Address',s.address)}${field('contact','Gym phone',s.contact,'tel')}<label>Notice to members<textarea name="notice">${esc(s.notice)}</textarea></label><button class="go">Save setup</button></form><h2>Gym QR code</h2><div class="c">${showQR&&window.qrcode?`<img src="${qrPoster().toDataURL()}" alt="QR code for your gym" style="display:block;width:100%;max-width:320px"><div class="a"><button data-a="qrdl">Download QR</button></div>`:'<button class="go" data-a="qr">Generate QR</button>'}</div><div class="a"><button data-a="out">Log out</button></div><h2>Grow the gym</h2><div class="c">Offer a free first week to friends of members. Run a monthly challenge. Sell 3 and 12 month plans at a discount. Add a beginners’ batch at a quiet hour. Call anyone missing for a week.</div>`}};
+Setup(){const s=cfg();return `<h2>Code</h2><form class="c g" id="gc">${field('code','New code (at least 6 characters)')}<button class="go">Change code</button></form><h2>Theme</h2><form class="c" id="tf"><div class="g"><label>First color (background)<input type="color" name="c1" value="${hex(s.c1)?s.c1:'#000000'}"></label><label>Second color (highlights)<input type="color" name="c2" value="${hex(s.c2)?s.c2:'#22c55e'}"></label></div><div class="a"><button class="go">Apply theme</button><button type="button" data-a="rt">Use original colors</button></div></form><h2>Your gym</h2><form class="c" id="sf">${field('name','Gym name',s.name)}${field('upi','UPI ID (also makes your payment QR)',s.upi)}${field('acname','Bank account holder name',s.acname)}${field('bank','Bank name',s.bank)}${field('acno','Bank account number',s.acno)}${field('ifsc','IFSC code',s.ifsc)}${field('hours','Opening hours',s.hours)}${field('closing','Closing hours',s.closing)}${field('address','Address',s.address)}${field('contact','Gym phone',s.contact,'tel')}<label>Notice to members<textarea name="notice">${esc(s.notice)}</textarea></label><button class="go">Save setup</button></form><h2>Gym QR code</h2><div class="c">${showQR&&window.qrcode?`<img src="${qrPoster().toDataURL()}" alt="QR code for your gym" style="display:block;width:100%;max-width:320px"><div class="a"><button data-a="qrdl">Download QR</button></div>`:'<button class="go" data-a="qr">Generate QR</button>'}</div><div class="a"><button data-a="out">Log out</button></div><h2>Grow the gym</h2><div class="c">Offer a free first week to friends of members. Run a monthly challenge. Sell 3 and 12 month plans at a discount. Add a beginners’ batch at a quiet hour. Call anyone missing for a week.</div>`}};
 const hex=c=>/^#[0-9a-f]{6}$/i.test(c||'');
 const lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
 const ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return(x+.05)/(y+.05)};
@@ -270,9 +309,9 @@ $('view').onsubmit=async e=>{e.preventDefault();const f=e.target,x=Object.fromEn
 if(f.id=='lg'||f.id=='cl'){const u=x.user.trim();if(!boss)return say('This account does not have manager access.');if(!u||x.pw.length<6)return say('Enter a username and a password of at least 6 characters.');const h=await hash(u,x.pw);if(f.id=='lg'&&h!=(cfg().adm||''))return say('Wrong username or password.');document.activeElement.blur();if(f.id=='cl')await save(ref('settings','gym').set({...cfg(),adm:h}),'Admin login saved.');else say('');f.reset();gym=false;tab='Today';return draw(true)}
 if(f.id=='gc'){const c=x.code.trim();if(c.length<6)return say('Use at least 6 characters.');if(GYMS.some(g=>g.id!=GYM.id&&codeOf(g)==c))return say('Choose a different code.');document.activeElement.blur();try{await ref('settings','gym').set({...cfg(),code:c});localStorage.setItem('irondeck-gym',JSON.stringify({code:c}));say('Your code is now '+c)}catch{say('Not saved. Try again.')}return draw(true)}
 if(f.id=='np'){const n=Math.round(+x.m),fee=+x.fee;if(!(n>=1&&n<=36&&fee>0))return say('Enter 1 to 36 months and a fee.');document.activeElement.blur();await save(ref('settings','gym').set({...cfg(),plans:[...new Set([...P,n])].sort((a,b)=>a-b),['p'+n]:fee,['o'+n]:0}),'Plan added.');return draw(true)}
-if(f.id=='pf'){const v=x.ref.trim();if(!v)return say('Enter the UPI reference number.');document.activeElement.blur();await save(ref('people',uid).update({claim:{n:pick,a:price(pick),ref:v}}),'Sent. The gym will confirm it.');return draw(true)}
+if(f.id=='pf'){const v=x.ref.trim();if(!v)return say('Enter the UPI reference number.');document.activeElement.blur();await save(ref('people',uid).update({claim:{n:pick,a:price(pick),ref:v,method:x.method,from:mine?.vpa||'',at:Date.now()}}),'Sent. The gym will confirm it.');return draw(true)}
 if(f.id=='ff'){document.activeElement.blur();for(const k in x)if(/^(p|o)\d/.test(k))x[k]=Math.max(0,+x[k]||0);await save(ref('settings','gym').set({...cfg(),...x}),'Fees saved.');return draw(true)}
-if(f.id=='jf'){if(!x.name.trim())return say('Enter your name first.');const{plan,...me}=x;me.vpa=me.vpa.trim();const paying=!mine?.claim?.n;if(paying&&!/^[\w.-]+@[a-z0-9]+$/i.test(me.vpa))return say('Enter your UPI ID, like name@okaxis.');pick=+plan;if(paying&&cfg().upi){const l=document.createElement('a');l.href=payLink(me.vpa,price(pick));l.target='_blank';document.body.append(l);l.click();l.remove()}document.activeElement.blur();await save(ref('people',uid).set({...mine,...me}),paying&&!cfg().upi?'Saved. The gym has not added its UPI ID yet.':'Saved.');return draw(true)}
+if(f.id=='jf'){if(!x.name.trim())return say('Enter your name first.');const{plan,...me}=x;me.vpa=me.vpa.trim();const paying=!mine?.claim?.n;if(me.vpa&&!/^[\w.-]+@[a-z0-9]+$/i.test(me.vpa))return say('Enter your UPI ID, like name@okaxis.');pick=+plan;document.activeElement.blur();await save(ref('people',uid).set({...mine,...me}),'Saved. Choose how to pay below.');return draw(true)}
 if(f.id!='sf'&&f.id!='tf'&&!x.name.trim())return say('Enter a name first.');
 document.activeElement.blur();
 if(f.id=='mf'){const old=D.members.find(m=>m.id==f.dataset.id),{id,...o}=old||{};await save(ref('members',id).set({visits:[],...o,...x,fee:+x.fee||0,months:+x.months}))}
@@ -316,6 +355,7 @@ if(signup)await U.updateProfile(user,{displayName:name});
 let id=user.uid;try{const l=(await F.getDoc(F.doc(F.getFirestore(app),'licenses/'+user.uid))).data();if(l?.gym)id=l.gym}catch{}
 localStorage.removeItem('irondeck-member');localStorage.removeItem('irondeck-qr');
 localStorage.setItem('irondeck-owner',JSON.stringify({g:id,n:user.displayName||name||'My gym'}));
+sessionStorage.setItem('irondeck-hello',signup?'Your account is created. Welcome!':'You are logged in.');
 $('gate').classList.add('enter');setTimeout(()=>location.reload(),750)}
 catch(x){gmsg(why[x.code]||'Could not continue: '+(x.code||x.message));$('gateGo').disabled=false}};
 /* wheel speeds up while typing */
@@ -347,7 +387,7 @@ $('view').addEventListener('click',async e=>{if(e.target.dataset.a!='acsv')retur
 async function takeFee(id,m,got,mode,adm,start){const r=ref('members',id),mid=r.id,n=+m.months||1,out={...m};
 if(start){const from=next(m);out.from=from;out.till=m.typed||addM(from,n)}
 delete out.typed;delete out.id;
-if(got>0){const a=Math.min(got,adm),add=(amt,head)=>save(ref('payments').set({member:mid,name:m.name,amt,date:day(),mode,for:head}),'');
+if(got>0){const a=Math.min(got,adm),add=(amt,head)=>save(ref('payments').set({member:mid,name:m.name,amt,date:day(),mode,for:head,at:Date.now()}),'');
 if(a)await add(a,'Admission fee');if(got>a)await add(got-a,start?n+' month plan':'Balance payment');
 out.paid=[...(m.paid||[]),{d:day(),a:got,n:start?n:0}].slice(-30)}
 await save(r.set(out))}
@@ -438,11 +478,11 @@ dl.save({filename:'IronDeck_'+g.name.replace(/\W+/g,'_')+'.html',data:out})});
 (async()=>{try{db=M||localStorage.getItem('irondeck-owner')?await cloudDB(GYM.id):localDB('irondeck-data-'+GYM.id);boss=true;
 const idKey='irondeck-user-'+GYM.id;uid=db.uid||localStorage.getItem(idKey);if(!uid){uid=crypto.randomUUID();localStorage.setItem(idKey,uid)}
 if(db.link){const t=V.Today,link=db.link;V.Today=()=>`<div class="c"><p><b>Member link</b> (share with your members)</p><p style="word-break:break-all">${esc(link)}</p></div>`+t()}
-dl={save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data]));l.download=filename;l.click()}};
+dl={save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data]));l.download=filename;l.click();say('Downloaded '+filename)}};
 say('');for(const k in D)db.collection(k).onSnapshot(s=>{D[k]=s.docs.map(d=>({...d.data(),id:d.id}));if(k=='members')sync();draw()});
 db.doc('people/'+uid).onSnapshot(s=>{mine=s.data();draw()});db.doc('cards/'+uid).onSnapshot(s=>{pass=s.data();draw()});
 if(!M&&localStorage.getItem('irondeck-owner')){gym=false;tab='Today'}
-draw(true);}catch(e){say('Cloud not connected: '+(e.code||e.message))}})();
+draw(true);const hi=sessionStorage.getItem('irondeck-hello');if(hi){sessionStorage.removeItem('irondeck-hello');setTimeout(()=>say(hi),1600)}}catch(e){say(e.code=='permission-denied'?'Your account is created, but the database is blocking it. Publish the new Firestore rules.':'Could not connect: '+(e.code||e.message))}})();
 /* Retention radar, enquiry follow-up, workout planner */
 function risk(m){const v=m.visits||[],a=away(m),ago=d=>gap(day(),d),why=[];let n=0;const add=(p,t)=>{n+=p;why.push(t)};
 if(a===null){if(m.joined&&ago(m.joined)>7)add(40,'joined over a week ago, never checked in')}else if(a>14)add(60,'away '+a+' days');else if(a>7)add(40,'away '+a+' days');
@@ -463,7 +503,7 @@ const adminView=U.Admin;U.Admin=()=>adminView()+(true?'':`<p><button type="butto
 const setupBase=V.Setup;V.Setup=()=>setupBase()+`<h2>Admin login</h2><p>Set your own admin username and password.</p>${login('cl','','Save admin login').replace('<h2></h2>','')}<h2>Class timetable</h2><form class="c" id="tt"><label>Classes and timings<textarea name="classes">${esc(cfg().classes)}</textarea></label><button class="go">Save timetable</button></form>`+(OWNER?`<details style="margin-top:48px;font-size:11px" ${owner?'open':''}><summary style="cursor:pointer;opacity:.6">Owner</summary>${!owner?`<form id="ol" class="g" style="max-width:420px;margin-top:8px"><input name="user" placeholder="ID" aria-label="Owner ID" required><input name="pw" type="password" placeholder="Password" aria-label="Owner password" required><button>Log in</button></form>`:`<form class="c g" id="ng" style="margin-top:8px">${field('gn','New gym name')}${field('gc','Code (at least 6 characters)')}<button class="go">Create gym</button></form>${made().map(g=>`<div class="c"><p>${esc(g.name)}, code <b>${esc(codeOf(g))}</b></p><button data-dlg="${esc(g.id)}">Download gym file</button></div>`).join('')}`}</details>`:'');
 const findBox='<input id="find" type="search" placeholder="Search by name or phone" aria-label="Search" style="width:100%;margin-bottom:8px">';
 const membersBase=V.Members;V.Members=()=>membersBase().replace('<h2>Members</h2>','<h2>Members</h2>'+findBox);
-V.Payments=()=>`<h2>Payment history</h2><p>Deleting a record does not change the member’s paid-till date.</p>${findBox}${[...D.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const m=D.members.find(x=>x.id==p.member);return `<div class="c" data-id="${esc(p.id)}"><b>${esc(p.name)}</b> ${R(p.amt)} on ${esc(p.date)}<div class="a">${m?wa(m.phone,`Receipt from ${cfg().name||GYM.name}: received ${R(p.amt)} from ${p.name} on ${p.date} (${p.for||'fee'}). Thank you!`).replace('>WhatsApp<','>Send receipt<'):''}${del('payments',p.id)}</div></div>`}).join('')||'<p>No payments recorded yet.</p>'}`;
+V.Payments=()=>`<h2>Payment history</h2><p>Deleting a record does not change the member’s paid-till date.</p>${findBox}${[...D.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const m=D.members.find(x=>x.id==p.member);return `<div class="c" data-id="${esc(p.id)}"><b>${esc(p.name)}</b> ${R(p.amt)} on ${esc(p.date)}<p>${details(p,m)}</p><div class="a">${m?wa(m.phone,`Receipt from ${cfg().name||GYM.name}: received ${R(p.amt)} from ${p.name} on ${p.date} (${p.for||'fee'}). Thank you!`).replace('>WhatsApp<','>Send receipt<'):''}${del('payments',p.id)}</div></div>`}).join('')||'<p>No payments recorded yet.</p>'}`;
 $('view').addEventListener('input',e=>{if(e.target.id!='find')return;const t=e.target.value.toLowerCase();$('view').querySelectorAll('div.c[data-id]').forEach(c=>{const m=D.members.find(x=>x.id==c.dataset.id);c.hidden=!(c.textContent+' '+(m?.phone||'')).toLowerCase().includes(t)})});
 const plansBase=U['Gym plans'];U['Gym plans']=()=>plansBase()+(cfg().classes?`<h2>Class timetable</h2><div class="c"><pre>${esc(cfg().classes)}</pre></div>`:'');
 const ttBase=$('view').onsubmit;$('view').onsubmit=async e=>{if(e.target.id!='tt')return ttBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(e.target));document.activeElement?.blur();await save(ref('settings','gym').set({...cfg(),...x}),'Timetable saved.');draw(true)};
@@ -515,4 +555,9 @@ addEventListener('scroll',()=>{const h=view.querySelector('.hero h3');if(h)h.sty
 if(matchMedia('(hover:hover)').matches){const d=document.createElement('div');d.id='dot';document.body.append(d);
 addEventListener('pointermove',e=>{d.style.translate=e.clientX+'px '+e.clientY+'px';d.classList.toggle('big',!!e.target.closest('button,a,summary'))})}
 })();
+</script><script>
+(()=>{const bar=document.createElement('div');bar.id='bar';bar.setAttribute('aria-hidden','true');document.body.append(bar);
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')'},{passive:true});
+const main=document.querySelector('main'),sign=document.createElement('div');sign.className='sign';sign.setAttribute('aria-hidden','true');main.append(sign);
+const set=()=>sign.textContent=document.getElementById('title').textContent;set();new MutationObserver(set).observe(document.getElementById('title'),{childList:true})})();
 </script></body></html>
