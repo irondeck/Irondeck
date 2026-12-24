@@ -746,7 +746,7 @@ const stampIn=()=>{if(!inAt())try{localStorage.setItem(IK(),Date.now())}catch{}}
 if(sessionStorage.getItem('irondeck-scan')){sessionStorage.removeItem('irondeck-scan');stampIn()}
 if(M&&sessionStorage.getItem('irondeck-door'))stampIn();
 const gp=U['Gym plans'];U['Gym plans']=()=>(inAt()?`<div class="c checked"><b>Checked in today at ${clock(inAt())} ✓</b>${M?'':'<p>Saved on this phone. Show this at the front desk.</p>'}</div>`:'')+gp();
-const FIXED='c7e1a2606d3f6129a53c8bde2702b15f59589416b6e63d0f0a0282e13d84c0e2';let unlocked=false;
+const FIXED='81a5c13d3a3d1e024bf1a131e4f27e4564e9f3ab9e00ec64572931a5dd56f3a8';let unlocked=false;
 const idForm=(id,h,l1,n1,l2,n2,btn)=>`<h2>${h}</h2><form class="c g" id="${id}">${field(n1,l1)}${field(n2,l2,'','password')}<button class="go">${btn}</button></form>`;
 const adminForm=(id,h)=>`<details class="tiny"><summary>Iron Room</summary>${idForm(id,h,'Iron Room username','user','Iron Room password','pw','Log in')}</details>`;
 U.Admin=()=>idForm('lg','Admin','Gym name','user','Code','pw','Open');
