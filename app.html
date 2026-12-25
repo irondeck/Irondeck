@@ -879,7 +879,9 @@ return main('Timings',txt([c.hours&&'Opens: '+c.hours,c.closing&&'Closes: '+c.cl
 const gpBase=U['Gym plans'];U['Gym plans']=()=>{const h=gpBase(),i=h.indexOf('<h2>About the gym</h2>');return i<0?h+visitor():h.slice(0,i)+visitor()+h.slice(i)};
 const vpBase=V.Settings;V.Settings=()=>{const c=cfg(),inp=([k,l,long])=>long?`<label>${l}<textarea name="${k}">${esc(c[k]||'')}</textarea></label>`:field(k,l,c[k]||''),
 pics=`<label>Gym photos (up to 4; new ones replace old)<input type="file" name="pics" accept="image/*" multiple></label><label><input type="checkbox" name="nopics"> Remove all photos</label>`;
-return fold(`<h2>Setup: page after plans</h2><form class="c g" id="web">${WEB.map((w,n)=>inp(w)+(n==3?pics:'')).join('')}<button class="go">Save page</button></form>`)+vpBase()};
+const web=fold(`<h2>Setup: page after plans</h2><form class="c g" id="web">${WEB.map((w,n)=>inp(w)+(n==3?pics:'')).join('')}<button class="go">Save page</button></form>`),base=vpBase(),i=base.indexOf('<h2>Your gym</h2>'),r=base.indexOf('id="rn"'),j=base.indexOf('</form>',r)+7;
+/* Your gym, Theme and name change come first, then the page after plans. */
+return i<0||r<i?web+base:base.slice(0,i)+`<details class="c" data-k="Setup Gym" ${opened.has('Setup Gym')?'open':''}><summary><b>Setup Gym</b></summary>${base.slice(i,j).replace(/<(\/?)h2>/g,'<$1h3>')}</details>`+web+base.slice(j)};
 const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,800/Math.max(b.width,b.height)),cv=document.createElement('canvas');cv.width=b.width*k;cv.height=b.height*k;cv.getContext('2d').drawImage(b,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.65)};
 const webSub=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target;if(f.id!='web')return webSub(e);e.preventDefault();const x=new FormData(f),up={};for(const[k]of WEB)up[k]=String(x.get(k)||'').trim();
 try{const files=[...f.pics.files].slice(0,4);if(x.get('nopics'))up.w_photos=[];else if(files.length)up.w_photos=await Promise.all(files.map(shrink))}catch{return say('A photo could not be read. Use JPG or PNG.')}
