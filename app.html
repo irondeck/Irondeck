@@ -124,9 +124,9 @@ summary{cursor:pointer}
 #pf{padding:28px 20px}#pf>.a{display:grid;grid-template-columns:1fr 1fr;gap:12px}#pf>.n{margin:32px 0;line-height:1.1;text-align:center}
 #pf h3{margin:40px 0 16px}#pf h3+.a{display:grid;grid-template-columns:1fr;gap:16px}#pf h3+.a a,#pf h3+.a button{width:100%}#pf h3+.a button{min-height:56px}
 #pf img{display:block;margin:0 auto}#pf details{margin-top:28px}#pf [data-paid] label{display:block;margin:16px 0}
-</style></head><body>
+#view label{min-width:0;max-width:100%}#view select{max-width:100%;width:100%}</style></head><body>
 <section id="gate" hidden><div class="gdisc" id="gdisc" aria-hidden="true"></div><div class="gband" aria-hidden="true"><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div><div>Fees · Check-ins · Accounts · Members · Fees · Check-ins · Accounts · Members · </div></div>
-<form id="gateForm"><h2 id="gateTitle">Log in</h2><label id="nameRow" hidden>Your gym name<input name="gym" value="ONE" autocomplete="organization" autocapitalize="words" maxlength="60"></label><label id="codeRow" hidden>Gym code (6 or more characters)<input name="code" value="ONE123" autocomplete="off" maxlength="40"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label><p id="agreeRow" hidden><small>By creating an account you accept our <a href="privacy.html" target="_blank">Privacy policy</a>.</small></p><button class="go" id="gateGo">Log in</button><p id="gateMsg" role="alert"></p><button type="button" id="forgot">Forgot password?</button><button type="button" id="swap">New here? Create account</button><p class="price-note">Gym owners: free for 3 months, then ₹350 a month. <a href="privacy.html">Privacy policy</a></p></form></section>
+<form id="gateForm"><h2 id="gateTitle">Log in</h2><label id="nameRow" hidden>Your gym name<input name="gym" autocomplete="organization" autocapitalize="words" maxlength="60"></label><label id="codeRow" hidden>Gym code (6 or more characters)<input name="code" value="ONE123" autocomplete="off" maxlength="40"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="pw" type="password" required minlength="6" autocomplete="current-password"></label><p id="agreeRow" hidden><small>By creating an account you accept our <a href="privacy.html" target="_blank">Privacy policy</a>.</small></p><button class="go" id="gateGo">Log in</button><p id="gateMsg" role="alert"></p><button type="button" id="forgot">Forgot password?</button><button type="button" id="swap">New here? Create account</button><p class="price-note">Gym owners: ₹350 a month. IronDeck can view your gym’s data to run and support the service. <a href="privacy.html">Privacy policy</a></p></form></section>
 <header><h1 id="title">IronDeck</h1><button type="button" id="dash" hidden>← Back to Dash</button><nav id="nav"></nav><button type="button" id="switch">Log out</button></header>
 <main><p id="status" role="status">Loading your gym…</p><div id="view"></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -148,7 +148,7 @@ if(M){GYM=GYMS.find(g=>g.id==M.g)||{id:M.g,name:'Gym',code:M.g};if(!GYMS.include
 let QR=null;try{const q=new URLSearchParams(location.search),g=q.get('g');if(g&&/^[\w-]+$/.test(g)){localStorage.removeItem('irondeck-member');M=null;sessionStorage.setItem('irondeck-scan','1');localStorage.setItem('irondeck-qr',JSON.stringify({g,n:(q.get('n')||'Gym').slice(0,60)}));history.replaceState(null,'',location.pathname)}QR=JSON.parse(localStorage.getItem('irondeck-qr'))}catch{}
 if(QR&&!M){let g=GYMS.find(x=>x.id==QR.g);if(!g){g={id:QR.g,code:QR.g};GYMS.push(g)}g.name=QR.n;GYM=g}
 // Visitors see the main page first. Admin asks owners to log in (script at the end of the file).
-const LOGIN=false;window.SOLO=!LOGIN&&!GYM;
+const LOGIN=new URLSearchParams(location.search).has('login');window.SOLO=!LOGIN&&!GYM;
 const profiles=()=>{try{return JSON.parse(localStorage.getItem('irondeck-profiles')||'[]')}catch{return[]}};
 if(SOLO){let a='mygym';try{const v=localStorage.getItem('irondeck-active');if(profiles().includes(v))a=v}catch{}GYM={id:a,name:'My gym',code:a};GYMS.push(GYM);document.head.insertAdjacentHTML('beforeend','<style>#switch{display:none!important}</style>')}
 // Each gym's data is kept separately, in this browser.
@@ -171,11 +171,11 @@ const COLS=['members','leads','payments','settings','people','books'];
 // Plan ended or stopped: the owner can still take their data away, or pay.
 async function locked(F,fs,root,msg,canPay){const main=document.querySelector('main');document.getElementById('nav').innerHTML='';
 main.innerHTML='<h2>Plan ended</h2><p></p><p id="status" role="status"></p><div class="a">'+(canPay?'<button class="go" id="lpay">Pay ₹350 for 1 month</button>':'')+'<button id="ldl">Download my data</button></div>';main.querySelector('p').textContent=msg;
-if(msg.startsWith('Waiting')){main.querySelector('h2').textContent='Waiting for approval';document.getElementById('ldl').style.display='none';
-main.insertAdjacentHTML('beforeend','<form class="c g" id="wform"><label>Gym name<input id="wname" maxlength="60" required></label><label>Gym code<input id="wcode" autocapitalize="none" autocomplete="off" required></label><button class="go">Send for approval</button></form><p id="wmail"></p>');
+if(msg.startsWith('Waiting')){main.querySelector('h2').textContent='Pay to start';document.getElementById('ldl').style.display='none';
+main.insertAdjacentHTML('beforeend','<form class="c g" id="wform"><label>Gym name<input id="wname" maxlength="60" required></label><button class="go">Send for approval</button></form><p id="wmail"></p>');
 document.getElementById('wname').value=GYM.name;
-document.getElementById('wform').onsubmit=e=>{e.preventDefault();const name=document.getElementById('wname').value.trim(),c=document.getElementById('wcode').value.trim();
-const url='mailto:irondeck.store@gmail.com?subject='+encodeURIComponent('Please approve my gym: '+name)+'&body='+encodeURIComponent('Gym name: '+name+'\nGym code: '+c+'\nAccount ID: '+msg.split('Your ID: ')[1]);
+document.getElementById('wform').onsubmit=e=>{e.preventDefault();const name=document.getElementById('wname').value.trim();
+const url='mailto:irondeck.store@gmail.com?subject='+encodeURIComponent('Please approve my gym: '+name)+'&body='+encodeURIComponent('Gym name: '+name+'\nAccount ID: '+msg.split('Your ID: ')[1]);
 document.getElementById('wmail').innerHTML='<a href="'+url+'">Open email again</a>';say('Now press Send in your email app.');location.href=url}}
 if(canPay)document.getElementById('lpay').onclick=()=>goPay('subscribe',{});
 document.getElementById('ldl').onclick=async()=>{try{const out={};for(const c of COLS)for(const x of(await F.getDocs(F.collection(fs,root+c))).docs)out[c+'/'+x.id]=x.data();const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(out)]));l.download='irondeck-my-data.json';l.click();say('Downloaded.')}catch(x){say('Could not download: '+(x.code||x.message))}};
@@ -201,7 +201,7 @@ if(!M){const get=async p=>{const x=await F.getDoc(F.doc(fs,p));return x.exists()
 const l=await get('licenses/'+me);let ok=!!l&&l.active===true&&(!l.until||l.until.toMillis()>Date.now());
 const stopped=l&&l.active===false;
 let waiting=false;if(!ok&&!stopped){ok=auth.currentUser.email=='irondeck.store@gmail.com';waiting=!l&&!ok}
-if(stopped||!ok)await locked(F,fs,'users/'+me+'/gyms/'+gymId+'/',(stopped?'This gym has been stopped. Contact IronDeck':waiting?'Waiting for IronDeck approval':'Your free trial or plan has ended')+'. Your ID: '+me,!stopped&&!waiting);else localStorage.removeItem('irondeck-request');}
+if(stopped||!ok)await locked(F,fs,'users/'+me+'/gyms/'+gymId+'/',(stopped?'This gym has been stopped. Contact IronDeck':waiting?'Waiting: pay to start now, or ask IronDeck for a free trial':'Your free trial or plan has ended')+'. Your ID: '+me,!stopped);else localStorage.removeItem('irondeck-request');}
 if(M){const base='users/'+M.o+'/gyms/'+gymId+'/',at=p=>F.doc(fs,base+p),bad=e=>say(e.code=='permission-denied'?'This gym is not active right now. Please ask the gym.':'Cloud error: '+e.code);
 const one=(p,cb)=>F.onSnapshot(at(p),x=>cb(x),bad);
 const list=(p,id,extra)=>cb=>one(p,x=>cb({docs:x.exists()?[{id,data:()=>({...x.data(),...extra})}]:[]}));
@@ -330,19 +330,19 @@ function theme(){const{c1,c2}=cfg(),r=document.documentElement,on=hex(c1)&&hex(c
 const v=on?{'--bg':c1,'--hot':c2,'--fg':ink(c1),'--card':`color-mix(in srgb,${c1} 90%,${c2})`,'--on':ink(c2),'--hl':ratio(c1,c2)<3?ink(c1):c2}:{};
 for(const k of['--bg','--hot','--fg','--card','--on','--hl'])v[k]?r.style.setProperty(k,v[k]):r.style.removeProperty(k);
 r.style.colorScheme=on?(ink(c1)=='#ffffff'?'dark':'light'):''}
-function draw(force){if(!ADMIN_LOGIN&&tab=='Admin'&&!M){gym=false;tab='Today'}theme();$('title').textContent=document.title=cfg().name||GYM?.name||'IronDeck';document.documentElement.classList.toggle('mem',gym);P=cfg().plans||[1,3,6,12];if(!P.includes(pick))pick=P[0];const S=gym?U:V;if(!S[tab])tab=Object.keys(S)[0];$('dash').hidden=gym;if(!gym)$('title').textContent+=' manager';$('nav').innerHTML=Object.keys(S).sort((a,b)=>{const r=k=>k=='Admin'?0:({Home:.5,Today:1,Members:2,Payments:3,Accounts:4,'Send notification':5,'Retention radar':6,'My plan':60,Notifications:61}[k]||50);return r(a)-r(b)}).map(k=>`<button data-t="${k}" aria-current="${k==tab}">${k}</button>`).join('');
+function draw(force){delete V.Today;if(!ADMIN_LOGIN&&tab=='Admin'&&!M){gym=false;tab='Members'}theme();$('title').textContent=document.title=cfg().name||GYM?.name||'IronDeck';document.documentElement.classList.toggle('mem',gym);P=cfg().plans||[1,3,6,12];if(!P.includes(pick))pick=P[0];const S=gym?U:V;if(!S[tab])tab=Object.keys(S)[0];$('dash').hidden=gym;if(!gym)$('title').textContent+=' manager';$('nav').innerHTML=Object.keys(S).sort((a,b)=>{const r=k=>k=='Admin'?100:({Home:99,Today:1,Members:2,Payments:3,Accounts:4,'Send notification':5,'Retention radar':6,'My plan':60,Notifications:61}[k]||50);return r(a)-r(b)}).map(k=>`<button data-t="${k}" aria-current="${k==tab}">${k}</button>`).join('');
 if((!db&&tab!='Admin'&&tab!='Gym plans')||(!force&&$('view').contains(document.activeElement)&&document.activeElement.matches('input,select,textarea')))return;$('view').innerHTML=S[tab]()}
 $('dash').onclick=()=>{gym=true;unlocked=false;tab='Gym plans';draw(true);scrollTo(0,0)};
 $('nav').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;draw(true)}};
 $('view').onsubmit=async e=>{e.preventDefault();const f=e.target,x=Object.fromEntries(new FormData(f));
 if(f.id=='lg'||f.id=='cl'){const u=x.user.trim();if(!boss)return say('This account does not have manager access.');if(!u||x.pw.length<6)return say('Enter a username and a password of at least 6 characters.');const h=await hash(u,x.pw);if(f.id=='cl'){document.activeElement.blur();await save(ref('settings','gym').set({...cfg(),adm:h,user:u}),'Admin username and password changed.');f.reset();return draw(true)}
 if(!cfg().adm&&db?.link)await save(ref('settings','gym').set({...cfg(),adm:h,user:u}),' ');
-else if(h!=(cfg().adm||'c7e1a2606d3f6129a53c8bde2702b15f59589416b6e63d0f0a0282e13d84c0e2'))return say('Wrong username or password.');document.activeElement.blur();say('');f.reset();gym=false;tab='Today';return draw(true)}
+else if(h!=(cfg().adm||'c7e1a2606d3f6129a53c8bde2702b15f59589416b6e63d0f0a0282e13d84c0e2'))return say('Wrong username or password.');document.activeElement.blur();say('');f.reset();gym=false;tab='Members';return draw(true)}
 if(f.id=='gc'){const c=x.code.trim();if(c.length<6)return say('Use at least 6 characters.');if(GYMS.some(g=>g.id!=GYM.id&&codeOf(g)==c))return say('Choose a different code.');document.activeElement.blur();try{await ref('settings','gym').set({...cfg(),code:c});localStorage.setItem('irondeck-gym',JSON.stringify({code:c}));say('Your code is now '+c)}catch{say('Not saved. Try again.')}return draw(true)}
 if(f.id=='np'){const n=Math.round(+x.m),fee=+x.fee;if(!(n>=1&&n<=36&&fee>0))return say('Enter 1 to 36 months and a fee.');document.activeElement.blur();await save(ref('settings','gym').set({...cfg(),plans:[...new Set([...P,n])].sort((a,b)=>a-b),['p'+n]:fee,['o'+n]:0}),'Plan added.');return draw(true)}
 if(f.id=='pf'){const v=x.ref.trim();if(!v)return say('Enter the UPI reference number.');document.activeElement.blur();await save(ref('people',uid).update({claim:{n:pick,a:price(pick),ref:v,method:x.method,from:mine?.vpa||'',at:Date.now()}}),'Sent. The gym will confirm it.');return draw(true)}
 if(f.id=='ff'){document.activeElement.blur();for(const k in x)if(/^(p|o)\d/.test(k))x[k]=Math.max(0,+x[k]||0);await save(ref('settings','gym').set({...cfg(),...x}),'Fees saved.');return draw(true)}
-if(f.id=='jf'){if(!x.name.trim())return say('Enter your name first.');const{plan,...me}=x;me.vpa=(me.vpa||'').trim();const paying=!mine?.claim?.n;if(me.vpa&&!/^[\w.-]+@[a-z0-9]+$/i.test(me.vpa))return say('Enter your UPI ID, like name@okaxis.');pick=+plan;document.activeElement.blur();await save(ref('people',uid).set({...mine,...me}),'Saved. Choose how to pay below.');return draw(true)}
+if(f.id=='jf'){if(!x.name.trim())return say('Enter your name first.');if(!/^(\+?91|0)?[6-9]\d{9}$/.test(String(x.phone||'').replace(/[\s-]/g,'')))return say('Enter a 10-digit mobile number.');const{plan,...me}=x;me.vpa=(me.vpa||'').trim();const paying=!mine?.claim?.n;if(me.vpa&&!/^[\w.-]+@[a-z0-9]+$/i.test(me.vpa))return say('Enter your UPI ID, like name@okaxis.');pick=+plan;document.activeElement.blur();await save(ref('people',uid).set({...mine,...me}),'Saved. Choose how to pay below.');return draw(true)}
 if(f.id!='sf'&&f.id!='tf'&&!x.name.trim())return say('Enter a name first.');
 document.activeElement.blur();
 if(f.id=='mf'){const old=D.members.find(m=>m.id==f.dataset.id),{id,...o}=old||{};await save(ref('members',id).set({visits:[],...o,...x,fee:+x.fee||0,months:+x.months}))}
@@ -382,14 +382,14 @@ const why={'auth/email-already-in-use':'That email already has an account. Log i
 $('swap').onclick=()=>{signup=!signup;gmsg('');$('nameRow').hidden=$('codeRow').hidden=$('agreeRow').hidden=!signup;$('forgot').hidden=signup;$('gateTitle').textContent=$('gateGo').textContent=signup?'Create account':'Log in';$('swap').textContent=signup?'Have an account? Log in':'New here? Create account';if(signup)$('gateGo').textContent='Send for approval'};
 $('forgot').onclick=async()=>{const e=$('gateForm').email.value.trim();if(!e)return gmsg('Type your email first.');try{const{U,auth}=await fb();await U.sendPasswordResetEmail(auth,e);gmsg('Check your email for a reset link.')}catch(x){gmsg('Could not send the email. Check the address.')}};
 /* Emails IronDeck the gym name and code when approval is requested. A failed send never blocks the request. */
-const tellIronDeck=async(subject,gym,code,owner,id)=>{try{const r=await fetch('https://formsubmit.co/ajax/irondeck.store@gmail.com',{method:'POST',keepalive:true,signal:AbortSignal.timeout(8000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:subject+': '+gym,_template:'table','Gym name':gym,'Gym code':code,'Owner email':owner,'Account ID':id})});if(!r.ok)console.warn('Approval email not sent',r.status)}catch(e){console.warn('Approval email not sent',e)}};
+const tellIronDeck=async(subject,gym,code,owner,id)=>{try{const r=await fetch('https://formsubmit.co/ajax/irondeck.store@gmail.com',{method:'POST',keepalive:true,signal:AbortSignal.timeout(8000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:subject+': '+gym,_template:'table','Gym name':gym,'Owner email':owner,'Account ID':id})});if(!r.ok)console.warn('Approval email not sent',r.status)}catch(e){console.warn('Approval email not sent',e)}};
 let step2=false;const askGym=()=>{step2=true;const f=$('gateForm');f.classList.add('step2');f.email.required=f.pw.required=false;$('nameRow').hidden=$('codeRow').hidden=false;$('gateTitle').textContent='Your gym';$('gateGo').textContent='Send for approval';$('gateGo').disabled=false};
 $('gateForm').onsubmit=async e=>{e.preventDefault();const f=e.target,name=f.gym.value.trim();let mail=f.email.value.trim(),pw=f.pw.value;
 const code=f.code.value.trim(),key=name.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'');
 if(!byEmail&&!step2){if(!key||code.length<6)return gmsg('Enter your gym name and a code of 6 or more characters.');mail='g'+[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)))].slice(0,16).map(b=>b.toString(16).padStart(2,'0')).join('')+'@gym.irondeck.store';pw=code;signup=true;
 /* A renamed gym keeps its account: logins/<name> says which one the name opens. */
 try{const{F,app}=await fb(),l=(await F.getDoc(F.doc(F.getFirestore(app),'logins/'+key))).data();if(l){if(!l.email)return gmsg('Wrong gym name or code.');mail=l.email}}catch(x){console.warn(x)}}
-if((signup||step2)&&(!key||code.length<6))return gmsg('Enter your gym name and a code of 6 or more characters.');$('gateGo').disabled=true;gmsg('');
+if((signup||step2)&&(!key||code.length<8))return gmsg('For a new gym, choose a code of 8 or more characters.');$('gateGo').disabled=true;gmsg('');
 try{const{U,F,app,auth}=await fb(),db0=F.getFirestore(app),at=(c,i)=>F.doc(db0,c+'/'+i);
 let user=step2?auth.currentUser:null;if(!user)try{user=(await(signup?U.createUserWithEmailAndPassword:U.signInWithEmailAndPassword)(auth,mail,pw)).user}
 catch(x){if(!(signup&&x.code=='auth/email-already-in-use'))throw x;user=(await U.signInWithEmailAndPassword(auth,mail,pw)).user}
@@ -532,7 +532,7 @@ say('');for(const k in D)db.collection(k).onSnapshot(s=>{D[k]=s.docs.map(d=>({..
 db.doc('people/'+uid).onSnapshot(s=>{mine=s.data();draw()});db.doc('cards/'+uid).onSnapshot(s=>{pass=s.data();draw()});
 if(!M&&(SOLO||localStorage.getItem('irondeck-owner'))){const s0=await new Promise(r=>db.doc('settings/gym').onSnapshot(x=>r(x.data())));
 /* The registered gym name is used everywhere. */
-const reg=JSON.parse(localStorage.getItem('irondeck-owner')||'null')?.n;if(reg&&reg!='My gym'&&s0?.name!==reg)db.doc('settings/gym').set({...s0,name:reg}).catch(e=>console.warn(e));gym=true;tab='Gym plans';if(!SOLO&&!s0?.gcode){gym=false;tab='Today'}if(sessionStorage.getItem('irondeck-open')){sessionStorage.removeItem('irondeck-open');gym=false;tab='Today'}if(sessionStorage.getItem('irondeck-panel')){sessionStorage.removeItem('irondeck-panel');unlocked=true;tab='Admin'}}
+const reg=JSON.parse(localStorage.getItem('irondeck-owner')||'null')?.n;if(reg&&reg!='My gym'&&s0?.name!==reg)db.doc('settings/gym').set({...s0,name:reg}).catch(e=>console.warn(e));gym=true;tab='Gym plans';if(!SOLO&&!s0?.gcode){gym=false;tab='Members'}if(sessionStorage.getItem('irondeck-open')){sessionStorage.removeItem('irondeck-open');gym=false;tab='Members'}if(sessionStorage.getItem('irondeck-panel')){sessionStorage.removeItem('irondeck-panel');unlocked=true;tab='Admin'}}
 draw(true);const dk=sessionStorage.getItem('irondeck-door');if(M&&dk){try{await db.checkin(dk);say('Checked in at '+clock(Date.now())+' ✓')}catch{say('Could not check in. Scan the QR at the gym again.')}sessionStorage.removeItem('irondeck-door')}
 const hi=sessionStorage.getItem('irondeck-hello');if(hi){sessionStorage.removeItem('irondeck-hello');setTimeout(()=>say(hi),1600)}}catch(e){say(e.code=='permission-denied'?'Your account is created, but the database is blocking it. Publish the new Firestore rules.':'Could not connect: '+(e.code||e.message))}})();
 /* Retention radar, enquiry follow-up, workout planner */
@@ -704,7 +704,7 @@ const barDraw=draw;draw=f=>{barDraw(f);const n=$('nav'),c=n.querySelector('[aria
 const taken=new Set();
 function takeCheckins(){for(const c of D.checkins){const m=D.members.find(x=>x.uid==c.uid),k=c.id+c.at;if(!m||taken.has(k))continue;taken.add(k);
 (async()=>{if(!(m.visits||[]).includes(c.date)){m.visits=[...(m.visits||[]),c.date].sort().slice(-60);await save(ref('members',m.id).update({visits:m.visits,lastIn:c.at}),m.name+' checked in by QR at '+clock(c.at)+'.')}await logIn(m,c.at,c.date);await ref('checkins',c.id).delete()})().catch(()=>taken.delete(k))}}
-const todayBase=V.Today;V.Today=()=>{const lost=D.checkins.filter(c=>!D.members.some(m=>m.uid==c.uid));return todayBase()+(lost.length?`<h2>Check-ins to link</h2>${lost.map(c=>`<div class="c"><b>${esc(D.people.find(p=>p.id==c.uid)?.name||'Unknown phone')}</b> on ${esc(c.date)}<p>Link this person to a member in the Members tab.</p></div>`).join('')}`:'')};
+const todayBase=V.Today;V.Today=()=>todayBase()+lostCards();const lostCards=()=>{const lost=D.checkins.filter(c=>!D.members.some(m=>m.uid==c.uid));return (lost.length?`<h2>Check-ins to link</h2>${lost.map(c=>`<div class="c"><b>${esc(D.people.find(p=>p.id==c.uid)?.name||'Unknown phone')}</b> on ${esc(c.date)}<p>Link this person to a member in the Members tab.</p></div>`).join('')}`:'')};
 let door='';
 const doorQR=()=>{const q=qrcode(0,'M');q.addData(db.link+'&k='+door);q.make();return q.createDataURL(8,16)};
 const setupNew=V.Setup;V.Setup=()=>{if(!db?.link)return setupNew();const hook=`https://asia-south1-web-app-2d551.cloudfunctions.net/gymWebhook?o=${db.owner}`,s=cfg();
@@ -724,9 +724,10 @@ const payTab=U['Register and pay'];U['Register and pay']=()=>(M&&cfg().online=='
 addEventListener('offline',()=>say('No internet. You can keep working; changes sync later.'));addEventListener('online',()=>say('Back online.'));
 // Simple tabs. Old screens are combined, not deleted; set SIMPLE=false to get them all back.
 const SIMPLE=true;
+const ciBase=V['Check-ins'];V['Check-ins']=()=>ciBase()+lostCards();
 if(SIMPLE){const o={...V},join=(...k)=>()=>k.filter(x=>o[x]).map(x=>o[x]()).join(''),main=['Today','Send notification','Retention radar','Members','Enquiries','Payments','Accounts','Diet plans','Check-ins','Staff','Reports'];
 const rest=Object.keys(o).filter(k=>!main.includes(k));for(const k in V)delete V[k];
-Object.assign(V,{Today:()=>o.Today()+fold(o['Send notification']()+o['Retention radar']()),Members:join('Members','Enquiries'),Payments:o.Payments,Accounts:o.Accounts,'Diet plans':o['Diet plans'],'Check-ins':o['Check-ins'],Staff:o.Staff,Reports:o.Reports,Settings:()=>fold(join(...rest)())});
+Object.assign(V,{Today:()=>o.Today()+fold(o['Send notification']()+o['Retention radar']()),Members:()=>(db?.link?`<div class="c"><p><b>Member link</b> (share with your members)</p><p style="word-break:break-all">${esc(db.link)}</p></div>`:'')+join('Members','Enquiries')()+fold(o['Send notification']()+o['Retention radar']()),Payments:o.Payments,Accounts:o.Accounts,'Diet plans':o['Diet plans'],'Check-ins':o['Check-ins'],Staff:o.Staff,Reports:o.Reports,Settings:()=>fold(join(...rest)())});
 U['My plan']=()=>'<h2>My diet plan</h2>'+(pass?.diet?dietHTML(pass.diet):'<p>Your coach has not made your diet plan yet.</p>')}
 // Folding sections that stay open across redraws.
 function fold(html){return html.split(/(?=<h2>)/).map(p=>{const h=p.match(/^<h2>([^<]*)<\/h2>/);return h?`<details class="c" data-k="${h[1]}" ${opened.has(h[1])?'open':''}><summary><b>${h[1]}</b></summary>${p.slice(h[0].length)}</details>`:p}).join('')}
@@ -804,7 +805,7 @@ const st=V.Settings;V.Settings=()=>'<button type="button" data-a="out">Log out o
 // A QR scan checks the member in and shows the time above Gym plans.
 const IK=()=>'irondeck-in-'+GYM.id,inAt=()=>{try{const t=+localStorage.getItem(IK());return t&&day(new Date(t))==day()?t:0}catch{return 0}};
 const stampIn=()=>{if(!inAt())try{localStorage.setItem(IK(),Date.now())}catch{}};
-if(sessionStorage.getItem('irondeck-scan')){sessionStorage.removeItem('irondeck-scan');stampIn()}
+if(sessionStorage.getItem('irondeck-scan')){sessionStorage.removeItem('irondeck-scan')}
 if(M&&sessionStorage.getItem('irondeck-door'))stampIn();
 const gp=U['Gym plans'];U['Gym plans']=()=>(inAt()?`<div class="c checked"><b>Checked in today at ${clock(inAt())} ✓</b>${M?'':'<p>Saved on this phone. Show this at the front desk.</p>'}</div>`:'')+gp();
 const FIXED='81a5c13d3a3d1e024bf1a131e4f27e4564e9f3ab9e00ec64572931a5dd56f3a8';let unlocked=false;
@@ -893,7 +894,7 @@ if(!boss)return say('This account does not have manager access.');
 if(f.id=='newgym'){if(!unlocked||!SOLO)return;const v=k=>String(x[k]||'').trim(),name=v('name'),c=v('code');if(!name||c.length<4||!v('oname')||!v('ophone')||!v('oaddr')||!v('address')||!/^\S+@\S+\.\S+$/.test(v('omail')))return say('Fill in every box: a code of 4 or more characters and a valid email.');const gcode=await hash(name,c);if(allIds().some(i=>codeHash(i)===gcode))return say('Another gym already uses this name and code.');const id='p-'+crypto.randomUUID();try{localStorage.setItem('irondeck-data-'+id,JSON.stringify({'settings/gym':{name,gcode,oname:v('oname'),ophone:v('ophone'),oaddr:v('oaddr'),omail:v('omail'),address:v('address')}}));localStorage.setItem('irondeck-profiles',JSON.stringify([...profiles(),id]))}catch{return say('Not saved. This browser is blocking storage.')}f.reset();document.activeElement?.blur();say('Created '+name+'.');return draw(true)}
 if(f.id=='gn'){if(!unlocked)return;const name=x.name.trim(),c=x.code.trim();if(['oname','ophone','omail','oaddr','address'].some(k=>!x[k].trim()))return say('Enter the owner’s name, email and address.');if(!name||c.length<4)return say('Enter a gym name and a code of at least 4 characters.');if(![x.oname,x.omail,x.address].every(v=>v?.trim())||!/^\S+@\S+\.\S+$/.test(x.omail.trim()))return say('Enter the owner’s name, a valid email and the gym address.');const gcode=await hash(name,c);if(SOLO&&allIds().some(i=>i!=GYM.id&&codeHash(i)===gcode))return say('Another gym already uses this name and code.');f.reset();document.activeElement?.blur();await save(ref('settings','gym').set({...cfg(),name,gcode,oname:x.oname.trim(),ophone:x.ophone.trim(),oaddr:x.oaddr.trim(),omail:x.omail.trim(),address:x.address.trim()}),'Gym name and code changed.');return draw(true)}
 if(f.id=='lg'){const name=x.user.trim(),h=await hash(name,x.pw);
-if(h!==codeHash(GYM.id)){const id=SOLO&&allIds().find(i=>codeHash(i)===h);if(!id)return say('Wrong login name or code.');return switchGym(id,'irondeck-open')}open();tab='Today';say('Admin opened.');return draw(true)}
+if(h!==codeHash(GYM.id)){const id=SOLO&&allIds().find(i=>codeHash(i)===h);if(!id)return say('Wrong login name or code.');return switchGym(id,'irondeck-open')}open();tab='Members';say('Admin opened.');return draw(true)}
 if(await hash(x.user,x.pw)!==FIXED)return say('Wrong IronDeck username or password.');f.reset();document.activeElement?.blur();unlocked=true;say('IronDeck opened.');return draw(true)}
 if(f.id!='acc')return beforeAcc(e);e.preventDefault();
 const x=Object.fromEntries(new FormData(f)),mail=x.mail.trim();
@@ -911,7 +912,7 @@ U.Home=()=>{const m=meCard(),r=pass||m;return home()+(m?(r.diet?`<h2>My diet pla
 +(r.paid?.length?'<h2>My payments</h2>'+[...r.paid].reverse().map(x=>`<div class="c">${esc(x.d)}: ${R(x.a)}</div>`).join(''):''):'')};
 // Walk-in check-in on the gym's own phone or tablet: name and number, then Done.
 $('view').addEventListener('click',e=>{if(e.target.dataset.a!='again')return;try{localStorage.removeItem(IK())}catch{}draw(true)});
-const homeOnly=U.Home;U.Home=()=>(!M&&db&&!db.link?inAt()?`<h2>Check in</h2><div class="c"><p><b>You have checked in ✓</b></p><button type="button" data-a="again">Check in another person</button></div>`:`<h2>Check in</h2><form class="c g" id="walk">${field('phone','Your number','','tel')}${field('name','Your name').replace('<input','<input required')}<button class="go">Done</button></form>`:'')+homeOnly();
+const homeOnly=U.Home;const ownPhone=()=>QR&&!M&&!localStorage.getItem('irondeck-owner');U.Home=()=>(ownPhone()?'<h2>Check in</h2><div class="c"><p>To check in, ask the front desk for your member link, sign in once, then scan the check-in QR at the gym.</p></div>':!M&&db&&!db.link?inAt()?`<h2>Check in</h2><div class="c"><p><b>You have checked in ✓</b></p><button type="button" data-a="again">Check in another person</button></div>`:`<h2>Check in</h2><form class="c g" id="walk">${field('phone','Your number','','tel')}${field('name','Your name').replace('<input','<input required')}<button class="go">Done</button></form>`:'')+homeOnly();
 const walkBase=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target;if(f.id!='walk')return walkBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(f)),name=String(x.name||'').trim(),num=x.phone.replace(/\D/g,'').slice(-10);
 if(num.length!=10)return say('Enter a 10-digit number.');
 const same=a=>String(a.phone||'').replace(/\D/g,'').slice(-10)==num,m=D.members.find(same),was=!m&&logs().find(l=>String(l.mid).startsWith('walk-')&&same(l));
@@ -920,7 +921,6 @@ document.activeElement?.blur();
 if(m&&!(m.visits||[]).includes(day()))await save(ref('members',m.id).update({visits:[...(m.visits||[]),day()].slice(-60),lastIn:Date.now()}),'');
 const who=m||{id:'walk-'+num,name:was?.name||name,phone:num};await logIn(who,Date.now());f.reset();stampIn();say('Checked in. Welcome, '+who.name+'.');draw(true)};
 // A new gym must replace the starting login before using admin.
-const setDraw=draw;draw=f=>{setDraw(f);if(!gym&&db&&!cfg().gcode&&!$('view').querySelector('#first'))$('view').innerHTML=`<h2>Set your own gym login</h2><form class="c g" id="first">${field('user','Login name')}${field('pw','New code (6 or more characters)','','password')}<button class="go">Save login</button></form>`};
 const firstBase=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target;if(f.id!='first')return firstBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(f));
 if(!x.user.trim()||x.pw.length<6)return say('Enter a login name and a code of 6 or more characters.');document.activeElement?.blur();await save(ref('settings','gym').set({...cfg(),gcode:await hash(x.user,x.pw)}),'Login saved.');f.remove();draw(true)};
 const promoBase=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target;if(f.id!='promo')return promoBase(e);e.preventDefault();if(!unlocked)return;const x=Object.fromEntries(new FormData(f));let id='';
@@ -934,7 +934,7 @@ draw(true);
 </script>
 <script>
 (()=>{const add=()=>document.querySelectorAll('input[type=password]:not([data-eye])').forEach(i=>{i.dataset.eye=1;const b=document.createElement('button');b.type='button';b.className='eye';const w=i.closest('#lg,#gn')?'code':'password';b.textContent='Show '+w;
-b.onclick=e=>{e.preventDefault();e.stopPropagation();const show=i.type=='password';i.type=show?'text':'password';b.textContent=(show?'Hide ':'Show ')+w};(i.closest('label')||i).after(b)});
+b.onclick=e=>{e.preventDefault();e.stopPropagation();const show=i.type=='password';i.type=show?'text':'password';b.textContent=(show?'Hide ':'Show ')+w};(i.closest('label')||i).after(b);if(i.closest('#lg')&&!db?.link)b.insertAdjacentHTML('afterend','<p><a href="?login"><b>Gym owner: sign up or log in to save online →</b></a></p>')});
 add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();
 </script><style>
 /* Owner login uses the same plain card design as the rest of the Admin page. */
