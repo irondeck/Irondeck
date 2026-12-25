@@ -171,7 +171,7 @@ const COLS=['members','leads','payments','settings','people','books'];
 // Plan ended or stopped: the owner can still take their data away, or pay.
 async function locked(F,fs,root,msg,canPay){const main=document.querySelector('main');document.getElementById('nav').innerHTML='';
 main.innerHTML='<h2>Plan ended</h2><p></p><p id="status" role="status"></p><div class="a">'+(canPay?'<button class="go" id="lpay">Pay ₹350 for 1 month</button>':'')+'<button id="ldl">Download my data</button></div>';main.querySelector('p').textContent=msg;
-if(msg.startsWith('Waiting')){main.querySelector('h2').textContent='Waiting for approval';main.insertAdjacentHTML('beforeend',`<p><a href="mailto:mansaniyash@gmail.com?subject=Please%20approve%20my%20gym&body=${encodeURIComponent('My gym: '+GYM.name+'. '+msg)}">Ask IronDeck to approve my gym</a></p>`)}
+if(msg.startsWith('Waiting')){main.querySelector('h2').textContent='Waiting for approval';main.insertAdjacentHTML('beforeend',`<p><a href="mailto:irondeck.store@gmail.com?subject=Please%20approve%20my%20gym&body=${encodeURIComponent('My gym: '+GYM.name+'. '+msg)}">Ask IronDeck to approve my gym</a></p>`)}
 if(canPay)document.getElementById('lpay').onclick=()=>goPay('subscribe',{});
 document.getElementById('ldl').onclick=async()=>{try{const out={};for(const c of COLS)for(const x of(await F.getDocs(F.collection(fs,root+c))).docs)out[c+'/'+x.id]=x.data();const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(out)]));l.download='irondeck-my-data.json';l.click();say('Downloaded.')}catch(x){say('Could not download: '+(x.code||x.message))}};
 await new Promise(()=>{})}
@@ -195,7 +195,7 @@ const me=auth.currentUser.uid;
 if(!M){const get=async p=>{const x=await F.getDoc(F.doc(fs,p));return x.exists()?x.data():null};
 const l=await get('licenses/'+me);let ok=!!l&&l.active===true&&(!l.until||l.until.toMillis()>Date.now());
 const stopped=l&&l.active===false;
-let waiting=false;if(!ok&&!stopped){ok=auth.currentUser.email=='mansaniyash@gmail.com';waiting=!l&&!ok}
+let waiting=false;if(!ok&&!stopped){ok=auth.currentUser.email=='irondeck.store@gmail.com';waiting=!l&&!ok}
 if(stopped||!ok)await locked(F,fs,'users/'+me+'/gyms/'+gymId+'/',(stopped?'This gym has been stopped. Contact IronDeck':waiting?'Waiting for IronDeck approval':'Your free trial or plan has ended')+'. Your ID: '+me,!stopped&&!waiting);}
 if(M){const base='users/'+M.o+'/gyms/'+gymId+'/',at=p=>F.doc(fs,base+p),bad=e=>say(e.code=='permission-denied'?'This gym is not active right now. Please ask the gym.':'Cloud error: '+e.code);
 const one=(p,cb)=>F.onSnapshot(at(p),x=>cb(x),bad);
@@ -353,6 +353,8 @@ const gmsg=t=>{if(/dynamically imported|Importing a module/i.test(t))t='No conne
 const why={'auth/email-already-in-use':'That email already has an account. Log in instead.','auth/invalid-credential':'Wrong email or password.','auth/weak-password':'Use at least 6 characters.','auth/network-request-failed':'No internet. Try again.'};
 $('swap').onclick=()=>{signup=!signup;gmsg('');$('nameRow').hidden=$('codeRow').hidden=$('agreeRow').hidden=!signup;$('forgot').hidden=signup;$('gateTitle').textContent=$('gateGo').textContent=signup?'Create account':'Log in';$('swap').textContent=signup?'Have an account? Log in':'New here? Create account';if(signup)$('gateGo').textContent='Send for approval'};
 $('forgot').onclick=async()=>{const e=$('gateForm').email.value.trim();if(!e)return gmsg('Type your email first.');try{const{U,auth}=await fb();await U.sendPasswordResetEmail(auth,e);gmsg('Check your email for a reset link.')}catch(x){gmsg('Could not send the email. Check the address.')}};
+/* Emails IronDeck the gym name and code when approval is requested. A failed send never blocks the request. */
+const tellIronDeck=async(subject,gym,code,owner,id)=>{try{const r=await fetch('https://formsubmit.co/ajax/irondeck.store@gmail.com',{method:'POST',keepalive:true,signal:AbortSignal.timeout(8000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:subject+': '+gym,_template:'table','Gym name':gym,'Gym code':code,'Owner email':owner,'Account ID':id})});if(!r.ok)console.warn('Approval email not sent',r.status)}catch(e){console.warn('Approval email not sent',e)}};
 let step2=false;const askGym=()=>{step2=true;const f=$('gateForm');f.classList.add('step2');f.email.required=f.pw.required=false;$('nameRow').hidden=$('codeRow').hidden=false;$('gateTitle').textContent='Your gym';$('gateGo').textContent='Send for approval';$('gateGo').disabled=false};
 $('gateForm').onsubmit=async e=>{e.preventDefault();const f=e.target,name=f.gym.value.trim(),mail=f.email.value.trim(),pw=f.pw.value;
 const code=f.code.value.trim(),key=name.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,'');
@@ -363,7 +365,7 @@ catch(x){if(!(signup&&x.code=='auth/email-already-in-use'))throw x;user=(await U
 const stop=async t=>{await U.signOut(auth);throw{message:t}};
 let acct=(await F.getDoc(at('accounts',user.uid))).data();
 if(!acct&&(signup||step2)){const taken=(await F.getDoc(at('gymNames',key))).data();if(taken&&taken.uid!=user.uid)throw{message:'That gym name is taken. Choose another.'};if(!taken)await F.setDoc(at('gymNames',key),{uid:user.uid});
-acct={createdAt:F.serverTimestamp(),email:user.email,gym:name,gcode:await hash(name,code)};await F.setDoc(at('accounts',user.uid),acct);await U.updateProfile(user,{displayName:name})}
+acct={createdAt:F.serverTimestamp(),email:user.email,gym:name,gcode:await hash(name,code)};await F.setDoc(at('accounts',user.uid),acct);await U.updateProfile(user,{displayName:name});await tellIronDeck('New gym approval request',name,code,user.email,user.uid)}
 let lic;try{lic=(await F.getDoc(at('licenses',user.uid))).data()}catch{}
 if(!acct&&!lic)return askGym();
 localStorage.removeItem('irondeck-member');localStorage.removeItem('irondeck-qr');
@@ -812,7 +814,7 @@ $('view').addEventListener('click',async e=>{if(e.target.dataset.a!='newcode'||!
 const codeBase=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target;if(f.id!='reset')return codeBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(f)),code=x.np.trim();if(code.length<6)return say('Enter a code of 6 or more characters.');
 try{const{U,F,app,auth}=await fb(),u=auth.currentUser;await U.reauthenticateWithCredential(u,U.EmailAuthProvider.credential(u.email,x.cur));
 const name=(await F.getDoc(F.doc(F.getFirestore(app),'accounts/'+u.uid))).data()?.gym||cfg().name||GYM.name;document.activeElement?.blur();
-await F.setDoc(F.doc(F.getFirestore(app),'codeRequests/'+u.uid),{gym:name,gcode:await hash(name,code),approved:false});resetting=false;draw(true);say('Sent to IronDeck for approval. Your old code works until then.')}
+await F.setDoc(F.doc(F.getFirestore(app),'codeRequests/'+u.uid),{gym:name,gcode:await hash(name,code),approved:false});await tellIronDeck('New gym code approval request',name,code,u.email,u.uid);resetting=false;draw(true);say('Sent to IronDeck for approval. Your old code works until then.')}
 catch(err){say(err.code=='auth/invalid-credential'||err.code=='auth/wrong-password'?'Wrong email password.':'Could not change: '+(err.code||err.message))}};
 const adminFoot=()=>{const out=SOLO?'<button type="button" data-home="1" style="margin:0 0 0 auto">Log out</button>':'';return unlocked?`<div style="display:flex;margin:8px 0">${out}</div>`+ironPanel():`<div class="foot" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:8px">${ironPanel()}${out}</div>`};
 const stCl=V.Settings;V.Settings=()=>stCl()+(db?.link?`<h2>Change email login password</h2><form class="c" id="acc">${field('cur','Current password','','password')}${field('mail','New email (leave empty to keep)','','email')}${field('np','New password (leave empty to keep)','','password')}<button class="go">Update login</button></form>`:'');
