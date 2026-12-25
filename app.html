@@ -171,11 +171,14 @@ const COLS=['members','leads','payments','settings','people','books'];
 // Plan ended or stopped: the owner can still take their data away, or pay.
 async function locked(F,fs,root,msg,canPay){const main=document.querySelector('main');document.getElementById('nav').innerHTML='';
 main.innerHTML='<h2>Plan ended</h2><p></p><p id="status" role="status"></p><div class="a">'+(canPay?'<button class="go" id="lpay">Pay ₹350 for 1 month</button>':'')+'<button id="ldl">Download my data</button></div>';main.querySelector('p').textContent=msg;
-if(msg.startsWith('Waiting')){const req=JSON.parse(localStorage.getItem('irondeck-request')||'null');main.querySelector('h2').textContent='Waiting for approval';main.insertAdjacentHTML('beforeend',`<p><a href="mailto:irondeck.store@gmail.com?subject=Please%20approve%20my%20gym&body=${encodeURIComponent('Gym name: '+GYM.name+'\nGym code: '+(req&&msg.includes(req.u)?req.c:'(not saved on this device)')+'\n'+msg)}">Ask IronDeck to approve my gym</a></p>`);
-if(!(req&&msg.includes(req.u))){const link=main.querySelector('a[href^="mailto:"]').parentNode;link.hidden=true;link.insertAdjacentHTML('beforebegin','<p><label>Enter your gym code <input id="wcode" autocapitalize="none"></label> <button class="go" id="wsave">Continue</button></p>');
-document.getElementById('wsave').onclick=async()=>{try{const u=msg.split('Your ID: ')[1],c=document.getElementById('wcode').value.trim(),acct=(await F.getDoc(F.doc(fs,'accounts/'+u))).data();
+if(msg.startsWith('Waiting')){main.querySelector('h2').textContent='Waiting for approval';document.getElementById('ldl').style.display='none';
+main.insertAdjacentHTML('beforeend','<form class="c g" id="wform"><label>Gym name<input id="wname" maxlength="60" required></label><label>Gym code<input id="wcode" autocapitalize="none" autocomplete="off" required></label><button class="go">Send for approval</button></form><p id="wmail"></p>');
+document.getElementById('wname').value=GYM.name;
+document.getElementById('wform').onsubmit=async e=>{e.preventDefault();try{const u=msg.split('Your ID: ')[1],name=document.getElementById('wname').value.trim(),c=document.getElementById('wcode').value.trim(),acct=(await F.getDoc(F.doc(fs,'accounts/'+u))).data();
 const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('irondeck|'+acct.gym.trim().toLowerCase()+'|'+c)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-if(h!==acct.gcode)return say('That code does not match this gym.');localStorage.setItem('irondeck-request',JSON.stringify({u,c}));location.reload()}catch(x){say('Could not check the code: '+(x.code||x.message))}}}}
+if(name.toLowerCase()!==acct.gym.trim().toLowerCase())return say('That gym name does not match this account.');if(h!==acct.gcode)return say('That code does not match this gym.');
+const url='mailto:irondeck.store@gmail.com?subject='+encodeURIComponent('Please approve my gym: '+acct.gym)+'&body='+encodeURIComponent('Gym name: '+acct.gym+'\nGym code: '+c+'\nAccount ID: '+u);
+document.getElementById('wmail').innerHTML='<a href="'+url+'">Open email again</a>';say('Now press Send in your email app.');location.href=url}catch(x){say('Could not check: '+(x.code||x.message))}}}
 if(canPay)document.getElementById('lpay').onclick=()=>goPay('subscribe',{});
 document.getElementById('ldl').onclick=async()=>{try{const out={};for(const c of COLS)for(const x of(await F.getDocs(F.collection(fs,root+c))).docs)out[c+'/'+x.id]=x.data();const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(out)]));l.download='irondeck-my-data.json';l.click();say('Downloaded.')}catch(x){say('Could not download: '+(x.code||x.message))}};
 await new Promise(()=>{})}
