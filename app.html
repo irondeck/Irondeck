@@ -171,7 +171,7 @@ const COLS=['members','leads','payments','settings','people','books'];
 // Plan ended or stopped: the owner can still take their data away, or pay.
 async function locked(F,fs,root,msg,canPay){const main=document.querySelector('main');document.getElementById('nav').innerHTML='';
 main.innerHTML='<h2>Plan ended</h2><p></p><p id="status" role="status"></p><div class="a">'+(canPay?'<button class="go" id="lpay">Pay ₹350 for 1 month</button>':'')+'<button id="ldl">Download my data</button></div>';main.querySelector('p').textContent=msg;
-if(msg.startsWith('Waiting')){main.querySelector('h2').textContent='Waiting for approval';main.insertAdjacentHTML('beforeend',`<p><a href="mailto:irondeck.store@gmail.com?subject=Please%20approve%20my%20gym&body=${encodeURIComponent('My gym: '+GYM.name+'. '+msg)}">Ask IronDeck to approve my gym</a></p>`)}
+if(msg.startsWith('Waiting')){const req=JSON.parse(localStorage.getItem('irondeck-request')||'null');main.querySelector('h2').textContent='Waiting for approval';main.insertAdjacentHTML('beforeend',`<p><a href="mailto:irondeck.store@gmail.com?subject=Please%20approve%20my%20gym&body=${encodeURIComponent('Gym name: '+GYM.name+'\nGym code: '+(req&&msg.includes(req.u)?req.c:'(not saved on this device)')+'\n'+msg)}">Ask IronDeck to approve my gym</a></p>`)}
 if(canPay)document.getElementById('lpay').onclick=()=>goPay('subscribe',{});
 document.getElementById('ldl').onclick=async()=>{try{const out={};for(const c of COLS)for(const x of(await F.getDocs(F.collection(fs,root+c))).docs)out[c+'/'+x.id]=x.data();const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(out)]));l.download='irondeck-my-data.json';l.click();say('Downloaded.')}catch(x){say('Could not download: '+(x.code||x.message))}};
 await new Promise(()=>{})}
@@ -196,7 +196,7 @@ if(!M){const get=async p=>{const x=await F.getDoc(F.doc(fs,p));return x.exists()
 const l=await get('licenses/'+me);let ok=!!l&&l.active===true&&(!l.until||l.until.toMillis()>Date.now());
 const stopped=l&&l.active===false;
 let waiting=false;if(!ok&&!stopped){ok=auth.currentUser.email=='irondeck.store@gmail.com';waiting=!l&&!ok}
-if(stopped||!ok)await locked(F,fs,'users/'+me+'/gyms/'+gymId+'/',(stopped?'This gym has been stopped. Contact IronDeck':waiting?'Waiting for IronDeck approval':'Your free trial or plan has ended')+'. Your ID: '+me,!stopped&&!waiting);}
+if(stopped||!ok)await locked(F,fs,'users/'+me+'/gyms/'+gymId+'/',(stopped?'This gym has been stopped. Contact IronDeck':waiting?'Waiting for IronDeck approval':'Your free trial or plan has ended')+'. Your ID: '+me,!stopped&&!waiting);else localStorage.removeItem('irondeck-request');}
 if(M){const base='users/'+M.o+'/gyms/'+gymId+'/',at=p=>F.doc(fs,base+p),bad=e=>say(e.code=='permission-denied'?'This gym is not active right now. Please ask the gym.':'Cloud error: '+e.code);
 const one=(p,cb)=>F.onSnapshot(at(p),x=>cb(x),bad);
 const list=(p,id,extra)=>cb=>one(p,x=>cb({docs:x.exists()?[{id,data:()=>({...x.data(),...extra})}]:[]}));
@@ -365,7 +365,7 @@ catch(x){if(!(signup&&x.code=='auth/email-already-in-use'))throw x;user=(await U
 const stop=async t=>{await U.signOut(auth);throw{message:t}};
 let acct=(await F.getDoc(at('accounts',user.uid))).data();
 if(!acct&&(signup||step2)){const taken=(await F.getDoc(at('gymNames',key))).data();if(taken&&taken.uid!=user.uid)throw{message:'That gym name is taken. Choose another.'};if(!taken)await F.setDoc(at('gymNames',key),{uid:user.uid});
-acct={createdAt:F.serverTimestamp(),email:user.email,gym:name,gcode:await hash(name,code)};await F.setDoc(at('accounts',user.uid),acct);await U.updateProfile(user,{displayName:name});await tellIronDeck('New gym approval request',name,code,user.email,user.uid)}
+acct={createdAt:F.serverTimestamp(),email:user.email,gym:name,gcode:await hash(name,code)};await F.setDoc(at('accounts',user.uid),acct);await U.updateProfile(user,{displayName:name});localStorage.setItem('irondeck-request',JSON.stringify({u:user.uid,c:code}));await tellIronDeck('New gym approval request',name,code,user.email,user.uid)}
 let lic;try{lic=(await F.getDoc(at('licenses',user.uid))).data()}catch{}
 if(!acct&&!lic)return askGym();
 localStorage.removeItem('irondeck-member');localStorage.removeItem('irondeck-qr');
