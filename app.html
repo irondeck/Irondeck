@@ -845,7 +845,7 @@ U.Home=()=>{const m=meCard(),r=pass||m;return home()+(m?(r.diet?`<h2>My diet pla
 +(r.pt?.length?'<h2>Personal training</h2>'+r.pt.map(x=>`<div class="c"><b>${esc(x.name)}</b> with ${esc(x.trainer)}<p>${ptStatus(x)}</p></div>`).join(''):'')
 +(r.paid?.length?'<h2>My payments</h2>'+[...r.paid].reverse().map(x=>`<div class="c">${esc(x.d)}: ${R(x.a)}</div>`).join(''):''):'')};
 // Walk-in check-in on the gym's own phone or tablet: name and number, then Done.
-const homeOnly=U.Home;U.Home=()=>(!M&&db&&!db.link?`<h2>Check in</h2><form class="c g" id="walk">${field('phone','Your number','','tel')}<button class="go">Done</button></form>`:'')+homeOnly();
+const homeOnly=U.Home;U.Home=()=>(!M&&db&&!db.link?`<h2>Check in</h2><form class="c g" id="walk">${field('phone','Your number','','tel')}${field('name','Your name').replace('<input','<input required')}<button class="go">Done</button></form>`:'')+homeOnly();
 const walkBase=$('view').onsubmit;$('view').onsubmit=async e=>{const f=e.target;if(f.id!='walk')return walkBase(e);e.preventDefault();const x=Object.fromEntries(new FormData(f)),name=String(x.name||'').trim(),num=x.phone.replace(/\D/g,'').slice(-10);
 if(num.length!=10)return say('Enter a 10-digit number.');
 const same=a=>String(a.phone||'').replace(/\D/g,'').slice(-10)==num,m=D.members.find(same),was=!m&&logs().find(l=>String(l.mid).startsWith('walk-')&&same(l));
@@ -874,7 +874,8 @@ add();new MutationObserver(add).observe(document.body,{childList:true,subtree:tr
 /* Owner login uses the same plain card design as the rest of the Admin page. */
 #ownerBox #gateForm{display:grid;grid-template-columns:1fr;gap:8px;width:auto;max-width:none;margin:0 0 8px;padding:16px;text-align:left;animation:none}
 #ownerBox #gateForm h2{display:none}
-#view.owner>h2:first-child,#view.owner>#lg{display:none}
+#lg{grid-template-columns:1fr}
+
 #ownerBox #gateForm label{display:block;animation:none}
 #ownerBox #gateForm [hidden]{display:none}
 #ownerBox #gateForm input:not([type=checkbox]){display:block;width:100%;margin:4px 0 0;padding:10px 14px;font-size:1rem;text-align:left;border:1px solid #8886;border-radius:10px;background:var(--card);color:var(--fg)}
@@ -885,10 +886,10 @@ add();new MutationObserver(add).observe(document.body,{childList:true,subtree:tr
 <script>
 // Same first page as before. On the Admin tab, a visitor who is not logged in gets the email login as a normal card.
 if(window.SOLO)(()=>{const view=document.getElementById('view'),form=document.getElementById('gateForm');
-const box=document.createElement('div');box.id='ownerBox';box.hidden=true;box.innerHTML='<h2>Gym login</h2>';form.classList.add('c');box.append(form);view.before(box);
-const open=()=>box.hidden=!view.classList.contains('owner')||!!view.querySelector('[data-a="lock"]');
+const box=document.createElement('div');box.id='ownerBox';box.hidden=true;box.innerHTML='<h2>IronDeck email sign-in</h2>';form.classList.add('c');box.append(form);view.before(box);
+const open=()=>box.hidden=!view.classList.contains('owner')||!view.querySelector('[data-a="lock"]');
 new MutationObserver(open).observe(view,{childList:true});
-const title=box.firstChild,sync=()=>title.textContent=document.getElementById('gateTitle').textContent=='Create account'?'Create account':'Gym login';
+const title=box.firstChild,sync=()=>title.textContent=document.getElementById('gateTitle').textContent=='Create account'?'Create account':'IronDeck email sign-in';
 new MutationObserver(sync).observe(document.getElementById('gateTitle'),{childList:true,characterData:true,subtree:true});
 document.getElementById('nav').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(!t)return;const on=t.dataset.t=='Admin';view.classList.toggle('owner',on);open()},true)})();
 </script>
